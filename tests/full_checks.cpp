@@ -453,6 +453,38 @@ int main(int argc,char** argv){
    check(!seventh.empty()&&synth->displayText(id("library_selected_0"))==seventh&&synth->testFocusedFile()==synth->testLoadedFile(),"a row tap loads and focuses the favourite the cursor shows");
    synth->set(id("library_favourite_row_0"),1);settle();
    check(synth->displayText(id("library_page_text"))=="6 favourites"&&synth->getInt(page)==0,"removing the last heart of a page follows the shorter list");
+   // The dice uses the live heart set even when a deck is already in progress.
+   std::set<int> expected;
+   for(int at=0;at<6;++at){synth->set(favStep,at);settle();expected.insert(synth->testFocusedFile());}
+   synth->testSeedRandom(91);
+   pressRandom();
+   const int removed=synth->getInt(id("preset_select"));
+   expected.erase(removed);
+   // Locate the selected card's row in the original sorted pool before removing it.
+   const int originalAt=[&]{int at=0;for(int file:expected)if(file<removed)++at;return at;}();
+   synth->set(favStep,originalAt);settle();
+   synth->set(id("library_favourite_row_"+std::to_string(originalAt%6)),1);settle();
+   std::set<int> remaining;
+   for(size_t at=0;at<expected.size();++at){pressRandom();remaining.insert(synth->getInt(id("preset_select")));}
+   check(expected.size()==5&&remaining==expected,"the random deck refreshes to the changed favourite pool mid-cycle");
+   // The learned note follows the same filtered pool as the on-screen dice.
+   synth->set(id("library_random_note"),60);
+   auto diceNote=mpc::MidiEvent::noteOn(0,60,100);ctx.midi=&diceNote;ctx.numMidiEvents=1;render();ctx.numMidiEvents=0;
+   std::this_thread::sleep_for(std::chrono::milliseconds(20));settle();
+   check(expected.count(synth->getInt(id("preset_select")))==1,"the learned dice note deals from the favourites pool");
+   for(int cleared=0;cleared<8&&synth->displayText(id("library_page_text"))!="0 favourites";++cleared){
+    synth->set(favStep,0);settle();synth->set(id("library_favourite_row_0"),1);settle();
+   }
+   check(synth->displayText(id("library_page_text"))=="0 favourites","the empty-pool dice case starts with no hearts");
+   const int loadedBeforeEmpty=synth->getInt(id("preset_select"));
+   pressRandom();
+   check(synth->getInt(id("load_status"))==2&&synth->displayText(id("load_status"))=="No favourites yet."&&synth->getInt(id("preset_select"))==loadedBeforeEmpty,
+         "the dice reports an empty favourites pool without loading a sound");
+   auto emptyDiceNote=mpc::MidiEvent::noteOn(0,60,100);ctx.midi=&emptyDiceNote;ctx.numMidiEvents=1;render();ctx.numMidiEvents=0;
+   std::this_thread::sleep_for(std::chrono::milliseconds(20));settle();
+   check(synth->getInt(id("load_status"))==2&&synth->displayText(id("load_status"))=="No favourites yet."&&synth->getInt(id("preset_select"))==loadedBeforeEmpty,
+         "the learned dice note reports an empty favourites pool without loading");
+   synth->set(id("library_random_note"),-1);settle();
    synth->set(favsOnly,0);settle();
    std::remove(synth->testFavouritesPath().c_str());synth->testReloadFavourites();settle();
    // Back to the drive list before the wheel returns to 0: the wheel resting on a preset

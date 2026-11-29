@@ -91,7 +91,7 @@ public:
     // Held-key bookkeeping, for the tests: a stray entry becomes a sustained voice the
     // next time a rebuild replays the held keys.
     int testHeld(int channel,int note)const{return held_[channel*128+note].load();}
-    void testSeedRandom(uint32_t seed){randomRng_.seed(seed);randomDeck_.clear();randomDeckStamp_=0;randomDrawn_=0;}
+    void testSeedRandom(uint32_t seed){std::lock_guard<std::mutex> lock(randomDeckMutex_);randomRng_.seed(seed);randomDeck_.clear();randomDeckPool_.clear();randomDrawn_=0;}
     // Re-read the favourites file, for the checks: same path as a fresh instance.
     void testReloadFavourites(){loadFavourites();refreshLibrary();}
     int testFocusedFile(){
@@ -375,7 +375,8 @@ private:
     void rebuildFavouritesFiles();
     size_t favouriteCount()const;
     bool favouritesFiltered()const;
-    std::vector<int> randomDeck_;long long randomDeckStamp_=0;size_t randomDrawn_=0;
+    std::mutex randomDeckMutex_;
+    std::vector<int> randomDeck_,randomDeckPool_;size_t randomDrawn_=0;
     std::mt19937 randomRng_{std::random_device{}()};
     // Deadline that ends the press flash of the dice, in the same style as
     // browserLoadDue_: written by the tap, extended while a load runs, cleared by the

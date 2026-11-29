@@ -289,11 +289,13 @@ inline void Vitaleon::serviceRandomMidi(){
         setLoadStatus(0);saveMidiLearn();
     }
     if(!randomMidiPending_.exchange(false,std::memory_order_relaxed))return;
-    if(libraryBanks_[0].files.empty()){
-        {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="No presets installed.";}
+    flashRandomPress();
+    const int file=drawRandomFile();
+    if(!file){
+        {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=favouritesFiltered()?"No favourites yet.":"No presets installed.";}
         setLoadStatus(2);return;
     }
-    flashRandomPress();loadFileIndex(drawRandomFile());
+    loadFileIndex(file);
 }
 inline void Vitaleon::serviceFavourites(){
     // The audio thread only records what it saw (see process()); every parameter write,
@@ -428,11 +430,12 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         if(plain<=0)return true;
         publish(index,0);
         flashRandomPress();
-        if(libraryBanks_[0].files.empty()){
-            {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="No presets installed.";}
+        const int file=drawRandomFile();
+        if(!file){
+            {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=favouritesFiltered()?"No favourites yet.":"No presets installed.";}
             setLoadStatus(2);return true;
         }
-        loadFileIndex(drawRandomFile());return true;
+        loadFileIndex(file);return true;
     }
     if(index==libraryBank_||index==bankPrevious_||index==bankNext_){
         if(index!=libraryBank_)publish(libraryBank_,float(mpc::clamp(getInt(libraryBank_)+(index==bankNext_?1:-1),0,int(libraryBanks_.size())-1)));
@@ -488,18 +491,25 @@ inline int Vitaleon::drawRandomFile(){
     // without putting cards back, so N sounds play once each before the next cycle;
     // a plain random pick would repeat the same sound about every 32 presses with N = 32
     // and show some duplicate among seven presses in half of the cases.
-    const auto& files=libraryBanks_[0].files;
-    if(files.empty())return 0;
-    long long stamp=0;for(int file:files)stamp+=file;
-    if(randomDeck_.size()!=files.size()||randomDeckStamp_!=stamp){
+    std::lock_guard<std::mutex> deckLock(randomDeckMutex_);
+    std::vector<int> files;
+    const bool filtered=favouritesFiltered();
+    if(filtered){
+        rebuildFavouritesFiles();
+        std::lock_guard<std::mutex> favouritesLock(favouritesMutex_);
+        files=favouritesFiles_;
+    }else if(!libraryBanks_.empty())files=libraryBanks_[0].files;
+    if(files.empty()){randomDeck_.clear();randomDeckPool_.clear();randomDrawn_=0;return 0;}
+    if(randomDeckPool_!=files){
+        randomDeckPool_=files;
         randomDeck_=files;
         std::shuffle(randomDeck_.begin(),randomDeck_.end(),randomRng_);
-        randomDrawn_=0;randomDeckStamp_=stamp;
+        randomDrawn_=0;
         // The first card of a fresh cycle must not be the sound that is selected last,
         // or a cycle boundary would look like a repeat.
         if(randomDeck_.size()>1&&randomDeck_.front()==getInt(presetSelect_))std::swap(randomDeck_.front(),randomDeck_.back());
     }
     const int file=randomDeck_[randomDrawn_++];
-    if(randomDrawn_>=randomDeck_.size()){randomDeck_.clear();randomDrawn_=0;randomDeckStamp_=0;}
+    if(randomDrawn_>=randomDeck_.size()){randomDeck_.clear();randomDeckPool_.clear();randomDrawn_=0;}
     return file;
 }
