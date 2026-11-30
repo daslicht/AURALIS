@@ -621,7 +621,7 @@ private:
     void saveVitalPreset(const std::string& folder);
     void servicePresetSave();
     static std::string vitalPresetFolder();
-    static std::string vitalPresetFileName(const std::string& loaded,const std::string& folder);
+    static std::string vitalPresetFileName(const std::string& loaded);
 
     void captureAssets();
     Json readAsset(const Asset& asset);

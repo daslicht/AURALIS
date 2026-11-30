@@ -4,10 +4,9 @@
 // the parts no parameter carries come from savedAssets_ (three tables, the sample, the
 // eight LFO shapes and the 64 mapping curves).
 inline std::string Vitaleon::vitalPresetFolder(){return mpc::contentPath("Presets/User");}
-inline std::string Vitaleon::vitalPresetFileName(const std::string& loaded,const std::string& folder){
+inline std::string Vitaleon::vitalPresetFileName(const std::string& loaded){
     // Neither the MPC nor the Force hands a plugin a text field, so the name comes from
-    // the sound that is loaded. An existing file is never replaced: the next free number
-    // is used, which makes SAVE safe on the factory sounds.
+    // the sound that is loaded. SAVE replaces a same-named file in Presets/User.
     std::string cleaned;
     bool space=false;
     for(unsigned char c:loaded){
@@ -21,12 +20,7 @@ inline std::string Vitaleon::vitalPresetFileName(const std::string& loaded,const
     // 60 bytes keep the whole path short; a cut must not split a UTF-8 character.
     constexpr size_t kMaxBytes=60;
     if(cleaned.size()>kMaxBytes){size_t end=kMaxBytes;while(end>0&&(uint8_t(cleaned[end])&0xc0)==0x80)--end;cleaned.resize(end);}
-    for(int copy=1;copy<1000;++copy){
-        const std::string name=copy==1?cleaned+".vital":cleaned+" "+std::to_string(copy)+".vital";
-        std::error_code ec;
-        if(!std::filesystem::exists(folder+"/"+name,ec))return name;
-    }
-    return std::string();
+    return cleaned+".vital";
 }
 inline Vitaleon::Json Vitaleon::buildVitalPreset(const std::string& name){
     // Fresh curves and a fresh sample, exactly as a project save sees them.
@@ -76,11 +70,7 @@ inline void Vitaleon::saveVitalPreset(const std::string& folder){
         {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Save failed: cannot create Content/Presets/User.";}
         setLoadStatus(2);return;
     }
-    const std::string name=vitalPresetFileName(loaded,folder);
-    if(name.empty()){
-        {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Save failed: too many copies of this name.";}
-        setLoadStatus(2);return;
-    }
+    const std::string name=vitalPresetFileName(loaded);
     std::string text;
     try{
         std::lock_guard<std::mutex> lock(stateMutex_);

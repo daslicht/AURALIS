@@ -217,7 +217,7 @@ int main(int argc,char** argv){
   check(withRoute["settings"]["modulations"].size()==1&&withRoute["settings"]["modulations"][0]["source"]=="lfo_1"&&withRoute["settings"]["modulations"][0]["destination"]=="filter_1_cutoff","a connected route is written with its source and its target");
   synth->testImport(withRoute);
   check(synth->displayText(id("route_1_source"))!="None","the written route loads back connected");
-  // SAVE writes the file and never replaces an existing one. The check uses a temporary
+  // SAVE replaces a same-named file in its target folder. The check uses a temporary
   // folder, so running the native checks from the project writes nothing into Content/.
   const std::string saveFolder=(std::filesystem::temp_directory_path()/"auralis-save-test").string();
   {std::error_code ec;std::filesystem::remove_all(saveFolder,ec);}
@@ -228,7 +228,7 @@ int main(int argc,char** argv){
    check(written["synth_version"]=="1.0.6"&&written["settings"]["filter_1_cutoff"]==30,"the saved file holds the sounding state");}
   const std::string second=synth->testSaveVitalPreset(saveFolder);
   std::cout<<"save_message_1="<<message<<std::endl<<"save_message_2="<<second<<std::endl;
-  check(second!=message&&second.rfind("Saved: User/",0)==0,"a second SAVE writes a new file instead of overwriting");
+  check(second==message&&second.rfind("Saved: User/",0)==0,"a second SAVE overwrites the same file instead of creating a numbered copy");
   // The fixture must look untouched afterwards: the LIBRARY tests below walk its folders,
   // and an extra folder would move every row by one.
   {std::error_code ec;std::filesystem::remove_all(saveFolder,ec);

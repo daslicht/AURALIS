@@ -2,6 +2,7 @@
 
 ## 0.0.1
 
+- **LIBRARY > SAVE** overwrites a same-named file in `Content/Presets/User` instead of creating numbered copies.
 - The HOME screen identifies the plugin as `AURALIS` and shows its own release version, separate from Vital's engine version.
 
 ## 0.3.54
