@@ -1038,8 +1038,14 @@ for i,view in enumerate(VIEWS):
     if chart!='library' and len(sections)>1 and chart!='picktarget':
         end=696 if chart=='home' else SCREEN_RIGHT-4
         wide=len(sections)<=4;button_w=124 if wide else 88;step=132 if wide else 96
+        # 0.3.53 (user request): a page can ask for a gap before one of its sections,
+        # so a group of them stands apart from the rest. The row stays right-aligned,
+        # the extra width comes off the left instead of the last button.
+        gaps=[part.get('gap',0) for part in sections]
+        base=end-len(sections)*step-sum(gaps);seen=0
         for section,part in enumerate(sections):
-            section_buttons.append((part['title'],end-len(sections)*step+section*step,button_w))
+            seen+=gaps[section]
+            section_buttons.append((part['title'],base+section*step+seen,button_w))
     title_room=min(440,section_buttons[0][1]-32) if section_buttons else (330 if chart=='mxtable' else 440)
     if chart!='library':
         # Seven LFO sections need the top line for their buttons, so the module

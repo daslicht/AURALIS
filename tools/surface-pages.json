@@ -1849,7 +1849,8 @@
           "compressor_low_lower_threshold",
           "compressor_low_lower_ratio"
         ],
-        "cols": 2
+        "cols": 2,
+        "gap": 24
       },
       {
         "title": "BAND",

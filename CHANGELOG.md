@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.53
+
+- The COMP page's tab row has a gap before `LOW`, so `LEVELS` and `MODE` read as the settings shared by all bands and the three band pages as their own group.
+
 ## 0.3.52
 
 - The middle band is labelled `BAND` again, Vital's own name for it; 0.3.50 had changed it to `MID`. The rest of that page stays: the four controls of a band sit as two rows of threshold and ratio, and they drop the band word from their captions.

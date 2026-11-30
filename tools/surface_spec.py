@@ -12,12 +12,14 @@ CAT=json.loads((ROOT/'catalog.json').read_text())['controls']
 GROUPS=['HOME','OSC','FILTER','ENV','LFO','FX','OTHER']
 VIEWS=[]
 def add(group,title,tab,sections,color='osc',chart=None,member=0,hidden=False):
-    # A section may carry a third element: how many control columns it wants. The plugin
-    # only reads title and items, so the key reaches the skin generator alone.
+    # A section may carry a third element: how many control columns it wants, and a
+    # fourth: extra pixels before its tab button, which groups the tab row. The plugin
+    # only reads title and items, so both keys reach the skin generator alone.
     parts=[]
     for part in sections:
         entry=dict(title=part[0],items=part[1])
         if len(part)>2:entry['cols']=part[2]
+        if len(part)>3:entry['gap']=part[3]
         parts.append(entry)
     VIEWS.append(dict(group=group,title=title,tab=tab,sections=parts,color=color,chart=chart,member=member,hidden=hidden))
 # Modulation targets grouped for the two-step picker (group page -> entry page).
@@ -93,7 +95,9 @@ add(5,'Effects overview','OVERVIEW',[('ORDER',[e+'_on' for e in effects])],'fx',
 # puts the middle section back to BAND, Vital's own name for it.
 COMP_SECTIONS=[('LEVELS',['compressor_low_gain','compressor_band_gain','compressor_high_gain','compressor_mix','compressor_attack','compressor_release']),
     ('MODE',['compressor_enabled_bands','compressor_on']),
-    ('LOW',['compressor_low_upper_threshold','compressor_low_upper_ratio','compressor_low_lower_threshold','compressor_low_lower_ratio'],2),
+    # 0.3.53 (user request): a gap before LOW sets the three band pages apart from
+    # LEVELS and MODE, which hold the settings shared by all bands.
+    ('LOW',['compressor_low_upper_threshold','compressor_low_upper_ratio','compressor_low_lower_threshold','compressor_low_lower_ratio'],2,24),
     ('BAND',['compressor_band_upper_threshold','compressor_band_upper_ratio','compressor_band_lower_threshold','compressor_band_lower_ratio'],2),
     ('HIGH',['compressor_high_upper_threshold','compressor_high_upper_ratio','compressor_high_lower_threshold','compressor_high_lower_ratio'],2)]
 assert sorted([k for part in COMP_SECTIONS for k in part[1]])==sorted(keys('compressor_')),'the COMP page must show every compressor parameter exactly once'
