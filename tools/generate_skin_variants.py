@@ -4,12 +4,15 @@ import colorsys
 import copy
 import json
 import re
-import shutil
+import sys
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parents[1] / "tools"))  # the MPC SDK clone, as generate_surface uses it
+import gen_ui as g
+
 SKINS = ROOT / "skins"
 SOURCES = ("TUI.json", "TUI - Force.json")
 GOLD_PREFIX = "gold-"
@@ -61,8 +64,26 @@ def warm_argb(value: str) -> str:
     return f"{alpha}{round(r * 255):02x}{round(g * 255):02x}{round(b * 255):02x}"
 
 
+def load(path: Path):
+    # The skins repeat keys on purpose (the KnobOverlay carries two "version"
+    # entries), which a plain json round trip would drop, and the colour pass below
+    # must not reorder anything. Obj is the SDK's ordered object that keeps both.
+    return json.loads(path.read_text(), object_pairs_hook=g.Obj)
+
+
+def dump_two_space(value) -> str:
+    # The active and gold skins are stored with two-space indentation.
+    return "\n".join(
+        " " * ((len(line) - len(line.lstrip(" "))) // 2) + line.lstrip(" ")
+        for line in g.dump_json(value).split("\n")
+    )
+
+
 def image_refs(node):
-    if isinstance(node, dict):
+    if isinstance(node, g.Obj):
+        for _, value in node:
+            yield from image_refs(value)
+    elif isinstance(node, dict):
         for value in node.values():
             yield from image_refs(value)
     elif isinstance(node, list):
@@ -73,14 +94,16 @@ def image_refs(node):
 
 
 def transform(node):
-    if isinstance(node, dict):
-        result = {}
-        for key, value in node.items():
+    if isinstance(node, g.Obj):
+        result = []
+        for key, value in node:
             if isinstance(value, str) and ("colour" in key.lower() or "color" in key.lower()) and COLOR_RE.fullmatch(value):
-                result[key] = warm_argb(value)
+                result.append((key, warm_argb(value)))
             else:
-                result[key] = transform(value)
-        return result
+                result.append((key, transform(value)))
+        return g.Obj(result)
+    if isinstance(node, dict):
+        return transform(g.Obj(node.items()))
     if isinstance(node, list):
         return [transform(value) for value in node]
     if isinstance(node, str) and node.endswith(".png"):
@@ -103,16 +126,14 @@ def make_gold_image(source: Path, destination: Path) -> None:
 
 def main() -> None:
     documents = {}
-    blue_sources = {}
     for name in SOURCES:
         stem = "TUI - Force" if name == "TUI - Force.json" else "TUI"
         blue_path = SKINS / f"{stem} Blue.json"
         active_path = SKINS / name
-        active = json.loads(active_path.read_text())
+        active = load(active_path)
         active_is_gold = any(image.startswith(GOLD_PREFIX) for image in image_refs(active))
         source_path = blue_path if active_is_gold and blue_path.is_file() else active_path
-        documents[name] = json.loads(source_path.read_text())
-        blue_sources[name] = source_path
+        documents[name] = load(source_path)
     refs = sorted({image for document in documents.values() for image in image_refs(document)})
     if any(Path(image).name != image for image in refs):
         raise SystemExit("Skin image references must be file names")
@@ -125,11 +146,13 @@ def main() -> None:
 
     for source_name, document in documents.items():
         stem = "TUI - Force" if source_name == "TUI - Force.json" else "TUI"
-        blue_path = SKINS / f"{stem} Blue.json"
-        if blue_sources[source_name] != blue_path:
-            shutil.copyfile(blue_sources[source_name], blue_path)
+        # The blue files carry the SDK dumper's four-space indentation, so they are
+        # always written at that step: a whole-file reindent would bury the real
+        # change of every future skin edit. With a gold active skin they hold the
+        # clean source the gold is derived from, so rewriting them is idempotent.
+        (SKINS / f"{stem} Blue.json").write_text(g.dump_json(documents[source_name]) + "\n")
         gold = transform(copy.deepcopy(document))
-        (SKINS / f"{stem} Gold.json").write_text(json.dumps(gold, indent=2) + "\n")
+        (SKINS / f"{stem} Gold.json").write_text(dump_two_space(gold) + "\n")
 
     print(f"Generated blue and gold variants for {len(SOURCES)} layouts; recolored {len(refs)} referenced images.")
 

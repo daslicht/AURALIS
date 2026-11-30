@@ -75,8 +75,23 @@ for e in range(1,7):add(3,f'Envelope {e}',f'ENV {e}',[('ADSR',['Env attack','Env
 for l in range(1,9):add(4,f'LFO {l}',f'LFO {l}',[('TIMING',['LFO frequency','LFO sync','LFO tempo']),('SYNC',['LFO sync_type','LFO phase','LFO stereo']),('DELAY',['LFO delay_time','LFO fade_time','LFO Shape']),('SHAPE',['LFO File','Smooth Curve','Point Count']),('POINT',['Point','Point Time','Point Level']),('POINT 2',['Point Curve','LFO smooth_mode','LFO smooth_time']),('KEYTRACK',['LFO keytrack_transpose','LFO keytrack_tune'])],'mod','lfo',l)
 effects=['distortion','chorus','flanger','phaser','delay','reverb','compressor','eq','filter_fx']
 add(5,'Effects overview','OVERVIEW',[('ORDER',[e+'_on' for e in effects])],'fx',chart='effects')
+# 0.3.48 (user request): the compressor gets the layout of Vital's multiband panel
+# instead of the alphabet. The three band gains sit above mix, attack and release,
+# so the levels of LOW, BAND and HIGH are side by side on one page, the mode switch
+# follows them, and each band gets its own section in the graph's order (upper curve,
+# then lower). The generic chunks below had scattered the 20 values over MAIN, TONE,
+# BANDS and MORE, which read as switches rather than ranges.
+COMP_SECTIONS=[('LEVELS',['compressor_low_gain','compressor_band_gain','compressor_high_gain','compressor_mix','compressor_attack','compressor_release']),
+    ('MODE',['compressor_enabled_bands','compressor_on']),
+    ('LOW',['compressor_low_upper_threshold','compressor_low_upper_ratio','compressor_low_lower_threshold','compressor_low_lower_ratio']),
+    ('BAND',['compressor_band_upper_threshold','compressor_band_upper_ratio','compressor_band_lower_threshold','compressor_band_lower_ratio']),
+    ('HIGH',['compressor_high_upper_threshold','compressor_high_upper_ratio','compressor_high_lower_threshold','compressor_high_lower_ratio'])]
+assert sorted([k for _,items in COMP_SECTIONS for k in items])==sorted(keys('compressor_')),'the COMP page must show every compressor parameter exactly once'
 for effect in effects:
     titles={'filter_fx':'FX FILTER','compressor':'COMP','distortion':'DISTORT'}
+    if effect=='compressor':
+        # Added inside the loop so the page keeps its place and index (0.3.48).
+        add(5,'Compressor','COMP',COMP_SECTIONS,'fx');continue
     k=keys(effect+'_');priority=[effect+'_'+x for x in ['on','dry_wet','mix','type','drive','frequency','feedback','decay_time','size','cutoff','resonance'] if effect+'_'+x in k]
     ordered=priority+[x for x in k if x not in priority]
     add(5,effect.replace('_',' ').title(),titles.get(effect,effect.upper()),[(['MAIN','TONE','BANDS','MORE'][min(n//6,3)],ordered[n:n+6]) for n in range(0,len(ordered),6)],'fx')

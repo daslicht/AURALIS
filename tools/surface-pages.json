@@ -1798,69 +1798,74 @@
     "sub": 0,
     "title": "Compressor",
     "items": [
-      "compressor_on",
+      "compressor_low_gain",
+      "compressor_band_gain",
+      "compressor_high_gain",
       "compressor_mix",
       "compressor_attack",
-      "compressor_band_gain",
-      "compressor_band_lower_ratio",
-      "compressor_band_lower_threshold",
-      "compressor_band_upper_ratio",
-      "compressor_band_upper_threshold",
+      "compressor_release",
       "compressor_enabled_bands",
-      "compressor_high_gain",
-      "compressor_high_lower_ratio",
-      "compressor_high_lower_threshold",
-      "compressor_high_upper_ratio",
-      "compressor_high_upper_threshold",
-      "compressor_low_gain",
-      "compressor_low_lower_ratio",
-      "compressor_low_lower_threshold",
-      "compressor_low_upper_ratio",
+      "compressor_on",
       "compressor_low_upper_threshold",
-      "compressor_release"
+      "compressor_low_upper_ratio",
+      "compressor_low_lower_threshold",
+      "compressor_low_lower_ratio",
+      "compressor_band_upper_threshold",
+      "compressor_band_upper_ratio",
+      "compressor_band_lower_threshold",
+      "compressor_band_lower_ratio",
+      "compressor_high_upper_threshold",
+      "compressor_high_upper_ratio",
+      "compressor_high_lower_threshold",
+      "compressor_high_lower_ratio"
     ],
     "chart": null,
     "color": "fx",
     "subtitle": "",
     "sections": [
       {
-        "title": "MAIN",
+        "title": "LEVELS",
         "items": [
-          "compressor_on",
+          "compressor_low_gain",
+          "compressor_band_gain",
+          "compressor_high_gain",
           "compressor_mix",
           "compressor_attack",
-          "compressor_band_gain",
-          "compressor_band_lower_ratio",
-          "compressor_band_lower_threshold"
+          "compressor_release"
         ]
       },
       {
-        "title": "TONE",
+        "title": "MODE",
         "items": [
-          "compressor_band_upper_ratio",
-          "compressor_band_upper_threshold",
           "compressor_enabled_bands",
-          "compressor_high_gain",
-          "compressor_high_lower_ratio",
-          "compressor_high_lower_threshold"
+          "compressor_on"
         ]
       },
       {
-        "title": "BANDS",
-        "items": [
-          "compressor_high_upper_ratio",
-          "compressor_high_upper_threshold",
-          "compressor_low_gain",
-          "compressor_low_lower_ratio",
-          "compressor_low_lower_threshold",
-          "compressor_low_upper_ratio"
-        ]
-      },
-      {
-        "title": "MORE",
+        "title": "LOW",
         "items": [
           "compressor_low_upper_threshold",
-          "compressor_release"
+          "compressor_low_upper_ratio",
+          "compressor_low_lower_threshold",
+          "compressor_low_lower_ratio"
+        ]
+      },
+      {
+        "title": "BAND",
+        "items": [
+          "compressor_band_upper_threshold",
+          "compressor_band_upper_ratio",
+          "compressor_band_lower_threshold",
+          "compressor_band_lower_ratio"
+        ]
+      },
+      {
+        "title": "HIGH",
+        "items": [
+          "compressor_high_upper_threshold",
+          "compressor_high_upper_ratio",
+          "compressor_high_lower_threshold",
+          "compressor_high_lower_ratio"
         ]
       }
     ]

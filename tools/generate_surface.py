@@ -421,7 +421,11 @@ def page_nav(page):
 def slot_data(title,name,slot):return [('Data','WithName['+title+']/'+handle((f'Group {GROUP_SLOT} Slot' if GROUP_SLOT is not None else 'UI Control')+f' {slot+1}')),('Target',handle(name))]
 def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,width=None,narrow=False,small=False,mini=False,tall=False):
     p=parameter(name);choices=p.get('choices',[])
-    if p['kind']=='bool':role='toggle'
+    # 0.3.48 (user request): the COMP page is laid out like Vital's multiband panel,
+    # where mix, attack and release are dials. The heuristic below reads their last
+    # word and would make them faders, so this page keeps every continuous value a dial.
+    if name in ['compressor_mix','compressor_attack','compressor_release']:role='knob'
+    elif p['kind']=='bool':role='toggle'
     elif len(choices)>1:role='menu'
     elif 'File' in name or 'Table' in name or name=='Preset':role='file'
     elif name.lower().replace('_',' ').split()[-1] in ['level','volume','master','mix','wet','attack','decay','sustain','release','hold','delay'] or name.endswith(('_decay_time','_delay_time',' delay_time')):role='fader'
@@ -1466,7 +1470,13 @@ for tab in tabs:bind_native_handles(dict(tab['componentDefinition'])['components
 # prefers "TUI - Force.json" over "TUI.json" (ui-reference 8.4), so an MPC still
 # loads the untouched layout.
 name='TUI - Force.json' if FORCE else 'TUI.json'
-(skin/name).write_text(g.dump_json(tui)+'\n',encoding='utf-8')
+def skin_json(value):
+    # 0.3.48 (user report): the skins are checked in, and the SDK dumper steps by four
+    # spaces while the stored files use two. Writing its output unchanged turned every
+    # regeneration into a whole-file reindent that buried the real edits, so the step
+    # is halved here. The JSON itself is unchanged, byte for byte besides indentation.
+    return '\n'.join(' '*((len(line)-len(line.lstrip(' ')))//2)+line.lstrip(' ') for line in g.dump_json(value).split('\n'))
+(skin/name).write_text(skin_json(tui)+'\n',encoding='utf-8')
 (skin/('Q-Links - Force.json' if FORCE else 'Q-Links.json')).write_text(g.dump_json(qlinks)+'\n',encoding='utf-8')
 print('Generated',len(tabs),'native pages;',len(params),'parameters;',len(replacements),'choice labels;',name,'right edge',SCREEN_RIGHT)
 

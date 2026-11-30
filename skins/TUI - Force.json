@@ -4423,6 +4423,7 @@
                   "name": "overlay",
                   "type": "KnobOverlay",
                   "data": {
+                    "version": 2,
                     "version": 1,
                     "actions": [
                       {
@@ -4484,6 +4485,7 @@
                   "name": "overlay",
                   "type": "KnobOverlay",
                   "data": {
+                    "version": 2,
                     "version": 1,
                     "actions": [
                       {
@@ -8734,7 +8736,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -8759,7 +8761,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -9841,7 +9843,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -9866,7 +9868,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -10697,7 +10699,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -10722,7 +10724,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -37497,7 +37499,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -37522,7 +37524,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -38299,7 +38301,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -38324,7 +38326,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -39101,7 +39103,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -39126,7 +39128,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -39552,7 +39554,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -39577,7 +39579,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -40003,7 +40005,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -40028,7 +40030,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -40454,7 +40456,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -40479,7 +40481,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -40905,7 +40907,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -40930,7 +40932,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -41356,7 +41358,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -41381,7 +41383,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -41807,7 +41809,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -41832,7 +41834,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -49573,7 +49575,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -49598,7 +49600,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -57339,7 +57341,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -57364,7 +57366,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -65105,7 +65107,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -65130,7 +65132,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -72871,7 +72873,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -72896,7 +72898,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -80637,7 +80639,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -80662,7 +80664,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -88403,7 +88405,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -88428,7 +88430,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -96169,7 +96171,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -96194,7 +96196,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -105200,7 +105202,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -105225,7 +105227,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -105900,7 +105902,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -105925,7 +105927,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -106760,7 +106762,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -106785,7 +106787,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -107500,7 +107502,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -107525,7 +107527,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -108704,7 +108706,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -108729,7 +108731,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -109344,7 +109346,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -109369,7 +109371,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -110282,7 +110284,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -110307,7 +110309,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -110324,12 +110326,12 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "MAIN",
+                  "name": "LEVELS",
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "gold-nav-84cbf9e9ad1bbf01-on.png",
-                    "offImage": "gold-nav-84cbf9e9ad1bbf01-off.png",
+                    "onImage": "gold-nav-ed8b6d3f18aa9cc7-on.png",
+                    "offImage": "gold-nav-ed8b6d3f18aa9cc7-off.png",
                     "buttonId": 0,
                     "numButtonsInGroup": 8,
                     "handleName": "BoundhandleName",
@@ -110351,19 +110353,19 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "724 12 124 52"
+                  "bounds": "772 12 88 52"
                 }
               },
               {
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "TONE",
+                  "name": "MODE",
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "gold-nav-e47a72b454c99f1c-on.png",
-                    "offImage": "gold-nav-e47a72b454c99f1c-off.png",
+                    "onImage": "gold-nav-6fddb2fb22976742-on.png",
+                    "offImage": "gold-nav-6fddb2fb22976742-off.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 8,
                     "handleName": "BoundhandleName",
@@ -110385,19 +110387,19 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "856 12 124 52"
+                  "bounds": "868 12 88 52"
                 }
               },
               {
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "BANDS",
+                  "name": "LOW",
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "gold-nav-b466bdd0da53bddf-on.png",
-                    "offImage": "gold-nav-b466bdd0da53bddf-off.png",
+                    "onImage": "gold-nav-aa6a13539bce4398-on.png",
+                    "offImage": "gold-nav-aa6a13539bce4398-off.png",
                     "buttonId": 2,
                     "numButtonsInGroup": 8,
                     "handleName": "BoundhandleName",
@@ -110419,19 +110421,19 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "988 12 124 52"
+                  "bounds": "964 12 88 52"
                 }
               },
               {
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "MORE",
+                  "name": "BAND",
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "gold-nav-123701094c5011d5-on.png",
-                    "offImage": "gold-nav-123701094c5011d5-off.png",
+                    "onImage": "gold-nav-01c06cfaca3d2f47-on.png",
+                    "offImage": "gold-nav-01c06cfaca3d2f47-off.png",
                     "buttonId": 3,
                     "numButtonsInGroup": 8,
                     "handleName": "BoundhandleName",
@@ -110453,15 +110455,49 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "1120 12 124 52"
+                  "bounds": "1060 12 88 52"
                 }
               },
               {
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "On",
-                  "type": "toggle-fx",
+                  "name": "HIGH",
+                  "type": "Button",
+                  "data": {
+                    "version": 2,
+                    "onImage": "gold-nav-ea9910caf613d85c-on.png",
+                    "offImage": "gold-nav-ea9910caf613d85c-off.png",
+                    "buttonId": 4,
+                    "numButtonsInGroup": 8,
+                    "handleName": "BoundhandleName",
+                    "gestureBehaviour": "Instant"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": [
+                    {
+                      "key": "BoundhandleName",
+                      "value": "Parameter 1961"
+                    }
+                  ]
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "1156 12 88 52"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Low Gain",
+                  "type": "knob-fx",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -110472,7 +110508,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[On]/Parameter 34"
+                      "value": "WithName[Low Gain]/Parameter 1934"
+                    },
+                    {
+                      "key": "Target",
+                      "value": "Parameter 28"
                     },
                     {
                       "key": "QTarget",
@@ -110496,8 +110536,8 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "Mix",
-                  "type": "fader-fx",
+                  "name": "Band Gain",
+                  "type": "knob-fx",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -110508,11 +110548,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[Mix]/Parameter 1935"
+                      "value": "WithName[Band Gain]/Parameter 1935"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 33"
+                      "value": "Parameter 17"
                     },
                     {
                       "key": "QTarget",
@@ -110536,8 +110576,8 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "Attack",
-                  "type": "fader-fx",
+                  "name": "High Gain",
+                  "type": "knob-fx",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -110548,11 +110588,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[Attack]/Parameter 1936"
+                      "value": "WithName[High Gain]/Parameter 1936"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 16"
+                      "value": "Parameter 23"
                     },
                     {
                       "key": "QTarget",
@@ -110576,7 +110616,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "Band Gain",
+                  "name": "Mix",
                   "type": "knob-fx",
                   "data": {
                     "version": 1,
@@ -110588,11 +110628,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[Band Gain]/Parameter 1937"
+                      "value": "WithName[Mix]/Parameter 1937"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 17"
+                      "value": "Parameter 33"
                     },
                     {
                       "key": "QTarget",
@@ -110616,7 +110656,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "Band Lower Ratio",
+                  "name": "Attack",
                   "type": "knob-fx",
                   "data": {
                     "version": 1,
@@ -110628,11 +110668,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[Band Lower Ratio]/Parameter 1938"
+                      "value": "WithName[Attack]/Parameter 1938"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 18"
+                      "value": "Parameter 16"
                     },
                     {
                       "key": "QTarget",
@@ -110656,7 +110696,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "Band Lower Thresh.",
+                  "name": "Release",
                   "type": "knob-fx",
                   "data": {
                     "version": 1,
@@ -110668,11 +110708,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[Band Lower Thresh.]/Parameter 1939"
+                      "value": "WithName[Release]/Parameter 1939"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 19"
+                      "value": "Parameter 35"
                     },
                     {
                       "key": "QTarget",
@@ -110689,86 +110729,6 @@
                   "bounds": "860 370 394 156",
                   "additionalInvalidatingHandles": [
                     "IndexedEnabling/0/8/Parameter 1961"
-                  ]
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Band Upper Ratio",
-                  "type": "knob-fx",
-                  "data": {
-                    "version": 1,
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "WithName[Band Upper Ratio]/Parameter 1934"
-                    },
-                    {
-                      "key": "Target",
-                      "value": "Parameter 20"
-                    },
-                    {
-                      "key": "QTarget",
-                      "value": "Parameter 1934"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "Yes",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 102 394 156",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/1/8/Parameter 1961"
-                  ]
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Band Upper Thresh.",
-                  "type": "knob-fx",
-                  "data": {
-                    "version": 1,
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "WithName[Band Upper Thresh.]/Parameter 1935"
-                    },
-                    {
-                      "key": "Target",
-                      "value": "Parameter 21"
-                    },
-                    {
-                      "key": "QTarget",
-                      "value": "Parameter 1935"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "Yes",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "442 102 394 156",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/1/8/Parameter 1961"
                   ]
                 }
               },
@@ -110792,7 +110752,7 @@
                     },
                     {
                       "key": "QTarget",
-                      "value": "Parameter 1936"
+                      "value": "Parameter 1934"
                     }
                   ]
                 },
@@ -110802,7 +110762,7 @@
                   "showWhenDataModelInvalid": "Hide",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "860 102 394 156",
+                  "bounds": "24 102 394 156",
                   "additionalInvalidatingHandles": [
                     "IndexedEnabling/1/8/Parameter 1961"
                   ]
@@ -110812,8 +110772,8 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "High Gain",
-                  "type": "knob-fx",
+                  "name": "On",
+                  "type": "toggle-fx",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -110824,15 +110784,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[High Gain]/Parameter 1937"
-                    },
-                    {
-                      "key": "Target",
-                      "value": "Parameter 23"
+                      "value": "WithName[On]/Parameter 34"
                     },
                     {
                       "key": "QTarget",
-                      "value": "Parameter 1937"
+                      "value": "Parameter 1935"
                     }
                   ]
                 },
@@ -110842,7 +110798,7 @@
                   "showWhenDataModelInvalid": "Hide",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "24 370 394 156",
+                  "bounds": "442 102 394 156",
                   "additionalInvalidatingHandles": [
                     "IndexedEnabling/1/8/Parameter 1961"
                   ]
@@ -110852,7 +110808,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "High Lower Ratio",
+                  "name": "Low Upper Thresh.",
                   "type": "knob-fx",
                   "data": {
                     "version": 1,
@@ -110864,91 +110820,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[High Lower Ratio]/Parameter 1938"
+                      "value": "WithName[Low Upper Thresh.]/Parameter 1934"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 24"
-                    },
-                    {
-                      "key": "QTarget",
-                      "value": "Parameter 1938"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "Yes",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "442 370 394 156",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/1/8/Parameter 1961"
-                  ]
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "High Lower Thresh.",
-                  "type": "knob-fx",
-                  "data": {
-                    "version": 1,
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "WithName[High Lower Thresh.]/Parameter 1939"
-                    },
-                    {
-                      "key": "Target",
-                      "value": "Parameter 25"
-                    },
-                    {
-                      "key": "QTarget",
-                      "value": "Parameter 1939"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "Yes",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "860 370 394 156",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/1/8/Parameter 1961"
-                  ]
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "High Upper Ratio",
-                  "type": "knob-fx",
-                  "data": {
-                    "version": 1,
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "WithName[High Upper Ratio]/Parameter 1934"
-                    },
-                    {
-                      "key": "Target",
-                      "value": "Parameter 26"
+                      "value": "Parameter 32"
                     },
                     {
                       "key": "QTarget",
@@ -110972,7 +110848,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "High Upper Thresh.",
+                  "name": "Low Upper Ratio",
                   "type": "knob-fx",
                   "data": {
                     "version": 1,
@@ -110984,11 +110860,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[High Upper Thresh.]/Parameter 1935"
+                      "value": "WithName[Low Upper Ratio]/Parameter 1935"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 27"
+                      "value": "Parameter 31"
                     },
                     {
                       "key": "QTarget",
@@ -111012,7 +110888,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "Low Gain",
+                  "name": "Low Lower Thresh.",
                   "type": "knob-fx",
                   "data": {
                     "version": 1,
@@ -111024,11 +110900,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[Low Gain]/Parameter 1936"
+                      "value": "WithName[Low Lower Thresh.]/Parameter 1936"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 28"
+                      "value": "Parameter 30"
                     },
                     {
                       "key": "QTarget",
@@ -111092,7 +110968,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "Low Lower Thresh.",
+                  "name": "Band Upper Thresh.",
                   "type": "knob-fx",
                   "data": {
                     "version": 1,
@@ -111104,91 +110980,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[Low Lower Thresh.]/Parameter 1938"
+                      "value": "WithName[Band Upper Thresh.]/Parameter 1934"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 30"
-                    },
-                    {
-                      "key": "QTarget",
-                      "value": "Parameter 1938"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "Yes",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "442 370 394 156",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/2/8/Parameter 1961"
-                  ]
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Low Upper Ratio",
-                  "type": "knob-fx",
-                  "data": {
-                    "version": 1,
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "WithName[Low Upper Ratio]/Parameter 1939"
-                    },
-                    {
-                      "key": "Target",
-                      "value": "Parameter 31"
-                    },
-                    {
-                      "key": "QTarget",
-                      "value": "Parameter 1939"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "Yes",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "860 370 394 156",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/2/8/Parameter 1961"
-                  ]
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Low Upper Thresh.",
-                  "type": "knob-fx",
-                  "data": {
-                    "version": 1,
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "WithName[Low Upper Thresh.]/Parameter 1934"
-                    },
-                    {
-                      "key": "Target",
-                      "value": "Parameter 32"
+                      "value": "Parameter 21"
                     },
                     {
                       "key": "QTarget",
@@ -111212,8 +111008,8 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "Release",
-                  "type": "fader-fx",
+                  "name": "Band Upper Ratio",
+                  "type": "knob-fx",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -111224,11 +111020,11 @@
                   "map": [
                     {
                       "key": "Data",
-                      "value": "WithName[Release]/Parameter 1935"
+                      "value": "WithName[Band Upper Ratio]/Parameter 1935"
                     },
                     {
                       "key": "Target",
-                      "value": "Parameter 35"
+                      "value": "Parameter 20"
                     },
                     {
                       "key": "QTarget",
@@ -111245,6 +111041,246 @@
                   "bounds": "442 102 394 156",
                   "additionalInvalidatingHandles": [
                     "IndexedEnabling/3/8/Parameter 1961"
+                  ]
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Band Lower Thresh.",
+                  "type": "knob-fx",
+                  "data": {
+                    "version": 1,
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": [
+                    {
+                      "key": "Data",
+                      "value": "WithName[Band Lower Thresh.]/Parameter 1936"
+                    },
+                    {
+                      "key": "Target",
+                      "value": "Parameter 19"
+                    },
+                    {
+                      "key": "QTarget",
+                      "value": "Parameter 1936"
+                    }
+                  ]
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "Yes",
+                  "showWhenDataModelInvalid": "Hide",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "860 102 394 156",
+                  "additionalInvalidatingHandles": [
+                    "IndexedEnabling/3/8/Parameter 1961"
+                  ]
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "Band Lower Ratio",
+                  "type": "knob-fx",
+                  "data": {
+                    "version": 1,
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": [
+                    {
+                      "key": "Data",
+                      "value": "WithName[Band Lower Ratio]/Parameter 1937"
+                    },
+                    {
+                      "key": "Target",
+                      "value": "Parameter 18"
+                    },
+                    {
+                      "key": "QTarget",
+                      "value": "Parameter 1937"
+                    }
+                  ]
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "Yes",
+                  "showWhenDataModelInvalid": "Hide",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "24 370 394 156",
+                  "additionalInvalidatingHandles": [
+                    "IndexedEnabling/3/8/Parameter 1961"
+                  ]
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "High Upper Thresh.",
+                  "type": "knob-fx",
+                  "data": {
+                    "version": 1,
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": [
+                    {
+                      "key": "Data",
+                      "value": "WithName[High Upper Thresh.]/Parameter 1934"
+                    },
+                    {
+                      "key": "Target",
+                      "value": "Parameter 27"
+                    },
+                    {
+                      "key": "QTarget",
+                      "value": "Parameter 1934"
+                    }
+                  ]
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "Yes",
+                  "showWhenDataModelInvalid": "Hide",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "24 102 394 156",
+                  "additionalInvalidatingHandles": [
+                    "IndexedEnabling/4/8/Parameter 1961"
+                  ]
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "High Upper Ratio",
+                  "type": "knob-fx",
+                  "data": {
+                    "version": 1,
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": [
+                    {
+                      "key": "Data",
+                      "value": "WithName[High Upper Ratio]/Parameter 1935"
+                    },
+                    {
+                      "key": "Target",
+                      "value": "Parameter 26"
+                    },
+                    {
+                      "key": "QTarget",
+                      "value": "Parameter 1935"
+                    }
+                  ]
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "Yes",
+                  "showWhenDataModelInvalid": "Hide",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "442 102 394 156",
+                  "additionalInvalidatingHandles": [
+                    "IndexedEnabling/4/8/Parameter 1961"
+                  ]
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "High Lower Thresh.",
+                  "type": "knob-fx",
+                  "data": {
+                    "version": 1,
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": [
+                    {
+                      "key": "Data",
+                      "value": "WithName[High Lower Thresh.]/Parameter 1936"
+                    },
+                    {
+                      "key": "Target",
+                      "value": "Parameter 25"
+                    },
+                    {
+                      "key": "QTarget",
+                      "value": "Parameter 1936"
+                    }
+                  ]
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "Yes",
+                  "showWhenDataModelInvalid": "Hide",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "860 102 394 156",
+                  "additionalInvalidatingHandles": [
+                    "IndexedEnabling/4/8/Parameter 1961"
+                  ]
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "High Lower Ratio",
+                  "type": "knob-fx",
+                  "data": {
+                    "version": 1,
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": [
+                    {
+                      "key": "Data",
+                      "value": "WithName[High Lower Ratio]/Parameter 1937"
+                    },
+                    {
+                      "key": "Target",
+                      "value": "Parameter 24"
+                    },
+                    {
+                      "key": "QTarget",
+                      "value": "Parameter 1937"
+                    }
+                  ]
+                },
+                "bounds": {
+                  "version": 2,
+                  "acceptsHWFocus": "Yes",
+                  "showWhenDataModelInvalid": "Hide",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "24 370 394 156",
+                  "additionalInvalidatingHandles": [
+                    "IndexedEnabling/4/8/Parameter 1961"
                   ]
                 }
               }
@@ -111780,7 +111816,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -111805,7 +111841,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -112494,7 +112530,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -112519,7 +112555,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -113300,7 +113336,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -113325,7 +113361,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -133538,7 +133574,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -133563,7 +133599,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -134062,7 +134098,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -134087,7 +134123,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -134281,7 +134317,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -134306,7 +134342,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -141397,7 +141433,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -141422,7 +141458,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -142575,7 +142611,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -142600,7 +142636,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },
@@ -159802,7 +159838,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "VITALEON 0.3.34",
+                  "name": "VITALEON 0.3.48",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -159827,7 +159863,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[VITALEON 0.3.34]/Parameter 0"
+                      "value": "WithName[VITALEON 0.3.48]/Parameter 0"
                     }
                   ]
                 },

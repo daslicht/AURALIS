@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.48
+
+- The COMP page follows Vital's multiband compressor instead of the alphabet. LEVELS holds the three band gains (LOW, BAND, HIGH) above mix, attack and release, so the three band levels sit side by side and on Q-Link 1 to 3. MODE keeps the band selector and the on switch, and LOW, BAND and HIGH each get a section with their upper and lower threshold and ratio in the graph's order. Every continuous value on the page is a dial again: the name heuristic had turned mix, attack and release into faders. No parameter index, range or default changed, so saved sounds keep their compressor settings. The other eight effect pages still use the alphabetical chunks.
+
 ## 0.3.34
 
 - The envelope time controls use Vital 1.0.6's ranges again: attack, decay and release end at 2.38 s, delay and hold at 1.41 s. 0.3.33 had raised all five to 10 s, which no Vital preset can describe. The quartic knob curve from 0.3.33 stays. Projects store the plain seconds, so a sound saved with a longer time starts at the range end.
