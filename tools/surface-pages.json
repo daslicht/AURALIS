@@ -1848,16 +1848,18 @@
           "compressor_low_upper_ratio",
           "compressor_low_lower_threshold",
           "compressor_low_lower_ratio"
-        ]
+        ],
+        "cols": 2
       },
       {
-        "title": "BAND",
+        "title": "MID",
         "items": [
           "compressor_band_upper_threshold",
           "compressor_band_upper_ratio",
           "compressor_band_lower_threshold",
           "compressor_band_lower_ratio"
-        ]
+        ],
+        "cols": 2
       },
       {
         "title": "HIGH",
@@ -1866,7 +1868,8 @@
           "compressor_high_upper_ratio",
           "compressor_high_lower_threshold",
           "compressor_high_lower_ratio"
-        ]
+        ],
+        "cols": 2
       }
     ]
   },

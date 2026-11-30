@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.50
+
+- The middle band of the COMP page is labelled `MID` (formerly `BAND`, the word Vital also uses for a band in general), and its four controls sit as two rows of threshold and ratio: the upper curve above, the lower curve below. `LOW` and `HIGH` use the same two-column grid. Sections can now ask for two columns; the page grid still holds three. The parameter names and their `Band …` captions are unchanged, they come from the Vital engine port.
+
 ## 0.3.49
 
 - The Q-Link slot proxies carry no label list in the skin any more. The parameter dump names a slot after the control it pointed at when it was written and hands over that control's choices, so 14 slots ended up in `replacementStrings`; the host read the 0..1 slot as a two-step switch, and the new COMP page showed `On/Off` for compressor high gain instead of its dB value. The plugin already prints the target's own text for a slot, so every slot (UI Control 1..16, Group N Slot 1..9) drops its entry.

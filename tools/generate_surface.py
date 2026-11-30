@@ -954,7 +954,7 @@ def pick_targets(children):
 # Three wide columns (308 px at x = 24, 356, 688): two rows of three fill the
 # content area, so a section carries at most six controls. The oscillator's
 # sound section shows its 16:9 graph in the first cell row and four controls.
-def cell_position(chart,section,slot):
+def cell_position(chart,section,slot,cols=3):
     if chart=='home':
         if slot<4:
             macro_w=(SCREEN_RIGHT-48-36)//4
@@ -984,6 +984,13 @@ def cell_position(chart,section,slot):
         # Its slot number stays 0: only the place on screen moves, not the Q-Link.
         if slot==0:return 424,166
         return 24+(slot-1)*(SMALL_W+8),ROW2 if FORCE else 372
+    if cols==2:
+        # 0.3.50 (user request): a band section holds one threshold/ratio pair per curve
+        # and shows them as two rows of two. The pair is centred, because two of the
+        # usual three columns would leave the right third of the page empty.
+        row,col=divmod(slot,2)
+        span=2*SLOT_W+24
+        return (SCREEN_RIGHT-span)//2+col*(SLOT_W+24),166+(ROW2-166)*row
     row,col=divmod(slot,3);return col_x(col),166+(ROW2-166)*row
 from surface_spec import DESTINATIONS
 all_children=[]
@@ -1125,7 +1132,7 @@ for i,view in enumerate(VIEWS):
                     children.append(conditional(ent(filter_name+' on','osc-switch-fx',{'version':1,'handleName':'Data'},
                         (24,76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName['+filter_name+' On]/'+handle(name))]),sec_show(0)))
                     continue
-                x,y=cell_position(chart,section,slot)
+                x,y=cell_position(chart,section,slot,part.get('cols',3))
                 home_width=((SCREEN_RIGHT-48-36)//4 if slot<4 else SLOT_W) if chart=='home' else None
                 # 0.3.34: the wave frame cell shares its row with the table knob.
                 narrow=isinstance(chart,int) and section==0 and slot==0

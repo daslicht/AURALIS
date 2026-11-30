@@ -12,7 +12,14 @@ CAT=json.loads((ROOT/'catalog.json').read_text())['controls']
 GROUPS=['HOME','OSC','FILTER','ENV','LFO','FX','OTHER']
 VIEWS=[]
 def add(group,title,tab,sections,color='osc',chart=None,member=0,hidden=False):
-    VIEWS.append(dict(group=group,title=title,tab=tab,sections=[dict(title=name,items=items) for name,items in sections],color=color,chart=chart,member=member,hidden=hidden))
+    # A section may carry a third element: how many control columns it wants. The plugin
+    # only reads title and items, so the key reaches the skin generator alone.
+    parts=[]
+    for part in sections:
+        entry=dict(title=part[0],items=part[1])
+        if len(part)>2:entry['cols']=part[2]
+        parts.append(entry)
+    VIEWS.append(dict(group=group,title=title,tab=tab,sections=parts,color=color,chart=chart,member=member,hidden=hidden))
 # Modulation targets grouped for the two-step picker (group page -> entry page).
 import re as _re
 DESTINATIONS=json.loads((ROOT/'catalog.json').read_text())['destinations']
@@ -81,12 +88,16 @@ add(5,'Effects overview','OVERVIEW',[('ORDER',[e+'_on' for e in effects])],'fx',
 # follows them, and each band gets its own section in the graph's order (upper curve,
 # then lower). The generic chunks below had scattered the 20 values over MAIN, TONE,
 # BANDS and MORE, which read as switches rather than ranges.
+# 0.3.50 (user request): the middle band is labelled MID, the word Vital uses for it
+# ('Band Gain' is also the generic word for any band), and a band section reads as one
+# threshold/ratio pair per curve, so those four controls sit in two columns instead of
+# three and a stray fourth cell.
 COMP_SECTIONS=[('LEVELS',['compressor_low_gain','compressor_band_gain','compressor_high_gain','compressor_mix','compressor_attack','compressor_release']),
     ('MODE',['compressor_enabled_bands','compressor_on']),
-    ('LOW',['compressor_low_upper_threshold','compressor_low_upper_ratio','compressor_low_lower_threshold','compressor_low_lower_ratio']),
-    ('BAND',['compressor_band_upper_threshold','compressor_band_upper_ratio','compressor_band_lower_threshold','compressor_band_lower_ratio']),
-    ('HIGH',['compressor_high_upper_threshold','compressor_high_upper_ratio','compressor_high_lower_threshold','compressor_high_lower_ratio'])]
-assert sorted([k for _,items in COMP_SECTIONS for k in items])==sorted(keys('compressor_')),'the COMP page must show every compressor parameter exactly once'
+    ('LOW',['compressor_low_upper_threshold','compressor_low_upper_ratio','compressor_low_lower_threshold','compressor_low_lower_ratio'],2),
+    ('MID',['compressor_band_upper_threshold','compressor_band_upper_ratio','compressor_band_lower_threshold','compressor_band_lower_ratio'],2),
+    ('HIGH',['compressor_high_upper_threshold','compressor_high_upper_ratio','compressor_high_lower_threshold','compressor_high_lower_ratio'],2)]
+assert sorted([k for part in COMP_SECTIONS for k in part[1]])==sorted(keys('compressor_')),'the COMP page must show every compressor parameter exactly once'
 for effect in effects:
     titles={'filter_fx':'FX FILTER','compressor':'COMP','distortion':'DISTORT'}
     if effect=='compressor':
