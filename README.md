@@ -41,7 +41,7 @@ Download the release ZIP from [dreyandersson.com/vitaleon](https://dreyandersson
 
 Save your edits with the MPC project. The plugin state, including imported tables and samples, is stored in the project.
 
-**LIBRARY > SAVE** writes the sounding state as a `.vital` file into `Content/Presets/User`, so a sound can leave the project: everything a Vital preset holds, its 772 controls, the three wavetables, the sample, the eight LFO shapes and the 64 modulation mappings. There is no text field on the MPC or the Force, so the file is named after the sound that is loaded; saving again replaces that name in `Presets/User`. The browser follows the saved file, so it can be loaded back at once; the host's PRESET list is fixed when the plugin is created and shows it after a restart. Saving a `.vitalbank` is not supported.
+**LIBRARY > SAVE** writes the sounding state back to the loaded `.vital` source file, replacing the original in its current folder. It saves everything a Vital preset holds: its 772 controls, the three wavetables, the sample, the eight LFO shapes and the 64 modulation mappings. Presets inside `.vitalbank` archives cannot be overwritten directly. The browser refreshes the source folder after a save; the host's PRESET list is fixed when the plugin is created and reflects file changes after a restart.
 
 ## Performance
 

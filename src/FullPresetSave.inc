@@ -3,10 +3,9 @@
 // value is read back from its parameter, so the file describes exactly what sounds; only
 // the parts no parameter carries come from savedAssets_ (three tables, the sample, the
 // eight LFO shapes and the 64 mapping curves).
-inline std::string Vitaleon::vitalPresetFolder(){return mpc::contentPath("Presets/User");}
 inline std::string Vitaleon::vitalPresetFileName(const std::string& loaded){
     // Neither the MPC nor the Force hands a plugin a text field, so the name comes from
-    // the sound that is loaded. SAVE replaces a same-named file in Presets/User.
+    // the sound that is loaded. This name is only used when the sound has no source file.
     std::string cleaned;
     bool space=false;
     for(unsigned char c:loaded){
@@ -60,10 +59,32 @@ inline Vitaleon::Json Vitaleon::buildVitalPreset(const std::string& name){
     return Json{{"synth_version",ProjectInfo::versionString},{"preset_name",name},
         {"author",author},{"comments",std::string()},{"settings",std::move(settings)}};
 }
-inline void Vitaleon::saveVitalPreset(){saveVitalPreset(vitalPresetFolder());}
+inline void Vitaleon::saveVitalPreset(){
+    std::string loaded;Asset source;
+    {std::lock_guard<std::mutex> lock(stateMutex_);loaded=loadedName_;source=selectedAsset_;}
+    if(source.path.empty()){
+        // Built-in or project-embedded sounds have no original disk file to replace.
+        saveVitalPreset(mpc::contentPath("Presets/User"));return;
+    }
+    if(!source.entry.empty()){
+        {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Save failed: a preset inside a bank cannot be replaced.";}
+        setLoadStatus(2);return;
+    }
+    std::filesystem::path path(source.path);std::string extension=path.extension().string();
+    for(auto& c:extension)c=char(std::tolower((unsigned char)c));
+    std::error_code ec;
+    if(extension!=".vital"||!std::filesystem::is_regular_file(path,ec)||ec){
+        {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Save failed: the loaded sound's source .vital file is unavailable.";}
+        setLoadStatus(2);return;
+    }
+    std::string displayTarget=path.string();
+    const auto relative=path.lexically_normal().lexically_relative(std::filesystem::path(mpc::pluginFolder()).lexically_normal());
+    if(!relative.empty()&&*relative.begin()!="..")displayTarget=relative.generic_string();
+    else displayTarget=(path.parent_path().filename()/path.filename()).generic_string();
+    writeVitalPreset(path.string(),loaded,displayTarget);
+}
 inline void Vitaleon::saveVitalPreset(const std::string& folder){
-    std::string loaded;
-    {std::lock_guard<std::mutex> lock(stateMutex_);loaded=loadedName_;}
+    std::string loaded;{std::lock_guard<std::mutex> lock(stateMutex_);loaded=loadedName_;}
     std::error_code ec;
     std::filesystem::create_directories(folder,ec);
     if(ec){
@@ -71,6 +92,10 @@ inline void Vitaleon::saveVitalPreset(const std::string& folder){
         setLoadStatus(2);return;
     }
     const std::string name=vitalPresetFileName(loaded);
+    writeVitalPreset(folder+"/"+name,loaded,"User/"+name);
+}
+inline void Vitaleon::writeVitalPreset(const std::string& path,const std::string& loaded,const std::string& displayTarget){
+    const std::string name=std::filesystem::path(path).filename().string();
     std::string text;
     try{
         std::lock_guard<std::mutex> lock(stateMutex_);
@@ -80,7 +105,7 @@ inline void Vitaleon::saveVitalPreset(const std::string& folder){
         setLoadStatus(2);return;
     }
     // Temp file and rename, like Favourites.json: a power cut leaves no half-written preset.
-    const std::string path=folder+"/"+name,temp=path+".tmp";
+    const std::string temp=path+".tmp";
     std::FILE* file=std::fopen(temp.c_str(),"wb");
     if(file==nullptr){
         {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Save failed: cannot write "+name+".";}
@@ -93,11 +118,12 @@ inline void Vitaleon::saveVitalPreset(const std::string& folder){
         {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Save failed: "+name+" was not written.";}
         setLoadStatus(2);return;
     }
-    {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Saved: User/"+name;}
+    {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Saved: "+displayTarget;}
     setLoadStatus(0);
     // Only the listing that already shows this folder is refreshed: a save must not move
     // the list the user is working in, the status line names the file instead.
     {std::lock_guard<std::mutex> lock(browserMutex_);
+     const std::string folder=std::filesystem::path(path).parent_path().string();
      if(!browser_.path.empty()&&browser_.path==folder&&browserJobs_.size()<16){
         BrowserJob job{12,folder,browser_.root};
         browserJobs_.push_back(std::move(job));browserPending_.fetch_add(1);

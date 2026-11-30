@@ -84,7 +84,7 @@ public:
     // No pending flag here: the service loop would write a second file from the same tap.
     // The folder is explicit so a host run of the checks never writes into Content/.
     std::string testSaveVitalPreset(const std::string& folder){saveVitalPreset(folder);std::lock_guard<std::mutex> lock(stateMutex_);return loadMessage_;}
-    std::string testPresetFolder()const{return vitalPresetFolder();}
+    std::string testPresetFolder()const{return mpc::contentPath("Presets/User");}
     const std::vector<std::string>& testImportNotes()const{return importNotes_;}
     int testTableCount(){return tableCount();}
     int testTableCursor()const{return tableCursor_;}
@@ -361,8 +361,8 @@ private:
     // LIBRARY > INIT (0.3.45, user request): a one-shot button that restores the Init
     // sound. Appended after every other parameter, so no existing index moves.
     int libraryInit_=-1;
-    // LIBRARY > SAVE (0.3.54, user request): writes the sounding state as a .vital file
-    // under Content/Presets/User. One-shot like INIT; the service thread writes the file.
+    // LIBRARY > SAVE writes back to the loaded loose .vital source file. One-shot like
+    // INIT; the service thread writes the file. Bank entries have no writable source file.
     int librarySave_=-1;
     std::atomic<bool> presetSavePending_{false};
     // A host that dumps or restores parameters writes values before it ever prepares
@@ -620,8 +620,8 @@ private:
     void saveVitalPreset();
     void saveVitalPreset(const std::string& folder);
     void servicePresetSave();
-    static std::string vitalPresetFolder();
     static std::string vitalPresetFileName(const std::string& loaded);
+    void writeVitalPreset(const std::string& path,const std::string& loaded,const std::string& displayTarget);
 
     void captureAssets();
     Json readAsset(const Asset& asset);
