@@ -1,4 +1,4 @@
-# Installing Vitaleon
+# Installing Auralis
 
 [Deutsch weiter unten](#installation-auf-deutsch)
 
@@ -11,21 +11,21 @@ Tested on an MPC Live II and an Akai Force. Other models are untested. On the Fo
 
 ## Steps
 
-1. Unzip the download. It contains the folder `Andersson Audio - VST - Vitaleon`. Keep the folder name exactly as it is.
+1. Unzip the download. It contains the folder `AnSolas - VST - Auralis`. Keep the folder name exactly as it is.
 2. Put that folder inside a folder named exactly `VST2 Plugins` at the top level of a drive. Create `VST2 Plugins` if it does not exist. Any of these drives works:
    - **Internal storage (recommended).** Connect the MPC to your computer in computer mode and copy the folder over, or copy it from a stick with the MPC's own file browser.
    - A USB stick, SD card or the built-in SSD.
 3. On the MPC open **Preferences > Enhancements (Beta)** and switch on **Enable Enhancements** and **External Plugin Support**.
 4. Plug in the drive, or restart the MPC if the plugin does not appear.
-5. Create a plugin track and choose **Vitaleon** under External Plugins.
+5. Create a plugin track and choose **Auralis** under External Plugins.
 
 The result looks like this:
 
 ```
-<drive>/VST2 Plugins/Andersson Audio - VST - Vitaleon/plugin.json
-<drive>/VST2 Plugins/Andersson Audio - VST - Vitaleon/VST/...
-<drive>/VST2 Plugins/Andersson Audio - VST - Vitaleon/Plugin Skins/...
-<drive>/VST2 Plugins/Andersson Audio - VST - Vitaleon/Content/...
+<drive>/VST2 Plugins/AnSolas - VST - Auralis/plugin.json
+<drive>/VST2 Plugins/AnSolas - VST - Auralis/VST/...
+<drive>/VST2 Plugins/AnSolas - VST - Auralis/Plugin Skins/...
+<drive>/VST2 Plugins/AnSolas - VST - Auralis/Content/...
 ```
 
 ## Your own sounds
@@ -35,7 +35,7 @@ The result looks like this:
 
 ## Factory sounds and wavetables
 
-The package includes 32 factory wavetables and 32 factory sounds. They are free to use with Vitaleon and in your own music, but they may not be redistributed. See `FACTORY-CONTENT-LICENSE.txt`.
+The package includes 32 factory wavetables and 32 factory sounds. They are free to use with Auralis and in your own music, but they may not be redistributed. See `FACTORY-CONTENT-LICENSE.txt`.
 
 ## Updating
 
@@ -43,7 +43,7 @@ Replace the folder with the new one. If you put your own files into its `Content
 
 ## Removing
 
-Delete the folder `Andersson Audio - VST - Vitaleon`.
+Delete the folder `AnSolas - VST - Auralis`.
 
 ## If it does not appear
 
@@ -65,13 +65,13 @@ Getestet auf einer MPC Live II und einer Akai Force. Andere Modelle sind ungetes
 
 ## Schritte
 
-1. Das ZIP entpacken. Es enthält den Ordner `Andersson Audio - VST - Vitaleon`. Den Ordnernamen nicht ändern.
+1. Das ZIP entpacken. Es enthält den Ordner `AnSolas - VST - Auralis`. Den Ordnernamen nicht ändern.
 2. Diesen Ordner in einen Ordner mit dem exakten Namen `VST2 Plugins` legen, der auf der obersten Ebene eines Laufwerks liegt. `VST2 Plugins` anlegen, falls er fehlt. Möglich sind:
    - **Interner Speicher (empfohlen).** Die MPC im Computer-Modus an den Rechner anschließen und den Ordner hinüberkopieren, oder ihn mit dem Dateibrowser der MPC von einem Stick kopieren.
    - USB-Stick, SD-Karte oder die eingebaute SSD.
 3. Auf der MPC **Preferences > Enhancements (Beta)** öffnen und **Enable Enhancements** sowie **External Plugin Support** einschalten.
 4. Das Laufwerk anstecken oder die MPC neu starten, falls das Plugin nicht erscheint.
-5. Eine Plugin-Spur anlegen und unter External Plugins **Vitaleon** wählen.
+5. Eine Plugin-Spur anlegen und unter External Plugins **Auralis** wählen.
 
 ## Eigene Sounds
 
@@ -80,7 +80,7 @@ Getestet auf einer MPC Live II und einer Akai Force. Andere Modelle sind ungetes
 
 ## Werkssounds und Werks-Wavetables
 
-Das Paket enthält 32 Werks-Wavetables und 32 Werkssounds. Du darfst sie frei mit Vitaleon und in eigener Musik benutzen, aber nicht weitergeben. Siehe `FACTORY-CONTENT-LICENSE.txt`.
+Das Paket enthält 32 Werks-Wavetables und 32 Werkssounds. Du darfst sie frei mit Auralis und in eigener Musik benutzen, aber nicht weitergeben. Siehe `FACTORY-CONTENT-LICENSE.txt`.
 
 ## Aktualisieren
 
@@ -88,7 +88,7 @@ Den Ordner durch den neuen ersetzen. Eigene Dateien aus dem Ordner `Content` vor
 
 ## Entfernen
 
-Den Ordner `Andersson Audio - VST - Vitaleon` löschen.
+Den Ordner `AnSolas - VST - Auralis` löschen.
 
 ## Wenn das Plugin nicht erscheint
 

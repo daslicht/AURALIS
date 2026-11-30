@@ -37,6 +37,7 @@ inline void Vitaleon::fxWaitIdle(){
 inline void Vitaleon::fxReset(){for(auto& channel:fxRing_)channel.fill(0.0f);fxRead_=0;fxWrite_=kFxLatency;fxLoad_.store(0);}
 inline void Vitaleon::prepare(double rate,int){
     std::lock_guard<std::mutex> lifecycle(lifecycleMutex_);
+    prepared_.store(true,std::memory_order_relaxed);
     preparedRate_=rate;engine_->setSampleRate(int(rate));
     syncFullControls(true,true);
     fxWaitIdle();
@@ -85,6 +86,7 @@ inline void Vitaleon::serviceLoop(){
         serviceRandomMidi();
         serviceFavourites();
         serviceMidiLearn();
+        servicePresetSave();
         const bool slotNames=slotNamesDirty_.exchange(false);
         if(slotNames)syncSlotNames();
         if(browserDisplayDirty_.exchange(false)||slotNames){

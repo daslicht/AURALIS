@@ -11190,40 +11190,40 @@
   "value": 0.0
  },
  {
-  "display": "-24dB",
+  "display": "0",
   "index": 1865,
   "name": "UI Control 1",
+  "value": 0.0
+ },
+ {
+  "display": "0",
+  "index": 1866,
+  "name": "UI Control 2",
+  "value": 0.0
+ },
+ {
+  "display": "0",
+  "index": 1867,
+  "name": "UI Control 3",
+  "value": 0.0
+ },
+ {
+  "display": "0",
+  "index": 1868,
+  "name": "UI Control 4",
+  "value": 0.0
+ },
+ {
+  "display": "-24dB",
+  "index": 1869,
+  "name": "UI Control 5",
   "value": 0.42381584644317627
  },
  {
-  "display": "4",
-  "index": 1866,
-  "name": "UI Control 2",
-  "value": 0.4285714328289032
- },
- {
-  "display": "262 Hz",
-  "index": 1867,
-  "name": "UI Control 3",
-  "value": 0.40625
- },
- {
-  "display": "50%",
-  "index": 1868,
-  "name": "UI Control 4",
-  "value": 0.5
- },
- {
-  "display": "0.5 ms",
-  "index": 1869,
-  "name": "UI Control 5",
-  "value": 0.5007121562957764
- },
- {
-  "display": "89.9 ms",
+  "display": "Unused",
   "index": 1870,
   "name": "UI Control 6",
-  "value": 0.6926976442337036
+  "value": 0.0
  },
  {
   "display": "Unused",
@@ -11304,40 +11304,40 @@
   "value": 0.0
  },
  {
-  "display": "-24dB",
+  "display": "0",
   "index": 1884,
   "name": "Group 0 Slot 1",
+  "value": 0.0
+ },
+ {
+  "display": "0",
+  "index": 1885,
+  "name": "Group 0 Slot 2",
+  "value": 0.0
+ },
+ {
+  "display": "0",
+  "index": 1886,
+  "name": "Group 0 Slot 3",
+  "value": 0.0
+ },
+ {
+  "display": "0",
+  "index": 1887,
+  "name": "Group 0 Slot 4",
+  "value": 0.0
+ },
+ {
+  "display": "-24dB",
+  "index": 1888,
+  "name": "Group 0 Slot 5",
   "value": 0.42381584644317627
  },
  {
-  "display": "4",
-  "index": 1885,
-  "name": "Group 0 Slot 2",
-  "value": 0.4285714328289032
- },
- {
-  "display": "262 Hz",
-  "index": 1886,
-  "name": "Group 0 Slot 3",
-  "value": 0.40625
- },
- {
-  "display": "50%",
-  "index": 1887,
-  "name": "Group 0 Slot 4",
-  "value": 0.5
- },
- {
-  "display": "0.5 ms",
-  "index": 1888,
-  "name": "Group 0 Slot 5",
-  "value": 0.5007121562957764
- },
- {
-  "display": "89.9 ms",
+  "display": "Unused",
   "index": 1889,
   "name": "Group 0 Slot 6",
-  "value": 0.6926976442337036
+  "value": 0.0
  },
  {
   "display": "Unused",
@@ -12441,6 +12441,12 @@
   "display": "Off",
   "index": 2073,
   "name": "Effect Enabled 9",
+  "value": 0.0
+ },
+ {
+  "display": "Save",
+  "index": 2074,
+  "name": "Save Preset",
   "value": 0.0
  }
 ]

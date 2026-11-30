@@ -38,10 +38,16 @@ A file is refused, and the current sound stays untouched, when:
 
 Every imported sound starts at **1x oversampling** and with at most **eight voices**, because most presets are saved with 2x oversampling and the MPC's processor is small. Oversampling can be raised under HOME > VOICES and is saved with the project; eight voices is the limit of the voice control. The preset file itself is never changed.
 
+## What can be written
+
+**LIBRARY > SAVE** writes the sounding state as a `.vital` file into `Content/Presets/User`. The file carries what a Vital preset carries: every control value, the 64 modulation routes with their sources, targets and mapping curves, the eight LFO shapes, the three wavetables and the embedded sample. It names `1.0.6` as its synth version and the 1.0 numbering for unison stacks, which is what this engine stores.
+
+The file describes the sound as it plays here, with the two import settings applied: no text field exists on the MPC or the Force, so the name comes from the loaded sound, an existing file is never replaced (the next free number is used), and a sound saved with a raised oversampling is written as it stands while this plugin reads every preset back at 1x.
+
 ## Not available
 
 - Text-to-wavetable, online services and account downloads
 - Custom tuning files
 - FLAC and MP3
-- Saving to `.vital` or `.vitalbank`
+- Writing a `.vitalbank` (single `.vital` files only)
 - The desktop interface, the 3D wavetable view and the wavetable component editor

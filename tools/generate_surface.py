@@ -856,23 +856,28 @@ def add_library(c):
     # tighter than it was: still every button over the 64 x 52 minimum, right edge 990.
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
-    c.append(label('Page',(384,124,64,26),MUTED,18,value='Favourite Step'))
-    c.append(nav_button('PREV',456,108,80,52,'Previous Files'));c.append(nav_button('NEXT',544,108,80,52,'Next Files'))
+    # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
+    # row was full, so the wheel's page label is gone: the same page number already ends the
+    # status line ("... Page 2/5"), and the buttons slide 72 px left to make room for SAVE.
+    c.append(nav_button('PREV',384,108,80,52,'Previous Files'));c.append(nav_button('NEXT',472,108,80,52,'Next Files'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
     # installed sound has played once). It sits last in the command row, where a tap
     # cannot land on a drive or a bank by accident. 72 px wide: check_surface requires
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
-    c.extend(dice_button('Random preset',632,108,72,52,'Random Preset'))
+    c.extend(dice_button('Random preset',560,108,72,52,'Random Preset'))
     # One-shot like the dice: the plugin arms the learn mode and returns the handle to
     # 0, so a second tap cancels and the button never looks switched on.
-    c.append(nav_button('LEARN',712,108,64,52,'Random MIDI Learn',steady=True))
-    c.append(nav_button('FAV',784,108,64,52,'Favourite MIDI Learn',steady=True))
+    c.append(nav_button('LEARN',640,108,64,52,'Random MIDI Learn',steady=True))
+    c.append(nav_button('FAV',712,108,64,52,'Favourite MIDI Learn',steady=True))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
-    c.append(nav_button('FAVS',856,108,64,52,'Favourites Only'))
+    c.append(nav_button('FAVS',784,108,64,52,'Favourites Only'))
     # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
-    # and curves). Same one-shot write as the dice, last in the row (right edge 992).
-    c.append(nav_button('INIT',928,108,64,52,'Init Sound'))
+    # and curves). Same one-shot write as the dice.
+    c.append(nav_button('INIT',856,108,64,52,'Init Sound'))
+    # 0.3.54 (user request): SAVE writes the sound to Content/Presets/User as a .vital
+    # file. One-shot like INIT, and steady so a momentary write never looks switched on.
+    c.append(nav_button('SAVE',928,108,64,52,'Save Preset',steady=True))
     # The heart in front of the message line says whether the LOADED preset carries a heart
     # (filled) or not (outline); the text moved right by its width.
     c.append(ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(24,status_y+2,26,22)))

@@ -79,6 +79,12 @@ public:
     }
     void testImport(const nlohmann::json& data){std::lock_guard<std::mutex> life(lifecycleMutex_);std::lock_guard<std::mutex> state(stateMutex_);fxWaitIdle();loadPreset(data);syncFullControls(true,true);connectRoutes();engine_->checkOversampling();warmGraph();refreshProxies();}
     const nlohmann::json& testAssets()const{return savedAssets_;}
+    // 0.3.54: the exported preset, so a check can load it back and compare the sound.
+    nlohmann::json testBuildVitalPreset(){std::lock_guard<std::mutex> lock(stateMutex_);return buildVitalPreset(loadedName_);}
+    // No pending flag here: the service loop would write a second file from the same tap.
+    // The folder is explicit so a host run of the checks never writes into Content/.
+    std::string testSaveVitalPreset(const std::string& folder){saveVitalPreset(folder);std::lock_guard<std::mutex> lock(stateMutex_);return loadMessage_;}
+    std::string testPresetFolder()const{return vitalPresetFolder();}
     const std::vector<std::string>& testImportNotes()const{return importNotes_;}
     int testTableCount(){return tableCount();}
     int testTableCursor()const{return tableCursor_;}
@@ -352,6 +358,13 @@ private:
     // LIBRARY > INIT (0.3.45, user request): a one-shot button that restores the Init
     // sound. Appended after every other parameter, so no existing index moves.
     int libraryInit_=-1;
+    // LIBRARY > SAVE (0.3.54, user request): writes the sounding state as a .vital file
+    // under Content/Presets/User. One-shot like INIT; the service thread writes the file.
+    int librarySave_=-1;
+    std::atomic<bool> presetSavePending_{false};
+    // A host that dumps or restores parameters writes values before it ever prepares
+    // audio; SAVE must not put files on disk from such a write.
+    std::atomic<bool> prepared_{false};
     int routeNext_[4]={-1,-1,-1,-1},routeText_=-1,routeModeText_=-1;
     // 0.3.47 (user report): the ROUTING page is a radio now. One button per
     // source and destination plus the third mode button; the destination
@@ -598,6 +611,14 @@ private:
     LineGenerator* selectedCurve(){return getBool(curveTarget_)?engine_->getModulationBank().atIndex(getInt(routeSelect_)-1)->modulation_processor->lineMapGenerator():engine_->getLfoSource(getInt(lfoSelect_)-1);}
     void defaultTables();
 
+    // 0.3.54: writing a .vital preset (FullPresetSave.inc). The file describes the
+    // sounding state, so it reads the parameters, not the project chunk.
+    Json buildVitalPreset(const std::string& name);
+    void saveVitalPreset();
+    void saveVitalPreset(const std::string& folder);
+    void servicePresetSave();
+    static std::string vitalPresetFolder();
+    static std::string vitalPresetFileName(const std::string& loaded,const std::string& folder);
 
     void captureAssets();
     Json readAsset(const Asset& asset);
@@ -612,6 +633,7 @@ private:
 #include "FullAssets.inc"
 #include "FullLibrary.inc"
 #include "FullStorage.inc"
+#include "FullPresetSave.inc"
 #include "FullNavigation.inc"
 #include "FullTables.inc"
 #include "FullSamples.inc"

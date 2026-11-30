@@ -1,5 +1,5 @@
 #!/bin/sh
-# Deploy the built Vitaleon folder to an Akai Force over SSH.
+# Deploy the built Auralis folder to an Akai Force over SSH.
 #
 # The plugin folder is replaced as a whole, so a stale file inside it (an old
 # skin, an old .so) cannot survive an update. The previous folder is deleted
@@ -22,10 +22,10 @@ set -eu
 HOST=${VITALEON_FORCE_HOST:-192.168.178.23}
 KEY=${VITALEON_FORCE_KEY:-$HOME/.ssh/akai-force}
 DRIVE=${VITALEON_FORCE_DRIVE:-/media/FORCE SSD}
-NAME="Andersson Audio - VST - Vitaleon"
+NAME="AnSolas - VST - Auralis"
 SRC="build/$NAME"
 PLUGINS="$DRIVE/VST2 Plugins"
-STAGE="$DRIVE/.vitaleon-stage"
+STAGE="$DRIVE/.auralis-stage"
 reboot=no
 dry=no
 for arg in "$@"; do

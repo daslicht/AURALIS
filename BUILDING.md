@@ -1,6 +1,6 @@
-# Building Vitaleon
+# Building Auralis
 
-Vitaleon is built with Akai's MPC Plugin Builder SDK. The SDK compiles the 32-bit and 64-bit ARM libraries for the MPC and a native library for tests on the build computer.
+Auralis is built with Akai's MPC Plugin Builder SDK. The SDK compiles the 32-bit and 64-bit ARM libraries for the MPC and a native library for tests on the build computer.
 
 ## 1. Get the SDK at the right commit and patch it
 
@@ -17,7 +17,7 @@ git clone https://github.com/Andersson-Audio/vitaleon.git plugins/Vitaleon
 git apply plugins/Vitaleon/sdk-patches/sdk-local-changes.patch
 ```
 
-The patch adds hooks to the SDK framework that Vitaleon needs (state restore as one transaction, a program list that can change, parameter writes without callbacks). [sdk-patches/README.md](sdk-patches/README.md) explains each change. Without it Vitaleon does not compile.
+The patch adds hooks to the SDK framework that Auralis needs (state restore as one transaction, a program list that can change, parameter writes without callbacks). [sdk-patches/README.md](sdk-patches/README.md) explains each change. Without it Auralis does not compile.
 
 Follow the SDK's own `GETTING_STARTED.md` to install its toolchain.
 
@@ -29,7 +29,7 @@ From the SDK folder:
 python tools/build.py plugins/Vitaleon
 ```
 
-The result is `plugins/Vitaleon/build/Andersson Audio - VST - Vitaleon/`, ready to copy into `VST2 Plugins` on a drive. The build takes about five minutes on a current machine.
+The result is `plugins/Vitaleon/build/AnSolas - VST - Auralis/`, ready to copy into `VST2 Plugins` on a drive. The build takes about five minutes on a current machine.
 
 ## 3. Tests
 

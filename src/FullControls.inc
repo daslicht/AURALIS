@@ -171,6 +171,10 @@ inline void Vitaleon::createControls(){
     for(int i=0;i<9;++i){const auto id="effect_name_"+std::to_string(i+1),name="FX Name "+std::to_string(i+1);auto p=mpc::choiceParam(id.c_str(),name.c_str(),effectChoices);p.automatable=false;effectNames_[size_t(i)]=addParam(p);}
     {auto p=mpc::intParam("effect_position","Effect Position",0,8,0);p.automatable=false;effectPosition_=addParam(p);}
     for(int i=0;i<9;++i){const auto id="effect_enabled_"+std::to_string(i+1),name="Effect Enabled "+std::to_string(i+1);auto p=mpc::boolParam(id.c_str(),name.c_str(),false);p.automatable=false;effectEnabled_[size_t(i)]=addParam(p);}
+    // LIBRARY > SAVE (0.3.54, user request), appended after every other parameter. The
+    // tap writes the sounding state as a .vital file; the service thread does the disk
+    // work, the handle returns to 0 so no host repaint can leave it lit.
+    {auto p=mpc::boolParam("library_save","Save Preset",false);p.automatable=false;librarySave_=addParam(p);}
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every
     // instance starts with the same remote controls.

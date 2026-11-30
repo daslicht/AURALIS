@@ -192,6 +192,49 @@ int main(int argc,char** argv){
   auto broken=modern;broken["settings"]["filter_1_model"]=99;threw=false;try{synth->testImport(broken);}catch(...){threw=true;}
   check(threw&&synth->get(synth->controlIndex("filter_1_cutoff"))==64,"out-of-range engine value is still rejected before sound mutation");
   synth->testImport(ramps);check(synth->testImportNotes().empty(),"clean import clears earlier notes");}
+ // Saving (0.3.54): the exported .vital carries the sounding state, and loading it back
+ // restores the same control values and the same embedded tables, sample and curves.
+ {synth->testImport(ramps);
+  synth->set(synth->controlIndex("filter_1_cutoff"),41.5f);
+  synth->set(synth->controlIndex("env_2_attack"),.37f);settle();
+  const auto exported=synth->testBuildVitalPreset();
+  check(exported["synth_version"]=="1.0.6"&&exported["settings"].is_object(),"the export names the engine version and carries a settings object");
+  check(exported["settings"]["filter_1_cutoff"]==41.5f&&exported["settings"]["wavetables"].size()==3&&exported["settings"]["lfos"].size()==8,"the export carries every control, the three tables and the eight LFO shapes");
+  const auto beforeExport=synth->testAssets();
+  synth->testImport(exported);
+  check(synth->get(synth->controlIndex("filter_1_cutoff"))==41.5f&&std::abs(synth->get(synth->controlIndex("env_2_attack"))-.37f)<1e-6,"the exported preset loads back with the same control values");
+  {const auto after=synth->testAssets();std::vector<std::string> differing;
+   for(const char* key:{"wavetables","sample","lfos","line_mappings"}){
+       const bool missing=after.count(key)!=size_t(beforeExport.count(key));
+       if(missing||(after.count(key)&&after[key]!=beforeExport[key]))differing.push_back(key);}
+   if(!differing.empty()){std::cout<<"asset_round_trip_differs=";for(const auto& key:differing)std::cout<<key<<",";std::cout<<std::endl;}
+   check(differing.empty(),"the exported preset embeds the same tables, sample and curves");}
+  check(synth->testImportNotes().empty(),"a preset this project wrote imports without omissions");
+  // A route survives with its source and its target, not only its amount.
+  nlohmann::json routed={{"synth_version","1.0.6"},{"settings",{{"filter_1_cutoff",30},{"modulations",nlohmann::json::array({{{"source","lfo_1"},{"destination","filter_1_cutoff"}}})}}}};
+  synth->testImport(routed);
+  const auto withRoute=synth->testBuildVitalPreset();
+  check(withRoute["settings"]["modulations"].size()==1&&withRoute["settings"]["modulations"][0]["source"]=="lfo_1"&&withRoute["settings"]["modulations"][0]["destination"]=="filter_1_cutoff","a connected route is written with its source and its target");
+  synth->testImport(withRoute);
+  check(synth->displayText(id("route_1_source"))!="None","the written route loads back connected");
+  // SAVE writes the file and never replaces an existing one. The check uses a temporary
+  // folder, so running the native checks from the project writes nothing into Content/.
+  const std::string saveFolder=(std::filesystem::temp_directory_path()/"auralis-save-test").string();
+  {std::error_code ec;std::filesystem::remove_all(saveFolder,ec);}
+  const std::string message=synth->testSaveVitalPreset(saveFolder);
+  check(message.rfind("Saved: User/",0)==0,"SAVE reports the file it wrote");
+  const std::string file=saveFolder+"/"+message.substr(12);
+  {std::ifstream in(file);nlohmann::json written;in>>written;
+   check(written["synth_version"]=="1.0.6"&&written["settings"]["filter_1_cutoff"]==30,"the saved file holds the sounding state");}
+  const std::string second=synth->testSaveVitalPreset(saveFolder);
+  std::cout<<"save_message_1="<<message<<std::endl<<"save_message_2="<<second<<std::endl;
+  check(second!=message&&second.rfind("Saved: User/",0)==0,"a second SAVE writes a new file instead of overwriting");
+  // The fixture must look untouched afterwards: the LIBRARY tests below walk its folders,
+  // and an extra folder would move every row by one.
+  {std::error_code ec;std::filesystem::remove_all(saveFolder,ec);
+   if(ec)std::cout<<"save_cleanup_failed="<<ec.message()<<std::endl;
+   check(!std::filesystem::exists(saveFolder),"the save test cleans up after itself");}
+  synth->testImport(ramps);}
  // Effects mixed to exactly 0 behind a macro are not processed; anything else keeps running.
  {auto settleFx=[&]{for(int i=0;i<40;++i){render();std::this_thread::sleep_for(std::chrono::milliseconds(2));}};
   nlohmann::json gated={{"synth_version","1.0.6"},{"settings",{{"reverb_on",1},{"reverb_dry_wet",0},{"delay_on",1},{"delay_dry_wet",0},{"chorus_on",1},{"chorus_dry_wet",0.3},{"macro_control_1",0},

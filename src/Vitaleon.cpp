@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Vitaleon by Andersson Audio. Experimental Vital-engine port, not official Vital.
+// Auralis by AnSolas. Experimental Vital-engine port, not official Vital.
 // MIDI -> Vital voices / wavetable oscillators -> Vital filter / ADSR -> stereo.
 // The base class retains the 0.1.x state schema for conversion. FullSynth.h adds the full engine,
 // asset imports, modulation, effects and MPC graphics around the same DSP core.
@@ -122,8 +122,8 @@ protected:
     }
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
-        info.name = "Vitaleon"; info.vendor = "Andersson Audio";
-        info.uniqueId = MPC_FOURCC('A','l','7','q'); info.version = 319; info.latencySamples = 128; /* effect pipeline, see FullSynth.h */
+        info.name = "Auralis"; info.vendor = "AnSolas";
+        info.uniqueId = MPC_FOURCC('A','u','r','l'); info.version = 319; info.latencySamples = 128; /* effect pipeline, see FullSynth.h */
         info.isInstrument = true; info.wantsMidi = true;
         info.numInputs = 0; info.numOutputs = 2;
         return info;

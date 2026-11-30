@@ -334,6 +334,20 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         if(plain>0.5f){publish(index,0);initSound();}
         return true;
     }
+    if(index==librarySave_){
+        // One-shot like INIT: the tap writes 1, the command goes back to 0 in the same
+        // call and the service thread writes the file (the host callback stays off disk).
+        if(plain>0.5f){
+            publish(index,0);
+            // A parameter dump or restore written before prepare() must not write a file:
+            // the skin tool dumps every switch, and a project restore sets them too.
+            if(!prepared_.load(std::memory_order_relaxed))return true;
+            {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Saving preset...";}
+            presetSavePending_.store(true,std::memory_order_relaxed);
+            setLoadStatus(0);requestService(false);
+        }
+        return true;
+    }
     if(index==libraryFavouriteStep_){
         // The wheel of the favourites list moves the cursor and the page follows it. While
         // the view is off the same cell pages the drive browser, so the control is never
@@ -457,6 +471,7 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
     return false;
 }
 inline bool Vitaleon::formatLibrary(int index,std::string& out){
+    if(index==librarySave_){out="Save";return true;}
     if(libraryRows_<0)return false;
     const bool filtered=favouritesFiltered();
     if(index>=libraryNames_&&index<libraryNames_+12){int row=(index-libraryNames_)/2,part=(index-libraryNames_)%2,file=libraryFile(row);
