@@ -74,7 +74,48 @@ inline void Vitaleon::restoreAssets(const Json& state,bool tables,bool samples){
     if(samples&&state.count("sample")&&!state["sample"].is_null())loadSampleState(state["sample"]);
     if(state.count("lfos")){vitaleon_assets::require(state["lfos"].size()<=8,"Too many LFOs");for(size_t i=0;i<state["lfos"].size();++i)loadCurve(engine_->getLfoSource(int(i)),state["lfos"][i]);}
     if(state.count("line_mappings")){vitaleon_assets::require(state["line_mappings"].size()<=64,"Too many mappings");for(size_t i=0;i<state["line_mappings"].size();++i)loadCurve(engine_->getModulationBank().atIndex(int(i))->modulation_processor->lineMapGenerator(),state["line_mappings"][i]);}
-    captureAssets();for(const char* key:{"preset_name","author"}){if(state.count(key))savedAssets_[key]=state[key];else savedAssets_.erase(key);}curveSelectionChanged_.store(true);
+    captureAssets();for(const char* key:{"preset_name","author"}){if(state.count(key))savedAssets_[key]=state[key];else savedAssets_.erase(key);}
+    // The project carries the macro names with the sound; an older project has none and
+    // keeps the names the controls were built with. loadPreset() puts a preset's own
+    // names on top of this, because Vital keeps them outside the settings block.
+    macroNamesSet_=state.count("macro_names")&&state["macro_names"].is_array();
+    for(int i=0;i<4;++i)macroNames_[size_t(i)]="Macro "+std::to_string(i+1);
+    if(macroNamesSet_){
+        const auto& names=state["macro_names"];
+        for(int i=0;i<4&&i<int(names.size());++i)
+            if(names[size_t(i)].is_string())macroNames_[size_t(i)]=cleanMacroName(names[size_t(i)].get<std::string>(),i);
+        savedAssets_["macro_names"]=Json(macroNames_);
+    }else savedAssets_.erase("macro_names");
+    applyMacroNames();
+    curveSelectionChanged_.store(true);
+}
+inline std::string Vitaleon::cleanMacroName(const std::string& raw,int index){
+    // A macro name is a display name of a control, so it has to survive one line: breaks,
+    // tabs and control bytes become a single space, edges and doubles are dropped.
+    std::string cleaned;bool space=false;
+    for(unsigned char c:raw){
+        if(c<32||c==127||c==' '){space=!cleaned.empty();continue;}
+        if(space){cleaned+=' ';space=false;}
+        cleaned+=char(c);
+    }
+    // 18 bytes fit one HOME cell beside its dial; a cut must not split a UTF-8 character.
+    constexpr size_t kMaxBytes=18;
+    if(cleaned.size()>kMaxBytes){size_t end=kMaxBytes;while(end>0&&(uint8_t(cleaned[end])&0xc0)==0x80)--end;cleaned.resize(end);}
+    while(!cleaned.empty()&&cleaned.back()==' ')cleaned.pop_back();
+    if(cleaned.empty())return "Macro "+std::to_string(index+1);
+    return cleaned;
+}
+inline void Vitaleon::applyMacroNames(){
+    // Same renaming path the Q-Link slots use: the host re-reads the parameter names and
+    // the slot captions follow in the service thread.
+    for(int i=0;i<4;++i){
+        const int index=controlIndex("macro_control_"+std::to_string(i+1));
+        if(index<0)continue;
+        const std::string& wanted=macroNamesSet_?macroNames_[size_t(i)]:macroDeclared_[size_t(i)];
+        auto& target=params_[size_t(index)];
+        if(target.name!=wanted)target.name=wanted;
+    }
+    slotNamesDirty_.store(true,std::memory_order_relaxed);
 }
 inline void Vitaleon::loadPreset(const Json& preset){
     using namespace vitaleon_assets;
@@ -168,6 +209,19 @@ inline void Vitaleon::loadPreset(const Json& preset){
     }
     if(preparedSample)loadSampleState(s["sample"],preparedSample.get());
     restoreAssets(s,false,false);savedAssets_["preset_name"]=preset.value("preset_name",std::string("Imported"));savedAssets_["author"]=preset.value("author",std::string());
+    // Vital writes the renamed macros beside preset_name (macro1..macro4), not into
+    // settings: read them here, on top of the defaults restoreAssets() just set.
+    macroNamesSet_=false;
+    for(int i=0;i<4;++i){
+        const std::string key="macro"+std::to_string(i+1);
+        if(preset.count(key)&&preset[key].is_string())macroNamesSet_=true;
+    }
+    for(int i=0;i<4;++i){
+        const std::string key="macro"+std::to_string(i+1);
+        macroNames_[size_t(i)]=preset.count(key)&&preset[key].is_string()?cleanMacroName(preset[key].get<std::string>(),i):"Macro "+std::to_string(i+1);
+    }
+    if(macroNamesSet_)savedAssets_["macro_names"]=Json(macroNames_);else savedAssets_.erase("macro_names");
+    applyMacroNames();
     // A preset brings its own tables, sample and LFO shapes. The file selectors go
     // back to "Built-in / current" so they never name a file that is no longer loaded
     // (seen on the Live II: table 14 chosen, factory sound loaded, selector still said 14).

@@ -319,6 +319,9 @@ inline void Vitaleon::serviceChanges(bool rebuild){
     {
         if(programReset_.exchange(false)){
             curveEdits_.store(0);
+            // INIT brings the factory macro names back, like the tables and curves.
+            macroNamesSet_=false;for(int i=0;i<4;++i)macroNames_[size_t(i)]="Macro "+std::to_string(i+1);
+            savedAssets_.erase("macro_names");applyMacroNames();
             defaultTables();
             engine_->getSample()->init();savedAssets_.erase("sample");
             for(int i=0;i<8;++i)engine_->getLfoSource(i)->initTriangle();

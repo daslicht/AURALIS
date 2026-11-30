@@ -14,6 +14,8 @@ Vitaleon uses the publicly available Vital **1.0.6** synthesis source. It is not
 
 Embedded wavetables, samples, the eight LFO curves and all 64 modulation mappings of a sound are stored with the MPC project. A saved project does not need the original files any more.
 
+The four macro names a sound carries (`macro1`…`macro4`, renamed in Vital Desktop) are read as well and shown as the names of the macro knobs. Each name is trimmed to one line and to 18 characters, the width of one HOME cell; a sound without names, INIT and older projects keep the names the controls were built with.
+
 ## How newer presets are handled
 
 The importer loads everything this engine can represent and tells you what it left out. A sound with omissions shows **Loaded with changes** and the first reason in the status line.
@@ -42,7 +44,9 @@ Every imported sound starts at **1x oversampling** and with at most **eight voic
 
 **LIBRARY > SAVE** writes the sounding state as a `.vital` file into `Content/Presets/User`. The file carries what a Vital preset carries: every control value, the 64 modulation routes with their sources, targets and mapping curves, the eight LFO shapes, the three wavetables and the embedded sample. It names `1.0.6` as its synth version and the 1.0 numbering for unison stacks, which is what this engine stores.
 
-The file describes the sound as it plays here, with the two import settings applied: no text field exists on the MPC or the Force, so the name comes from the loaded sound, an existing file is never replaced (the next free number is used), and a sound saved with a raised oversampling is written as it stands while this plugin reads every preset back at 1x.
+The four macro names are written beside the preset name, as Vital does, so a file saved here opens in Vital with the same names.
+
+The file describes the sound as it plays here, with the two import settings applied: no text field exists on the MPC or the Force, so the name comes from the loaded sound, saving replaces the `.vital` file the sound came from (a sound inside a bank is refused, a built-in or project-embedded sound is written to `Content/Presets/User`), and a sound saved with a raised oversampling is written as it stands while this plugin reads every preset back at 1x.
 
 ## Not available
 

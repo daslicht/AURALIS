@@ -56,8 +56,12 @@ inline Vitaleon::Json Vitaleon::buildVitalPreset(const std::string& name){
     if(authorEntry!=savedAssets_.end()&&authorEntry->is_string())author=authorEntry->get<std::string>();
     // 1.0.6 is the version of the engine port and the numbering this project stores:
     // newer unison stack types are translated on import, never written back.
-    return Json{{"synth_version",ProjectInfo::versionString},{"preset_name",name},
+    Json data={{"synth_version",ProjectInfo::versionString},{"preset_name",name},
         {"author",author},{"comments",std::string()},{"settings",std::move(settings)}};
+    // Vital keeps the renamed macros beside the preset name, so a file saved here opens
+    // in Vital Desktop with the same four names it shows on the Force.
+    for(int i=0;i<4;++i)data["macro"+std::to_string(i+1)]=macroNames_[size_t(i)];
+    return data;
 }
 inline void Vitaleon::saveVitalPreset(){
     std::string loaded;Asset source;

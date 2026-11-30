@@ -235,6 +235,30 @@ int main(int argc,char** argv){
    if(ec)std::cout<<"save_cleanup_failed="<<ec.message()<<std::endl;
    check(!std::filesystem::exists(saveFolder),"the save test cleans up after itself");}
   synth->testImport(ramps);}
+  // Macro names (0.0.2): Vital stores a renamed macro beside the preset name, and this
+  // project shows it as the macro control's own name, so HOME, the strip and the matrix
+  // follow without a skin change.
+  {const int count=synth->numParams();
+   const std::string declared=synth->testParamName("macro_control_1");
+   nlohmann::json named={{"synth_version","1.0.6"},{"macro1","Cutoff"},{"macro2","Reso"},{"macro4","Space"},
+     {"settings",{{"filter_1_cutoff",30}}}};
+   synth->testImport(named);
+   check(synth->testParamName("macro_control_1")=="Cutoff"&&synth->testParamName("macro_control_2")=="Reso"&&synth->testParamName("macro_control_4")=="Space","a preset's macro names rename the macro controls");
+   check(synth->testParamName("macro_control_3")=="Macro 3","a macro the preset leaves unnamed takes its default name");
+   const auto naming=synth->testBuildVitalPreset();
+   check(naming["macro1"]=="Cutoff"&&naming["macro2"]=="Reso"&&naming["macro3"]=="Macro 3"&&naming["macro4"]=="Space","SAVE writes the macro names back for Vital Desktop");
+   check(synth->numParams()==count,"macro names add no parameter and move no id");
+   {const auto assets=synth->testAssets();
+    check(assets.count("macro_names")&&assets["macro_names"].size()==4&&assets["macro_names"][0]=="Cutoff","a project keeps the macro names with the sound");}
+   nlohmann::json messy={{"synth_version","1.0.6"},{"macro1","  Low\nCut  "},{"macro2",""},{"macro3","12345678901234567\xC3\xB6"},{"macro4","Auralis Macro Name Long"},
+     {"settings",nlohmann::json::object()}};
+   synth->testImport(messy);
+   check(synth->testParamName("macro_control_1")=="Low Cut","a macro name is trimmed and loses its line breaks");
+   check(synth->testParamName("macro_control_2")=="Macro 2","an empty macro name falls back to the default");
+   check(synth->testParamName("macro_control_3")=="12345678901234567","a cut at 18 bytes never splits a UTF-8 character");
+   check(synth->testParamName("macro_control_4")=="Auralis Macro Name","a long macro name is cut to what one cell shows");
+   synth->testImport(ramps);
+   check(synth->testParamName("macro_control_1")==declared,"a preset without names leaves the built-in names as they were");}
  // Effects mixed to exactly 0 behind a macro are not processed; anything else keeps running.
  {auto settleFx=[&]{for(int i=0;i<40;++i){render();std::this_thread::sleep_for(std::chrono::milliseconds(2));}};
   nlohmann::json gated={{"synth_version","1.0.6"},{"settings",{{"reverb_on",1},{"reverb_dry_wet",0},{"delay_on",1},{"delay_dry_wet",0},{"chorus_on",1},{"chorus_dry_wet",0.3},{"macro_control_1",0},
