@@ -1852,7 +1852,7 @@
         "cols": 2
       },
       {
-        "title": "MID",
+        "title": "BAND",
         "items": [
           "compressor_band_upper_threshold",
           "compressor_band_upper_ratio",

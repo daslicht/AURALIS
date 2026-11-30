@@ -88,14 +88,13 @@ add(5,'Effects overview','OVERVIEW',[('ORDER',[e+'_on' for e in effects])],'fx',
 # follows them, and each band gets its own section in the graph's order (upper curve,
 # then lower). The generic chunks below had scattered the 20 values over MAIN, TONE,
 # BANDS and MORE, which read as switches rather than ranges.
-# 0.3.50 (user request): the middle band is labelled MID, the word Vital uses for it
-# ('Band Gain' is also the generic word for any band), and a band section reads as one
-# threshold/ratio pair per curve, so those four controls sit in two columns instead of
-# three and a stray fourth cell.
+# 0.3.50 (user request): a band section reads as one threshold/ratio pair per curve, so
+# those four controls sit in two columns instead of three and a stray fourth cell. 0.3.52
+# puts the middle section back to BAND, Vital's own name for it.
 COMP_SECTIONS=[('LEVELS',['compressor_low_gain','compressor_band_gain','compressor_high_gain','compressor_mix','compressor_attack','compressor_release']),
     ('MODE',['compressor_enabled_bands','compressor_on']),
     ('LOW',['compressor_low_upper_threshold','compressor_low_upper_ratio','compressor_low_lower_threshold','compressor_low_lower_ratio'],2),
-    ('MID',['compressor_band_upper_threshold','compressor_band_upper_ratio','compressor_band_lower_threshold','compressor_band_lower_ratio'],2),
+    ('BAND',['compressor_band_upper_threshold','compressor_band_upper_ratio','compressor_band_lower_threshold','compressor_band_lower_ratio'],2),
     ('HIGH',['compressor_high_upper_threshold','compressor_high_upper_ratio','compressor_high_lower_threshold','compressor_high_lower_ratio'],2)]
 assert sorted([k for part in COMP_SECTIONS for k in part[1]])==sorted(keys('compressor_')),'the COMP page must show every compressor parameter exactly once'
 for effect in effects:

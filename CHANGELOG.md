@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.52
+
+- The middle band is labelled `BAND` again, Vital's own name for it; 0.3.50 had changed it to `MID`. The rest of that page stays: the four controls of a band sit as two rows of threshold and ratio, and they drop the band word from their captions.
+
 ## 0.3.51
 
 - The controls on the COMP page's LOW, MID and HIGH sections drop the band word: `Upper Thresh.`, `Upper Ratio`, `Lower Thresh.`, `Lower Ratio`. The section already names the band, and the Q-Link strip shows the same short caption. The three gains on LEVELS keep theirs (`Low Gain`, `Band Gain`, `High Gain`), because there the three bands share one section.
