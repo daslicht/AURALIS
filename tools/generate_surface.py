@@ -1141,6 +1141,12 @@ for i,view in enumerate(VIEWS):
                 if view['group']==5:
                     for prefix in ['Compressor ','Chorus ','Delay ','Warp ','Eq ','Filter Fx ','Flanger ','Phaser ','Reverb ']:
                         if caption.startswith(prefix):caption=caption[len(prefix):]
+                # 0.3.51 (user request): the compressor's band sections are titled LOW,
+                # MID and HIGH, so the band word in their captions only repeats the
+                # section: 'Band Upper Ratio' is 'Upper Ratio' there. The LEVELS gains
+                # keep their band name, that is where all three share one section.
+                band_word={'LOW':'Low ','MID':'Band ','HIGH':'High '}.get(part['title'])
+                if band_word and caption.startswith(band_word):caption=caption[len(band_word):]
                 # Only the page's own module prefix may go: 'Osc 1 Random Phase' is
                 # the oscillator's phase randomisation, not a control of the Random
                 # module, so the first match ends the stripping (it used to end as

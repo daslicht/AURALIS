@@ -90,6 +90,12 @@ inline std::string slotCaption(const std::string& raw,int group){
     auto strip=[&](const char* prefix){const std::string p=prefix;if(s.rfind(p,0)!=0)return false;s.erase(0,p.size());return true;};
     if(group==5)for(const char* prefix:{"Compressor ","Chorus ","Delay ","Warp ","Eq ","Filter Fx ","Flanger ","Phaser ","Reverb "})
         if(strip(prefix))break;
+    // 0.3.51 (user request): a band section is titled LOW, MID or HIGH, so the band word
+    // in its captions only repeats the section. 'Band Upper Ratio' reads 'Upper Ratio'
+    // on the strip too; the LEVELS gains keep their band name.
+    if(group==5)for(const char* band:{"Low ","Band ","High "}){
+        const size_t at=std::strlen(band);
+        if(s.rfind(band,0)==0&&(s.compare(at,6,"Upper ")==0||s.compare(at,6,"Lower ")==0)){s.erase(0,at);break;}}
     for(const char* prefix:{"Filter 1 ","Filter 2 ","Env ","Lfo ","Random "})if(strip(prefix))break;
     if(s.rfind("Osc ",0)==0){size_t at=4;while(at<s.size()&&std::isdigit(static_cast<unsigned char>(s[at])))++at;
         if(at>4&&at<s.size()&&s[at]==' ')s.erase(0,at+1);}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.51
+
+- The controls on the COMP page's LOW, MID and HIGH sections drop the band word: `Upper Thresh.`, `Upper Ratio`, `Lower Thresh.`, `Lower Ratio`. The section already names the band, and the Q-Link strip shows the same short caption. The three gains on LEVELS keep theirs (`Low Gain`, `Band Gain`, `High Gain`), because there the three bands share one section.
+
 ## 0.3.50
 
 - The middle band of the COMP page is labelled `MID` (formerly `BAND`, the word Vital also uses for a band in general), and its four controls sit as two rows of threshold and ratio: the upper curve above, the lower curve below. `LOW` and `HIGH` use the same two-column grid. Sections can now ask for two columns; the page grid still holds three. The parameter names and their `Band …` captions are unchanged, they come from the Vital engine port.
