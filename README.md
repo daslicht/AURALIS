@@ -16,7 +16,7 @@ Auralis runs the sound engine of Matt Tytel's Vital 1.0.6 (GPLv3) inside the MPC
 
 ## Status
 
-Version 0.3.54. This is a young project.
+Version 0.0.1. This is a young project.
 
 | | |
 |---|---|

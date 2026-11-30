@@ -215,7 +215,8 @@ inline void Vitaleon::refreshLibrary(){
         static std::atomic<unsigned> serial{0};
         const float marker=float((++serial)%16000000)/16000000;
         for(int p=storageRows_;p<numParams()&&p<=activeBankText_+1;++p)publishNormalised(p,marker);
-        for(int row=0;row<6;++row)publishNormalised(storageAvailable_+row,libraryFile(row)?2.f:0.f);
+        // FAVS rows load on focus, so they have no separate OPEN/LOAD action buttons.
+        for(int row=0;row<6;++row)publishNormalised(storageAvailable_+row,0.f);
     }
     publishNormalised(libraryPageText_,float(getInt(libraryBank_)*683+getInt(libraryPage_))/2800000);
 }
@@ -354,8 +355,11 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         // a dead knob between the two modes.
         if(favouritesFiltered()){
             favouriteCursor_=mpc::clamp(getInt(index),0,std::max(0,int(favouriteCount())-1));
+            favouriteLoadAt_.store(favouriteCursor_,std::memory_order_relaxed);
+            favouriteLoadDue_.store(nowMs()+kBrowserLoadMs,std::memory_order_relaxed);
             refresh();return true;
         }
+        favouriteLoadDue_.store(0,std::memory_order_relaxed);
         std::lock_guard<std::mutex> lock(browserMutex_);
         // Same wheel, same list: in the drive browser it walks the entries one click at a
         // time and the page follows the focus, exactly like the favourites list. Clamped to

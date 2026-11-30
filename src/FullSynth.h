@@ -224,8 +224,11 @@ private:
     bool queueBrowserRowLocked(int row); // caller holds browserMutex_
     bool queueBrowserRow(int row);
     void serviceBrowserLoad();
+    void serviceFavouriteLoad();
     std::atomic<long long> browserLoadDue_{0};
     std::atomic<int> browserLoadRow_{-1};
+    std::atomic<long long> favouriteLoadDue_{0};
+    std::atomic<int> favouriteLoadAt_{-1};
     static constexpr long long kBrowserLoadMs=150;
     std::shared_ptr<const Catalog> indexBank(const std::string& path);
     void installCatalog(std::shared_ptr<const Catalog> catalog,bool lifecycleHeld=false);

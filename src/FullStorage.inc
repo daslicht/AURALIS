@@ -66,6 +66,7 @@ inline void Vitaleon::loadFavouriteAt(int at){
     // wheel push load the favourite they show. An empty row loads nothing.
     std::vector<int> files;{std::lock_guard<std::mutex> lock(favouritesMutex_);files=favouritesFiles_;}
     if(at<0||at>=int(files.size()))return;
+    favouriteLoadDue_.store(0,std::memory_order_relaxed);
     const int file=files[size_t(at)];
     favouriteCursor_=at;publishList(presetSelect_,float(file));
     libraryFocusRequested_.store(true,std::memory_order_relaxed);
@@ -83,7 +84,7 @@ inline bool Vitaleon::storageChanged(int index){
         if(favouritesFiltered()){
             const int count=int(favouriteCount()),pages=std::max(1,(count+5)/6);
             const int at=mpc::clamp(getInt(libraryPage_),0,pages-1)*6+row;
-            if(at<count){favouriteCursor_=at;refreshLibrary();browserDisplayDirty_.store(true);}
+            if(at<count){favouriteCursor_=at;favouriteLoadAt_.store(at,std::memory_order_relaxed);favouriteLoadDue_.store(nowMs()+kBrowserLoadMs,std::memory_order_relaxed);refreshLibrary();browserDisplayDirty_.store(true);}
         }else{
             std::lock_guard<std::mutex> lock(browserMutex_);
             const int at=browser_.page*6+row;
@@ -232,6 +233,14 @@ inline void Vitaleon::serviceBrowserLoad(){
      // The wheel moved on: only the entry it landed on is loaded.
      if(row!=browserCursor_||row/6!=browser_.page)return;}
     queueBrowserRow(row);
+}
+inline void Vitaleon::serviceFavouriteLoad(){
+    long long due=favouriteLoadDue_.load(std::memory_order_relaxed);
+    if(!due||nowMs()<due)return;
+    if(!favouriteLoadDue_.compare_exchange_strong(due,0,std::memory_order_relaxed))return;
+    const int at=favouriteLoadAt_.load(std::memory_order_relaxed);
+    if(!favouritesFiltered()||at!=getInt(libraryFavouriteStep_))return;
+    loadFavouriteAt(at);
 }
 inline std::shared_ptr<const Vitaleon::Catalog> Vitaleon::indexBank(const std::string& path){
     BankArchive bank(path);auto c=std::make_shared<Catalog>();c->path=path;c->name=std::filesystem::path(path).stem().string();std::set<std::string> entries,used;

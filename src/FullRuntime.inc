@@ -82,6 +82,7 @@ inline void Vitaleon::serviceLoop(){
     while(!quit_.load()){
         if(browserPending_.load())serviceBrowser();
         serviceBrowserLoad();
+        serviceFavouriteLoad();
         serviceRandomFlash();
         serviceRandomMidi();
         serviceFavourites();

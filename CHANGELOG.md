@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.1
+
+- The HOME screen identifies the plugin as `AURALIS` and shows its own release version, separate from Vital's engine version.
+
 ## 0.3.54
 
 - **LIBRARY > SAVE** writes the sounding state as a `.vital` file into `Content/Presets/User`. Every control comes from its parameter; the three wavetables, the sample, the eight LFO shapes and the 64 mapping curves come from the state the project already stores, so the file holds the whole sound and not only its knobs. It never overwrites: an existing name gets the next free number (`Pad.vital`, `Pad 2.vital`, …), which keeps the factory files safe. The drive browser follows the new file, so it can be loaded back at once; the host's PRESET list is fixed when the plugin is created and lists it after a restart. Writing a `.vitalbank` is still not supported.

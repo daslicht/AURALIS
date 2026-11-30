@@ -1066,11 +1066,11 @@ for i,view in enumerate(VIEWS):
             children.append(label(title.upper() if chart not in ['pickgroup','picktarget'] else 'CHOOSE TARGET',(24,72,title_room,38),TEXT,30))
         if view['group']!=1 and chart!='effects':
             if chart=='home':
-                children.append(label('VITALEON '+version,(SCREEN_RIGHT-204,72,180,24),MUTED,17,justification='right verticallyCentred'))
+                children.append(label('AURALIS '+version,(SCREEN_RIGHT-204,72,180,24),MUTED,17,justification='right verticallyCentred'))
             elif view['group']==2:
-                children.append(label('VITALEON '+version,(160,110,200,24),MUTED,17))
+                children.append(label('AURALIS '+version,(160,110,200,24),MUTED,17))
             else:
-                children.append(label('VITALEON '+version,(24,110,150 if view['group'] in [3,4] else (min(260,section_buttons[0][1]-32) if section_buttons else 260),24),MUTED,17))
+                children.append(label('AURALIS '+version,(24,110,150 if view['group'] in [3,4] else (min(260,section_buttons[0][1]-32) if section_buttons else 260),24),MUTED,17))
         if view['group'] in [3,4]:
             children.append(label('Selected module',(190,110,130,24),MUTED,20,value='Env Select' if view['group']==3 else 'LFO Select'))
         if chart=='home':

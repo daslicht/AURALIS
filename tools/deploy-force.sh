@@ -55,7 +55,9 @@ if [ "$dry" = yes ]; then
 fi
 
 echo "== upload =="
-tar -cf - -C build "$NAME" | $SSH "rm -rf $(q "$STAGE"); mkdir -p $(q "$STAGE"); tar -xf - -C $(q "$STAGE")"
+# Ignore both Finder's directory database and AppleDouble sidecars at the source.
+# COPYFILE_DISABLE prevents bsdtar from adding resource-fork metadata while packing.
+COPYFILE_DISABLE=1 tar -cf - --exclude='.DS_Store' --exclude='._*' -C build "$NAME" | $SSH "rm -rf $(q "$STAGE"); mkdir -p $(q "$STAGE"); tar -xf - -C $(q "$STAGE")"
 $SSH "test -f $(q "$STAGE/$NAME/plugin.json")" || { echo "upload incomplete" >&2; exit 1; }
 
 echo "== keep installed Content =="
@@ -67,6 +69,9 @@ $SSH "for f in Favourites.json MidiLearn.json; do
     src=$(q "$PLUGINS/$NAME")/\$f; dst=$(q "$STAGE/$NAME")/\$f
     if [ -f \"\$src\" ]; then cp -a \"\$src\" \"\$dst\"; echo \"kept \$f\"; fi
 done"
+
+echo "== remove macOS metadata from staged package =="
+$SSH "find $(q "$STAGE/$NAME") -type f \( -name '.DS_Store' -o -name '._*' \) -print -exec rm -f '{}' ';'"
 
 echo "== swap =="
 # The first install under a new name (a rename) has nothing to move aside; the
