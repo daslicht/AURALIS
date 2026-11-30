@@ -25,7 +25,7 @@ inline void Vitaleon::createControls(){
     }
     // A preset may rename the four macros; keep the built names, so a preset without
     // names (and INIT) leaves them exactly as the catalog declared them.
-    for(int i=0;i<4;++i){const auto found=indices_.find("macro_control_"+std::to_string(i+1));if(found!=indices_.end())macroDeclared_[size_t(i)]=param(found->second).name;}
+    for(int i=0;i<4;++i){const auto found=indices_.find("macro_control_"+std::to_string(i+1));if(found!=indices_.end()){macroDeclared_[size_t(i)]=param(found->second).name;macroControls_[size_t(i)]=found->second;}}
     sources_.push_back("None");destinations_.push_back("None");
     for(const auto& name:catalog["sources"])sources_.push_back(name.get<std::string>());
     for(const auto& name:catalog["destinations"])destinations_.push_back(name.get<std::string>());
