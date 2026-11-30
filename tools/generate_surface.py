@@ -795,9 +795,9 @@ def add_routing(c):
             c.append(nav_button(dest,bx+k*(bw+gap),y,bw,bh,f'route_pick_{source}_{key}',color='mod'))
     c.append(label('CHOOSE A MODE, THEN A DESTINATION FOR EVERY SOURCE.',(24,496,full(620),24),MUTED,16))
 def add_library(c):
-    # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | button.
-    # A row offers OPEN for a drive, folder or bank and LOAD for a sound (state 1 / 2
-    # of storage_available_N). REFRESH is gone: DRIVES rescans.
+    # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | action.
+    # Rows offer OPEN for folders and banks. Sounds load when the wheel rests on them,
+    # so they have no separate LOAD button. REFRESH is gone: DRIVES rescans.
     c.append(label('Directory',(24,76,460,26),MUTED,18,value='storage_path_0'))
     # Both learned MIDI notes read in the header line, where the page still has room on
     # both screens; it is the parameters' own display text, so nothing new is drawn.
@@ -832,11 +832,10 @@ def add_library(c):
             # The wheel handle is invisible: it sits at the right edge, where no label
             # covers it, and is never drawn -- the row frame shows where the list stands.
             ent('Wheel handle','Knob',{'version':4,'knobType':'ValueSlider','textStyle':dict(sdk_label_data('Text',TEXT,20,'horizontallyCentred verticallyCentred'))['textStyle'],'dragOrientation':'Vertical','handleName':'Data'},(row_w-8,1,8,8)),
-            # The heart sits between the name and OPEN/LOAD: 64 px wide is the touch minimum,
-            # and OPEN/LOAD keeps its full 156 px on both screens.
+            # The heart sits between the name and OPEN: 64 px wide is the touch minimum,
+            # and OPEN keeps its full 156 px on both screens.
             *heart_button(f'Favourite row {row+1}',heart_x-24,by,64,52,f'Favourite Row {row+1}',f'library_favourite_state_{row}',focus=False),
             conditional(nav_button('OPEN',action_x-24,by,156,52,f'Open Row {row+1}',focus=False),['IndexedEnabling/1/3/'+available]),
-            conditional(nav_button('LOAD',action_x-24,by,156,52,f'Open Row {row+1}',color='env',focus=False),['IndexedEnabling/2/3/'+available]),
         ]
         key=f'library-row-{row+1}'
         actions=[g.action('Mouse Down','Toggle Switch',handle(f'Row Select {row+1}'),''),

@@ -194,8 +194,9 @@ inline void Vitaleon::publishBrowser(){
     // First the focus: it clamps the page to the entries, so the row states below are
     // computed for the page the frame is on.
     publishBrowserFocus();
-    // Three states per row: 0 empty, 1 OPEN (drive, folder, bank), 2 LOAD (sound).
-    // While the favourites view is on its own list owns these rows (refreshLibrary).
+    // Row action state: empty=0, OPEN=.5 (drive, folder, bank), auto-load=1 (sound).
+    // Sounds load from the resting-wheel focus, without a separate LOAD button. While
+    // the favourites view is on, its own list owns these rows (refreshLibrary).
     if(!favouritesFiltered()){
         for(int row=0;row<6;++row){const int n=browser_.page*6+row;float state=0;
             if(n<int(browser_.entries.size()))state=browser_.entries[size_t(n)].sound?1.0f:0.5f;

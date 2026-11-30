@@ -11835,45 +11835,7 @@
                     "IndexedEnabling/1/3/Parameter 1816"
                   ]
                 }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "LOAD",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "gold-nav-2d6026c103b60c8b-on.png",
-                    "offImage": "gold-nav-2d6026c103b60c8b-off.png",
-                    "buttonId": 1,
-                    "numButtonsInGroup": 1,
-                    "handleName": "BoundhandleName",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "Parameter 1788"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "816 2 156 52",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/2/3/Parameter 1816"
-                  ]
-                }
-              }
-            ]
+              }]
           }
         },
         {
@@ -12197,45 +12159,7 @@
                     "IndexedEnabling/1/3/Parameter 1817"
                   ]
                 }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "LOAD",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "gold-nav-2d6026c103b60c8b-on.png",
-                    "offImage": "gold-nav-2d6026c103b60c8b-off.png",
-                    "buttonId": 1,
-                    "numButtonsInGroup": 1,
-                    "handleName": "BoundhandleName",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "Parameter 1789"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "816 2 156 52",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/2/3/Parameter 1817"
-                  ]
-                }
-              }
-            ]
+              }]
           }
         },
         {
@@ -12559,45 +12483,7 @@
                     "IndexedEnabling/1/3/Parameter 1818"
                   ]
                 }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "LOAD",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "gold-nav-2d6026c103b60c8b-on.png",
-                    "offImage": "gold-nav-2d6026c103b60c8b-off.png",
-                    "buttonId": 1,
-                    "numButtonsInGroup": 1,
-                    "handleName": "BoundhandleName",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "Parameter 1790"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "816 2 156 52",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/2/3/Parameter 1818"
-                  ]
-                }
-              }
-            ]
+              }]
           }
         },
         {
@@ -12921,45 +12807,7 @@
                     "IndexedEnabling/1/3/Parameter 1819"
                   ]
                 }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "LOAD",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "gold-nav-2d6026c103b60c8b-on.png",
-                    "offImage": "gold-nav-2d6026c103b60c8b-off.png",
-                    "buttonId": 1,
-                    "numButtonsInGroup": 1,
-                    "handleName": "BoundhandleName",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "Parameter 1791"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "816 2 156 52",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/2/3/Parameter 1819"
-                  ]
-                }
-              }
-            ]
+              }]
           }
         },
         {
@@ -13283,45 +13131,7 @@
                     "IndexedEnabling/1/3/Parameter 1820"
                   ]
                 }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "LOAD",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "gold-nav-2d6026c103b60c8b-on.png",
-                    "offImage": "gold-nav-2d6026c103b60c8b-off.png",
-                    "buttonId": 1,
-                    "numButtonsInGroup": 1,
-                    "handleName": "BoundhandleName",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "Parameter 1792"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "816 2 156 52",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/2/3/Parameter 1820"
-                  ]
-                }
-              }
-            ]
+              }]
           }
         },
         {
@@ -13645,45 +13455,7 @@
                     "IndexedEnabling/1/3/Parameter 1821"
                   ]
                 }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "LOAD",
-                  "type": "Button",
-                  "data": {
-                    "version": 2,
-                    "onImage": "gold-nav-2d6026c103b60c8b-on.png",
-                    "offImage": "gold-nav-2d6026c103b60c8b-off.png",
-                    "buttonId": 1,
-                    "numButtonsInGroup": 1,
-                    "handleName": "BoundhandleName",
-                    "gestureBehaviour": "Instant"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "Parameter 1793"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 2,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Hide",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "816 2 156 52",
-                  "additionalInvalidatingHandles": [
-                    "IndexedEnabling/2/3/Parameter 1821"
-                  ]
-                }
-              }
-            ]
+              }]
           }
         },
         {
