@@ -69,9 +69,11 @@ $SSH "for f in Favourites.json MidiLearn.json; do
 done"
 
 echo "== swap =="
+# The first install under a new name (a rename) has nothing to move aside; the
+# previous folder of another name stays untouched and is not read by the Force.
 $SSH "set -e
 rm -rf $(q "$PLUGINS/$NAME.old")
-mv $(q "$PLUGINS/$NAME") $(q "$PLUGINS/$NAME.old")
+if [ -d $(q "$PLUGINS/$NAME") ]; then mv $(q "$PLUGINS/$NAME") $(q "$PLUGINS/$NAME.old"); fi
 mv $(q "$STAGE/$NAME") $(q "$PLUGINS/$NAME")
 rm -rf $(q "$STAGE")
 # No old copy is left in the plugin folder: the Force scans sibling folders too.
