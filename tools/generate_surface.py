@@ -1275,7 +1275,15 @@ if FORCE:
         gm.update({f'Q-Link {slot+1}':-1 for slot in range(qlink_count,16)})
         maps.append({'Tab':t+1,'SubTab':1,'Bank Direction':'Row','Q-Links':gm})
 else:maps=[{'Tab':1,'SubTab':1,'Bank Direction':'RowTopDown','Q-Links':q}]
-replacements=[{'key':'Parameter '+str(p['index']),'value':p['choices']} for p in params if p['name']!='Full Engine' and len(p.get('choices',[]))>1]
+# 0.3.49 (user report): the Q-Link slots are proxies. The host declares them as a 0..1
+# float and the plugin prints the target's own text for them (displayText in
+# FullControls.inc), but a dump names a slot after whatever control it pointed at when
+# it was made and carries that control's choices. Baked into replacementStrings, the
+# host read the slot as a two-step switch: the COMP page showed 'On/Off' for compressor
+# high gain instead of its dB. The slots therefore carry no label list at all.
+SLOT_PROXY=re.compile(r'(UI Control \d+|Group \d+ Slot \d+)$')
+slot_indices={v['index'] for v in init_values if SLOT_PROXY.match(v['name'])}
+replacements=[{'key':'Parameter '+str(p['index']),'value':p['choices']} for p in params if p['name']!='Full Engine' and p['index'] not in slot_indices and len(p.get('choices',[]))>1]
 # The table cursor's steps: synthetic numbers, not content names. They make the host
 # treat the handle as kTableSteps discrete choices instead of a 0..1 float.
 replacements.append({'key':'Parameter '+str(index('Table Step')),'value':[str(n) for n in range(1,TABLE_STEPS+1)]})
