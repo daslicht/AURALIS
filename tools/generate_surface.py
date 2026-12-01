@@ -860,27 +860,30 @@ def add_appearance(c):
     # GRAPHICS of the removed ADVANCED page. The theme block keeps the band under the
     # page header; the three controls fill the second row (ROW2) below their caption,
     # so nothing has to share a box with the skin buttons.
-    top=136;bw=full(240);bh=52;gap=full(16)
+    # 0.0.22 (user request): the settings page keeps its content in one narrow column
+    # instead of stretching across the screen; only the parameter row below stays on the
+    # grid every other page uses, because its cells are the shared slot component.
+    col=full(700);bw=full(130);lw=full(180);bh=52;gap=full(12)
+    top=136
     c.append(label('SKIN THEME',(24,top,full(180),24),MUTED,18))
     c.append(nav_button('BLUE',24,top+30,bw,bh,'Theme Blue',color='osc'))
     c.append(nav_button('GOLD',24+bw+gap,top+30,bw,bh,'Theme Gold',color='osc'))
-    c.append(label('Theme status',(24,top+90,full(320),26),COLORS['env'],24,value='theme_status'))
+    c.append(label('Theme status',(24,top+90,full(292),26),COLORS['env'],24,value='theme_status'))
     # 0.0.19 (user request): the two MIDI learns moved here from LIBRARY, where they sat
     # in the command row and read their notes in the header line. The theme keeps the left
     # column, the learns own the right one, and each note sits under the button that learns
     # it. Same parameters, same one-shot write: only the place on the screen changed.
-    # The right column follows the theme column instead of a fixed 536 px, and its two
-    # buttons share what is left up to the page edge, so a change to the theme buttons
-    # cannot silently collide the two blocks.
-    mx=24+2*bw+gap+full(40);mg=full(16);mw=(SCREEN_RIGHT-24-mx-mg)//2
-    assert mw>=full(150) and mx+2*mw+mg<=SCREEN_RIGHT-24,'the MIDI learn block leaves the page'
-    c.append(label('MIDI LEARN',(mx,top,full(200),24),MUTED,18))
-    c.append(nav_button('LEARN RANDOM',mx,top+30,mw,bh,'Random MIDI Learn',steady=True))
-    c.append(nav_button('LEARN FAV',mx+mw+mg,top+30,mw,bh,'Favourite MIDI Learn',steady=True))
-    c.append(label('Random MIDI',(mx,top+90,mw,26),TEXT,18,value='Random MIDI Note'))
-    c.append(label('Favourite MIDI',(mx+mw+mg,top+90,mw,26),TEXT,18,value='Favourite MIDI Note'))
-    c.append(label('BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+126,full(940),22),MUTED,16))
-    c.append(label('RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.',(24,top+150,full(940),22),MUTED,16))
+    # The MIDI learn block follows the theme block inside the same column, so the two
+    # cannot drift apart or leave the column when a button width changes.
+    mx=24+2*bw+gap+full(24)
+    assert mx+2*lw+gap<=24+col,'the MIDI learn block leaves the settings column'
+    c.append(label('MIDI LEARN',(mx,top,full(180),24),MUTED,18))
+    c.append(nav_button('LEARN RANDOM',mx,top+30,lw,bh,'Random MIDI Learn',steady=True))
+    c.append(nav_button('LEARN FAV',mx+lw+gap,top+30,lw,bh,'Favourite MIDI Learn',steady=True))
+    c.append(label('Random MIDI',(mx,top+90,lw,26),TEXT,18,value='Random MIDI Note'))
+    c.append(label('Favourite MIDI',(mx+lw+gap,top+90,lw,26),TEXT,18,value='Favourite MIDI Note'))
+    c.append(label('BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+126,col,22),MUTED,16))
+    c.append(label('RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.',(24,top+150,col,22),MUTED,16))
     c.append(label('PARAMETERS',(24,ROW2-34,full(200),24),MUTED,18))
 def add_library(c):
     # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | action.
@@ -947,26 +950,26 @@ def add_library(c):
         c.append(ent(f'Library row {row+1}',row_definition(row),{'version':1,'handleName':'Data'},(24,y-1,row_w,row_h+1),True,remap=[('Data','WithName[Favourite Step]/'+handle('Favourite Step'))]))
     # 0.3.45: the command row also carries INIT; every button stays over the 64 x 52 touch
     # minimum and the row ends at 992, inside the 976 px list width.
-    # 0.0.20: with the two MIDI learns on APPEARANCE, the three name buttons take the freed
-    # 144 px, so PREV, NEXT, the dice, FAVS, INIT and SAVE keep their places.
-    for caption,param,w,x in [('DRIVES','Drives',152,24),('UP','Up Folder',152,184),('INSTALLED','Installed Banks',176,344)]:c.append(nav_button(caption,sx(x),108,full(w),52,param))
+    # 0.0.22 (user request): INSTALLED is gone, and the remaining buttons share the row
+    # evenly, so it still ends at 992 and no hole appears where it stood.
+    for caption,param,w,x in [('DRIVES','Drives',176,24),('UP','Up Folder',160,208)]:c.append(nav_button(caption,sx(x),108,full(w),52,param))
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
     # row was full, so the wheel's page label is gone: the same page number already ends the
     # status line ("... Page 2/5"), and the buttons slide 72 px left to make room for SAVE.
-    c.append(nav_button('PREV',sx(528),108,full(80),52,'Previous Files'));c.append(nav_button('NEXT',sx(616),108,full(80),52,'Next Files'))
+    c.append(nav_button('PREV',sx(376),108,full(104),52,'Previous Files'));c.append(nav_button('NEXT',sx(488),108,full(104),52,'Next Files'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
     # installed sound has played once). It sits last in the command row, where a tap
     # cannot land on a drive or a bank by accident. 72 px wide: check_surface requires
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
-    c.extend(dice_button('Random preset',sx(704),108,full(72),52,'Random Preset'))
+    c.extend(dice_button('Random preset',sx(600),108,full(88),52,'Random Preset'))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
-    c.append(nav_button('FAVS',sx(784),108,full(64),52,'Favourites Only'))
+    c.append(nav_button('FAVS',sx(696),108,full(88),52,'Favourites Only'))
     # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
     # and curves). Same one-shot write as the dice.
-    c.append(nav_button('INIT',sx(856),108,full(64),52,'Init Sound'))
+    c.append(nav_button('INIT',sx(792),108,full(96),52,'Init Sound'))
     # 0.3.54 (user request): SAVE writes the sound to Content/Presets/User as a .vital
     # file, and has been drawn steady since then ("a momentary write must not look switched
     # on"). 0.0.11 (user request): the tap lights it like INIT, from its own flash readout -
@@ -974,7 +977,7 @@ def add_library(c):
     # Open question for the next device session: steady=False is the cheap route (INIT is
     # drawn that way) and has never been tried for SAVE; if it lights without staying lit,
     # it replaces press_button, the flash readout and its tests.
-    c.extend(press_button('SAVE',sx(928),108,full(64),52,'Save Preset','library_save_flash'))
+    c.extend(press_button('SAVE',sx(896),108,full(96),52,'Save Preset','library_save_flash'))
     # The heart in front of the message line says whether the LOADED preset carries a heart
     # (filled) or not (outline); the text moved right by its width.
     c.append(ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(24,status_y+2,26,22)))

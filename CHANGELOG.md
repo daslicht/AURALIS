@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.22
+
+- **The LIBRARY command row no longer carries INSTALLED** (user request). The seven remaining buttons share the row evenly, so it still ends at 992 and no hole appears where INSTALLED stood: DRIVES, UP, PREV, NEXT, the dice, FAVS and the two preset actions. The `Installed Banks` parameter keeps its index and stays in projects, but nothing draws it any more.
+- **The APPEARANCE page is narrower** (user request): the theme buttons, the two MIDI learns, their note readouts and the two hint lines sit in one column of 700 px (879 on the Force) instead of stretching across the screen. The parameter row below keeps the slot grid every other page uses, because those cells are the shared component.
+
 ## 0.0.21
 
 - **The learned-note readouts keep their text short** (audit of 0.0.20): while a learn waits for a key, the readout under its button on APPEARANCE says `PLAY A NOTE` instead of a sentence that filled 177 of its 200 px, and the checks now fail if either note readout grows past 18 characters. The LIBRARY status line still spells out what a learn does.
