@@ -124,6 +124,10 @@ public:
     std::string testMidiLearnPath()const{return midiLearnPath();}
     // The skin switch (FullTheme.inc): same paths and the same copy a load performs.
     std::string testSkinThemePath()const{return skinThemePath();}
+    // 0.0.8: the LIBRARY status line is the browser's own text.
+    std::string testBrowserStatus(){std::lock_guard<std::mutex> lock(browserMutex_);return browser_.status;}
+    std::string testBrowserFolder(){std::lock_guard<std::mutex> lock(browserMutex_);return browser_.path;}
+    void testRefreshBrowser(){std::lock_guard<std::mutex> lock(browserMutex_);if(browser_.path.empty()||browserJobs_.size()>=16)return;BrowserJob job{12,browser_.path,browser_.root};job.keepStatus=true;browserJobs_.push_back(std::move(job));browserPending_.fetch_add(1);}
     std::string testSkinThemeStatus(){std::lock_guard<std::mutex> lock(skinMutex_);return skinThemeMessage_;}
     bool testInstallSkinTheme(const std::string& theme){std::string error;return installSkinTheme(theme,error);}
     // Engine checks start from the Init state instead of the first installed sound.
@@ -141,7 +145,10 @@ private:
     Asset selectedAsset_,pendingAsset_;
     bool externalPresetPending_=false;
     struct BrowserState {std::string path,root,status="Choose a drive, folder, then a bank.";std::vector<vitaleon_storage::Entry> entries;int page=0;};
-    struct BrowserJob {int command;std::string path,root;int program=-1;};
+    // keepStatus: a refresh that a save queued must not overwrite the message the save just
+    // published on the LIBRARY status line (user report: it read "OPEN a folder, LOAD a
+    // sound." right after a SAVE). Every other job leaves the status its own.
+    struct BrowserJob {int command;std::string path,root;int program=-1;bool keepStatus=false;};
     BrowserState browser_;
     std::mutex browserMutex_;
     std::deque<BrowserJob> browserJobs_;

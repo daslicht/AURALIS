@@ -124,12 +124,15 @@ inline void Vitaleon::writeVitalPreset(const std::string& path,const std::string
     }
     {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Saved: "+displayTarget;}
     setLoadStatus(0);
-    // Only the listing that already shows this folder is refreshed: a save must not move
-    // the list the user is working in, the status line names the file instead.
+    // Only the listing that already shows this folder is revealed again, so the saved file
+    // is the row the frame stands on: a save must not move the list the user is working in.
+    // The job keeps the message above; a plain re-list used to replace it with the folder
+    // hint, which read like a failed save (user report).
     {std::lock_guard<std::mutex> lock(browserMutex_);
      const std::string folder=std::filesystem::path(path).parent_path().string();
      if(!browser_.path.empty()&&browser_.path==folder&&browserJobs_.size()<16){
-        BrowserJob job{12,folder,browser_.root};
+        BrowserJob job{16,path,browser_.root};
+        job.keepStatus=true;
         browserJobs_.push_back(std::move(job));browserPending_.fetch_add(1);
      }}
 }

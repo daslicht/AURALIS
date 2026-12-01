@@ -234,6 +234,24 @@ int main(int argc,char** argv){
   {std::error_code ec;std::filesystem::remove_all(saveFolder,ec);
    if(ec)std::cout<<"save_cleanup_failed="<<ec.message()<<std::endl;
    check(!std::filesystem::exists(saveFolder),"the save test cleans up after itself");}
+  // 0.0.8 (user report): SAVE named the file it wrote and then the folder refresh it
+  // queued replaced that with "OPEN a folder, LOAD a sound.", which read like a failure.
+  {
+   const std::string folder=synth->testBrowserFolder();
+   check(!folder.empty()&&std::filesystem::is_directory(folder),"the browser shows a folder a save can refresh");
+   if(!folder.empty()&&std::filesystem::is_directory(folder)){
+    size_t before=0;for([[maybe_unused]] const auto& item:std::filesystem::directory_iterator(folder))++before;
+    const std::string saved=synth->testSaveVitalPreset(folder);
+    const std::string file=folder+"/"+std::filesystem::path(saved.substr(7)).filename().string();
+    check(saved.rfind("Saved: ",0)==0&&std::filesystem::exists(file),"a save into the shown folder writes the file it names");
+    check(before+1==size_t(std::distance(std::filesystem::directory_iterator(folder),std::filesystem::directory_iterator())),"the save status check adds one fixture file instead of replacing a preset");
+    settle();
+    check(synth->testBrowserStatus()==saved,"the list refresh a save queues keeps the saved file's name on the status line");
+    {std::error_code ec;std::filesystem::remove(file,ec);}
+    synth->testRefreshBrowser();settle();
+    check(!std::filesystem::exists(file),"the save status check leaves the fixture as it found it");
+   }
+  }
   synth->testImport(ramps);}
   // Macro names (0.0.2): Vital stores a renamed macro beside the preset name, and this
   // project shows it as the macro control's own name, so HOME, the strip and the matrix
@@ -844,7 +862,10 @@ int main(int argc,char** argv){
   auto spec=nlohmann::json::parse(surfaceMapJson);bool mapped=true;int sectionCount=0;nlohmann::json snapshots;int expectedSections=0;for(const auto& pageSpec:spec)expectedSections+=int(pageSpec["sections"].size());
   for(int page=0;page<int(spec.size());++page){native->set(id("ui_page"),float(page));
     for(int sec=0;sec<int(spec[page]["sections"].size());++sec){native->set(id("ui_section"),float(sec));waitNative();++sectionCount;
-      int slot=0;for(const auto& value:spec[page]["sections"][sec]["items"]){std::string name=value;int target=-1;for(int p=0;p<native->numParams();++p)if(native->param(p).name==name)target=p;if(target<0){std::replace(name.begin(),name.end(),'_',' ');for(int p=0;p<native->numParams();++p)if(native->param(p).name==name)target=p;}mapped&=target>=0&&std::abs(native->getNormalised(id("ui_knob_"+std::to_string(slot)))-native->getNormalised(target))<1e-6;++slot;}
+      int slot=0;for(const auto& value:spec[page]["sections"][sec]["items"]){std::string name=value;int target=-1;for(int p=0;p<native->numParams();++p)if(native->param(p).name==name)target=p;if(target<0){std::replace(name.begin(),name.end(),'_',' ');for(int p=0;p<native->numParams();++p)if(native->param(p).name==name)target=p;}
+        const bool slotMapped=target>=0&&std::abs(native->getNormalised(id("ui_knob_"+std::to_string(slot)))-native->getNormalised(target))<1e-6;
+        if(!slotMapped)std::cout<<"qlink_unmapped page="<<page<<" section="<<sec<<" slot="<<slot<<" name="<<name<<" target="<<target<<" knob="<<(target>=0?native->getNormalised(id("ui_knob_"+std::to_string(slot))):-1.f)<<" value="<<(target>=0?native->getNormalised(target):-1.f)<<std::endl;
+        mapped&=slotMapped;++slot;}
       if(argc>2){auto values=nlohmann::json::array();for(int p=0;p<native->numParams();++p)values.push_back({{"index",p},{"name",native->param(p).name},{"value",native->getNormalised(p)},{"display",native->displayText(p)}});snapshots[std::to_string(page)+"-"+std::to_string(sec)]=std::move(values);}
     }
   }

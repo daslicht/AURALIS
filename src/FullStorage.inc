@@ -338,7 +338,10 @@ inline void Vitaleon::serviceBrowser(){
             if(cursor<0)throw std::runtime_error("Could not find the loaded preset in its folder");
             std::lock_guard<std::mutex> lock(browserMutex_);
             browser_.entries=std::move(entries);browser_.path=folder.string();browser_.root=root.string();
-            browserCursor_=cursor;browser_.page=cursor/6;browser_.status="Preset shown. Tap LOAD to load another sound.";publishBrowser();
+            browserCursor_=cursor;browser_.page=cursor/6;
+            // A save reveals its own file and keeps the message it published.
+            if(!job.keepStatus)browser_.status="Preset shown. Tap LOAD to load another sound.";
+            publishBrowser();
         }else if(job.command==17){
             // Reveal a bank sound. `program` indexes the installed asset list, which
             // provides the archive entry independently of the currently open catalog.

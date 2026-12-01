@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.8
+
+- **SAVE now keeps its confirmation** (user report): the tap wrote the file, but the folder refresh the save queued reset the LIBRARY status line to `OPEN a folder, LOAD a sound.`, so it looked as if nothing had been written. That refresh now keeps `Saved: <file>`, puts the frame on the saved file instead of jumping back to the first page, and leaves the list where it was.
+
 ## 0.0.7
 
 - **The favourite markers sit at the right edge of the LIBRARY row** (user request). Since the page took the full width, the heart column floated in the middle of a Force row and left an empty band to its right. The marker now ends 8 px short of the row edge on both screens, and OPEN moves in front of it, so a folder row still ends in a tap target.
