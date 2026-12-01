@@ -498,13 +498,15 @@ inline bool Vitaleon::formatLibrary(int index,std::string& out){
         std::lock_guard<std::mutex> lock(browserMutex_);
         out=std::to_string(browser_.page+1)+"/"+std::to_string(std::max(1,(int(browser_.entries.size())+5)/6));return true;
     }
+    // 0.0.21 (audit): the readout sits in a 200 px cell under its LEARN button on the
+    // APPEARANCE page, so the armed text stays short; the status line spells the command out.
     if(index==libraryRandomNote_){
-        if(randomLearnArmed_.load())out="MIDI learn: play a note";
+        if(randomLearnArmed_.load())out="PLAY A NOTE";
         else{const int note=getInt(index);out=note<0?"MIDI off":"MIDI "+std::to_string(note);}
         return true;
     }
     if(index==libraryFavouriteNote_){
-        if(favouriteLearnArmed_.load())out="Fav learn: play a note";
+        if(favouriteLearnArmed_.load())out="PLAY A NOTE";
         else{const int note=getInt(index);out=note<0?"Fav off":"Fav "+std::to_string(note);}
         return true;
     }

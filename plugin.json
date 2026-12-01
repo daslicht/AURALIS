@@ -1,7 +1,7 @@
 {
   "name": "Auralis",
   "manufacturer": "AnSolas",
-  "version": "0.0.20",
+  "version": "0.0.21",
   "format": "vst2",
   "kind": "instrument",
   "uid": "Aurl",

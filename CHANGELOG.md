@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.21
+
+- **The learned-note readouts keep their text short** (audit of 0.0.20): while a learn waits for a key, the readout under its button on APPEARANCE says `PLAY A NOTE` instead of a sentence that filled 177 of its 200 px, and the checks now fail if either note readout grows past 18 characters. The LIBRARY status line still spells out what a learn does.
+
 ## 0.0.20
 
 - **The LIBRARY command row closes the hole the two learns left** (audit of 0.0.19): DRIVES, UP and INSTALLED take the freed width, so PREV, NEXT, the dice, FAVS, INIT and SAVE keep their places and the row still ends at 992. README names the APPEARANCE page for the learns and for the parameter browser.

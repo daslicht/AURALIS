@@ -945,12 +945,10 @@ def add_library(c):
     for row in range(6):
         y=174+row*step
         c.append(ent(f'Library row {row+1}',row_definition(row),{'version':1,'handleName':'Data'},(24,y-1,row_w,row_h+1),True,remap=[('Data','WithName[Favourite Step]/'+handle('Favourite Step'))]))
-    # 0.3.45: the command row also carries INIT. The older buttons lose a little width
-    # (never below the 64 px touch minimum) so the row still ends at 992, inside the
-    # 976 px list width, and INIT sits after FAVS instead of under it.
-    # 0.0.20: with the two MIDI learns on APPEARANCE, the three name buttons take their
-    # 144 px, so PREV, NEXT, the dice, FAVS, INIT and SAVE keep their places and the row
-    # still ends at 992.
+    # 0.3.45: the command row also carries INIT; every button stays over the 64 x 52 touch
+    # minimum and the row ends at 992, inside the 976 px list width.
+    # 0.0.20: with the two MIDI learns on APPEARANCE, the three name buttons take the freed
+    # 144 px, so PREV, NEXT, the dice, FAVS, INIT and SAVE keep their places.
     for caption,param,w,x in [('DRIVES','Drives',152,24),('UP','Up Folder',152,184),('INSTALLED','Installed Banks',176,344)]:c.append(nav_button(caption,sx(x),108,full(w),52,param))
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.

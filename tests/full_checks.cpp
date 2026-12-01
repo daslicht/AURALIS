@@ -417,7 +417,7 @@ int main(int argc,char** argv){
   mpc::MidiEvent single{};ctx.midi=&single;ctx.numMidiEvents=1;
   auto playNote=[&](int note,bool on){single=on?mpc::MidiEvent::noteOn(0,note,100):mpc::MidiEvent::noteOff(0,note);ctx.midi=&single;ctx.numMidiEvents=1;render();ctx.numMidiEvents=0;settle();std::this_thread::sleep_for(std::chrono::milliseconds(30));settle();};
   synth->set(learnButton,1);settle();
-  check(synth->getInt(noteParam)==-1&&synth->displayText(noteParam)=="MIDI learn: play a note","LEARN waits for the next MIDI note");
+  check(synth->getInt(noteParam)==-1&&synth->displayText(noteParam)=="PLAY A NOTE","LEARN waits for the next MIDI note");
   playNote(99,true);
   check(synth->getInt(noteParam)==99&&synth->displayText(noteParam)=="MIDI 99","LEARN takes the note that was played");
   const int beforeTrigger=synth->getInt(selector);playNote(99,true);playNote(99,false);
@@ -493,7 +493,7 @@ int main(int argc,char** argv){
    // Learned note: it works on the sound that is loaded, and the key never becomes a voice.
    synth->set(id("library_row_0"),1);settle();synth->set(id("library_load"),1);settle();
    synth->set(favLearn,1);settle();
-   check(synth->getInt(favNote)==-1&&synth->displayText(favNote)=="Fav learn: play a note","FAV waits for the next MIDI note");
+   check(synth->getInt(favNote)==-1&&synth->displayText(favNote)=="PLAY A NOTE","FAV waits for the next MIDI note");
    playNote(64,true);
    check(synth->getInt(favNote)==64&&synth->displayText(favNote)=="Fav 64","FAV takes the note that was played");
    check(synth->testHeld(0,64)==0,"the favourite key leaves nothing held");
@@ -528,8 +528,15 @@ int main(int argc,char** argv){
    auto learnText=[&]{std::vector<uint8_t> bytes;if(!mpc::readFile(learnFile,bytes))return std::string();return std::string(bytes.begin(),bytes.end());};
    std::remove(learnFile.c_str());synth->testReloadMidiLearn();settle();
    check(synth->getInt(favNote)==-1&&synth->getInt(randNote)==-1,"a missing learn file starts with both keys off");
-   synth->set(favLearn,1);settle();playNote(73,true);settle();
-   synth->set(randLearn,1);settle();playNote(74,true);settle();
+   synth->set(favLearn,1);settle();
+   // 0.0.21: the readouts sit in a 200 px cell under their LEARN button on APPEARANCE,
+   // so neither the armed nor the idle text may grow into a sentence that clips.
+   check(synth->displayText(favNote).size()<=18,"the armed favourite readout fits its cell");
+   playNote(73,true);settle();
+   synth->set(randLearn,1);settle();
+   check(synth->displayText(randNote).size()<=18,"the armed random readout fits its cell");
+   playNote(74,true);settle();
+   check(synth->displayText(randNote).size()<=18&&synth->displayText(favNote).size()<=18,"both learned-note readouts fit their cell after the learn");
    check(synth->getInt(favNote)==73&&synth->getInt(randNote)==74,"both keys take the notes that were played");
    check(learnText().find("\"random_note\":74")!=std::string::npos&&learnText().find("\"favourite_note\":73")!=std::string::npos,"both learned keys are stored in MidiLearn.json");
    synth->testReloadMidiLearn();settle();
