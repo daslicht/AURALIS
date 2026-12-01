@@ -122,6 +122,10 @@ public:
     // keys from MidiLearn.json, exactly like the constructor does.
     void testReloadMidiLearn(){publish(libraryRandomNote_,-1);publish(libraryFavouriteNote_,-1);loadMidiLearn();applyMidiLearn();}
     std::string testMidiLearnPath()const{return midiLearnPath();}
+    // The skin switch (FullTheme.inc): same paths and the same copy a load performs.
+    std::string testSkinThemePath()const{return skinThemePath();}
+    std::string testSkinThemeStatus(){std::lock_guard<std::mutex> lock(skinMutex_);return skinThemeMessage_;}
+    bool testInstallSkinTheme(const std::string& theme){std::string error;return installSkinTheme(theme,error);}
     // Engine checks start from the Init state instead of the first installed sound.
     void testNoStartSound(){startSound_.store(false);}
     bool testEngineSwitch(const std::string& key)const{for(const auto& b:bindings_)if(b.key==key)return b.value->value()!=0;return false;}
@@ -568,6 +572,25 @@ public:
     void testSetGroupTarget(int g,int i,int t){if(g>=0&&g<7&&i>=0&&i<16)groupTargets_[size_t(g)][size_t(i)].store(t,std::memory_order_relaxed);}
     void testRefreshNavigation(){refreshNavigation();}
 private:
+    // 0.3.55: the APPEARANCE page's skin switch. skinTheme_ is the theme the active
+    // skin file holds, skinThemeChoice_ what Skin.json asks for; the two differ only
+    // until the next load copies the chosen variant over the active file.
+    int themeBlue_=-1,themeGold_=-1,themeStatus_=-1;
+    std::string skinTheme_,skinThemeChoice_,skinThemeMessage_;
+    std::mutex skinMutex_;
+    std::atomic<bool> skinThemeDirty_{false};
+    void prepareSkinTheme();
+    std::string readSkinTheme()const;
+    std::string detectSkinTheme()const;
+    std::string skinFolder()const;
+    std::string skinThemePath()const;
+    bool installSkinTheme(const std::string& theme,std::string& error);
+    void chooseSkinTheme(const std::string& theme);
+    void skinThemeChanged(int index,float plain);
+    void publishSkinThemes();
+    void saveSkinTheme();
+    void serviceSkinTheme();
+    bool formatSkinTheme(int index,std::string& out);
     int displayCountdown_=0,lastPreset_=0,lastSample_=0,lastShape_=0;
     std::array<int,3> lastTable_{{0,0,0}};
     double preparedRate_=44100,lastTimeline_=-1;
@@ -651,6 +674,7 @@ private:
 #include "FullControls.inc"
 #include "FullAssets.inc"
 #include "FullLibrary.inc"
+#include "FullTheme.inc"
 #include "FullStorage.inc"
 #include "FullPresetSave.inc"
 #include "FullNavigation.inc"

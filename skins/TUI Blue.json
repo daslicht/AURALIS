@@ -8736,7 +8736,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -8761,7 +8761,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -9337,7 +9337,7 @@
                                         "onImage": "nav-5cb8d9828007faaa-on.png",
                                         "offImage": "nav-5cb8d9828007faaa-off.png",
                                         "buttonId": 3,
-                                        "numButtonsInGroup": 41,
+                                        "numButtonsInGroup": 42,
                                         "handleName": "BoundhandleName",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -9950,7 +9950,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -9975,7 +9975,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -11270,7 +11270,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -11295,7 +11295,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -40401,7 +40401,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -40426,7 +40426,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -41609,7 +41609,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -41634,7 +41634,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -42817,7 +42817,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -42842,7 +42842,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -43831,7 +43831,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -43856,7 +43856,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -53178,7 +53178,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -53203,7 +53203,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -54110,7 +54110,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -54135,7 +54135,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -55318,7 +55318,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -55343,7 +55343,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -56319,7 +56319,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -56344,7 +56344,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -57813,7 +57813,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -57838,7 +57838,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -58801,7 +58801,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -58826,7 +58826,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -60116,7 +60116,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -60141,7 +60141,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -62228,7 +62228,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -62253,7 +62253,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -63319,7 +63319,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -63344,7 +63344,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -64560,7 +64560,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -64585,7 +64585,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -85262,7 +85262,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -85287,7 +85287,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -86047,7 +86047,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -86072,7 +86072,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -86362,7 +86362,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -86387,7 +86387,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -93710,7 +93710,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -93735,7 +93735,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -93843,7 +93843,7 @@
                                         "onImage": "nav-585d2c5a26c9c291-on.png",
                                         "offImage": "nav-585d2c5a26c9c291-off.png",
                                         "buttonId": 34,
-                                        "numButtonsInGroup": 41,
+                                        "numButtonsInGroup": 42,
                                         "handleName": "BoundhandleName",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -94888,7 +94888,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -94913,7 +94913,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -94937,7 +94937,7 @@
                                         "onImage": "nav-585d2c5a26c9c291-on.png",
                                         "offImage": "nav-585d2c5a26c9c291-off.png",
                                         "buttonId": 34,
-                                        "numButtonsInGroup": 41,
+                                        "numButtonsInGroup": 42,
                                         "handleName": "BoundhandleName",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -94971,7 +94971,7 @@
                                         "onImage": "nav-3048cf3929788273-on.png",
                                         "offImage": "nav-3048cf3929788273-off.png",
                                         "buttonId": 38,
-                                        "numButtonsInGroup": 41,
+                                        "numButtonsInGroup": 42,
                                         "handleName": "BoundhandleName",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -112115,7 +112115,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.3",
+                                    "name": "AURALIS 0.0.5",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -112140,7 +112140,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.3]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -113049,6 +113049,350 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "24 432 620 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "view-41",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "ff181a23",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "ff181a23",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": false,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "APPEARANCE",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 30.0
+                                            },
+                                            "colour": "ffedf0f7",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Name",
+                                        "handleName": "BoundhandleName"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "WithName[APPEARANCE]/Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 8 440 38"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "AURALIS 0.0.5",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 17.0
+                                            },
+                                            "colour": "ffa0a7b7",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Name",
+                                        "handleName": "BoundhandleName"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "WithName[AURALIS 0.0.5]/Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 46 260 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "SKIN THEME",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffa0a7b7",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Name",
+                                        "handleName": "BoundhandleName"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "WithName[SKIN THEME]/Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 100 180 26"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "BLUE",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-3aff824c975d3ffe-on.png",
+                                        "offImage": "nav-3aff824c975d3ffe-off.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2075"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 140 260 56"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "GOLD",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-c88b2133db5c6fa2-on.png",
+                                        "offImage": "nav-c88b2133db5c6fa2-off.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2076"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "300 140 260 56"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Theme status",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 26.0
+                                            },
+                                            "colour": "ff64d9ba",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2077"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 224 700 44"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 16.0
+                                            },
+                                            "colour": "ffa0a7b7",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Name",
+                                        "handleName": "BoundhandleName"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "WithName[BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.]/Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 288 940 26"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 16.0
+                                            },
+                                            "colour": "ffa0a7b7",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Name",
+                                        "handleName": "BoundhandleName"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "WithName[RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.]/Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 320 940 26"
                                 }
                             }
                         ]
@@ -149173,10 +149517,10 @@
                                 "type": "Button",
                                 "data": {
                                     "version": 2,
-                                    "onImage": "nav-245141f81615dcad-on.png",
-                                    "offImage": "nav-245141f81615dcad-off.png",
+                                    "onImage": "nav-b372a19055908b1a-on.png",
+                                    "offImage": "nav-b372a19055908b1a-off.png",
                                     "buttonId": 0,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149196,7 +149540,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "24 4 238 56",
+                                "bounds": "24 4 188 56",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/7/Parameter 1862"
                                 ]
@@ -149210,10 +149554,10 @@
                                 "type": "Button",
                                 "data": {
                                     "version": 2,
-                                    "onImage": "nav-878b4d62b1285e34-on.png",
-                                    "offImage": "nav-878b4d62b1285e34-off.png",
+                                    "onImage": "nav-42c6d7f489482b2d-on.png",
+                                    "offImage": "nav-42c6d7f489482b2d-off.png",
                                     "buttonId": 1,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149233,7 +149577,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "270 4 238 56",
+                                "bounds": "220 4 188 56",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/7/Parameter 1862"
                                 ]
@@ -149247,10 +149591,10 @@
                                 "type": "Button",
                                 "data": {
                                     "version": 2,
-                                    "onImage": "nav-78b66cbc8cf5b58a-on.png",
-                                    "offImage": "nav-78b66cbc8cf5b58a-off.png",
+                                    "onImage": "nav-7c3a8fa1d739ed45-on.png",
+                                    "offImage": "nav-7c3a8fa1d739ed45-off.png",
                                     "buttonId": 2,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149270,7 +149614,7 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "516 4 238 56",
+                                "bounds": "416 4 188 56",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/7/Parameter 1862"
                                 ]
@@ -149284,10 +149628,10 @@
                                 "type": "Button",
                                 "data": {
                                     "version": 2,
-                                    "onImage": "nav-c5dbc0b2e2928cb8-on.png",
-                                    "offImage": "nav-c5dbc0b2e2928cb8-off.png",
+                                    "onImage": "nav-b7a336b71e5a0827-on.png",
+                                    "offImage": "nav-b7a336b71e5a0827-off.png",
                                     "buttonId": 3,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149307,7 +149651,44 @@
                                 "showWhenDataModelInvalid": "Hide",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "762 4 238 56",
+                                "bounds": "612 4 188 56",
+                                "additionalInvalidatingHandles": [
+                                    "IndexedEnabling/0/7/Parameter 1862"
+                                ]
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "APPEARANCE",
+                                "type": "Button",
+                                "data": {
+                                    "version": 2,
+                                    "onImage": "nav-2670ebfefb49a1fe-on.png",
+                                    "offImage": "nav-2670ebfefb49a1fe-off.png",
+                                    "buttonId": 41,
+                                    "numButtonsInGroup": 42,
+                                    "handleName": "BoundhandleName",
+                                    "gestureBehaviour": "Instant"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": [
+                                    {
+                                        "key": "BoundhandleName",
+                                        "value": "Parameter 1863"
+                                    }
+                                ]
+                            },
+                            "bounds": {
+                                "version": 2,
+                                "acceptsHWFocus": "Yes",
+                                "showWhenDataModelInvalid": "Hide",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "808 4 188 56",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/7/Parameter 1862"
                                 ]
@@ -149324,7 +149705,7 @@
                                     "onImage": "nav-f2536acab75fc0d3-on.png",
                                     "offImage": "nav-f2536acab75fc0d3-off.png",
                                     "buttonId": 4,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149361,7 +149742,7 @@
                                     "onImage": "nav-7545b634eeb9a62d-on.png",
                                     "offImage": "nav-7545b634eeb9a62d-off.png",
                                     "buttonId": 5,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149398,7 +149779,7 @@
                                     "onImage": "nav-c650072449d91d1a-on.png",
                                     "offImage": "nav-c650072449d91d1a-off.png",
                                     "buttonId": 6,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149435,7 +149816,7 @@
                                     "onImage": "nav-57828504e0704535-on.png",
                                     "offImage": "nav-57828504e0704535-off.png",
                                     "buttonId": 7,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149472,7 +149853,7 @@
                                     "onImage": "nav-5ef68385ce6e2f22-on.png",
                                     "offImage": "nav-5ef68385ce6e2f22-off.png",
                                     "buttonId": 8,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149509,7 +149890,7 @@
                                     "onImage": "nav-dce41bce6ed21252-on.png",
                                     "offImage": "nav-dce41bce6ed21252-off.png",
                                     "buttonId": 9,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149546,7 +149927,7 @@
                                     "onImage": "nav-540c23a91658877d-on.png",
                                     "offImage": "nav-540c23a91658877d-off.png",
                                     "buttonId": 40,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149583,7 +149964,7 @@
                                     "onImage": "nav-a6fac8babe6585e5-on.png",
                                     "offImage": "nav-a6fac8babe6585e5-off.png",
                                     "buttonId": 10,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149620,7 +150001,7 @@
                                     "onImage": "nav-bc67d542fbdffbd8-on.png",
                                     "offImage": "nav-bc67d542fbdffbd8-off.png",
                                     "buttonId": 11,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149657,7 +150038,7 @@
                                     "onImage": "nav-a83413cb8ce9850b-on.png",
                                     "offImage": "nav-a83413cb8ce9850b-off.png",
                                     "buttonId": 12,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149694,7 +150075,7 @@
                                     "onImage": "nav-425643ede66d0447-on.png",
                                     "offImage": "nav-425643ede66d0447-off.png",
                                     "buttonId": 13,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149731,7 +150112,7 @@
                                     "onImage": "nav-3c96bf448b5be203-on.png",
                                     "offImage": "nav-3c96bf448b5be203-off.png",
                                     "buttonId": 14,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149768,7 +150149,7 @@
                                     "onImage": "nav-c85a2d4437d5b1ff-on.png",
                                     "offImage": "nav-c85a2d4437d5b1ff-off.png",
                                     "buttonId": 15,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149805,7 +150186,7 @@
                                     "onImage": "nav-3546ffcf3e9a468e-on.png",
                                     "offImage": "nav-3546ffcf3e9a468e-off.png",
                                     "buttonId": 16,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149842,7 +150223,7 @@
                                     "onImage": "nav-9fe479e348edf650-on.png",
                                     "offImage": "nav-9fe479e348edf650-off.png",
                                     "buttonId": 17,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149879,7 +150260,7 @@
                                     "onImage": "nav-963f0bfe7390c9b7-on.png",
                                     "offImage": "nav-963f0bfe7390c9b7-off.png",
                                     "buttonId": 18,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149916,7 +150297,7 @@
                                     "onImage": "nav-287918c2925e5323-on.png",
                                     "offImage": "nav-287918c2925e5323-off.png",
                                     "buttonId": 19,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149953,7 +150334,7 @@
                                     "onImage": "nav-a09e16fa86a37e21-on.png",
                                     "offImage": "nav-a09e16fa86a37e21-off.png",
                                     "buttonId": 20,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -149990,7 +150371,7 @@
                                     "onImage": "nav-b862f52152bdc90a-on.png",
                                     "offImage": "nav-b862f52152bdc90a-off.png",
                                     "buttonId": 21,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150027,7 +150408,7 @@
                                     "onImage": "nav-db00304d0f631413-on.png",
                                     "offImage": "nav-db00304d0f631413-off.png",
                                     "buttonId": 22,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150064,7 +150445,7 @@
                                     "onImage": "nav-9dfa3df403e3c776-on.png",
                                     "offImage": "nav-9dfa3df403e3c776-off.png",
                                     "buttonId": 23,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150101,7 +150482,7 @@
                                     "onImage": "nav-cc43bf3b769da924-on.png",
                                     "offImage": "nav-cc43bf3b769da924-off.png",
                                     "buttonId": 24,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150138,7 +150519,7 @@
                                     "onImage": "nav-0c836619cf8e0382-on.png",
                                     "offImage": "nav-0c836619cf8e0382-off.png",
                                     "buttonId": 25,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150175,7 +150556,7 @@
                                     "onImage": "nav-ee97a2e5d8808dd9-on.png",
                                     "offImage": "nav-ee97a2e5d8808dd9-off.png",
                                     "buttonId": 26,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150212,7 +150593,7 @@
                                     "onImage": "nav-a20e2ff654b4553f-on.png",
                                     "offImage": "nav-a20e2ff654b4553f-off.png",
                                     "buttonId": 27,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150249,7 +150630,7 @@
                                     "onImage": "nav-0492c2161e569baa-on.png",
                                     "offImage": "nav-0492c2161e569baa-off.png",
                                     "buttonId": 28,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150286,7 +150667,7 @@
                                     "onImage": "nav-cb382ccda39d6148-on.png",
                                     "offImage": "nav-cb382ccda39d6148-off.png",
                                     "buttonId": 29,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150323,7 +150704,7 @@
                                     "onImage": "nav-bae3b9d49de35dc0-on.png",
                                     "offImage": "nav-bae3b9d49de35dc0-off.png",
                                     "buttonId": 30,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150360,7 +150741,7 @@
                                     "onImage": "nav-cdd55472cc6e1f5d-on.png",
                                     "offImage": "nav-cdd55472cc6e1f5d-off.png",
                                     "buttonId": 31,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150397,7 +150778,7 @@
                                     "onImage": "nav-31ed0a16d326b006-on.png",
                                     "offImage": "nav-31ed0a16d326b006-off.png",
                                     "buttonId": 32,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150434,7 +150815,7 @@
                                     "onImage": "nav-bd4db0d34359417e-on.png",
                                     "offImage": "nav-bd4db0d34359417e-off.png",
                                     "buttonId": 33,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150471,7 +150852,7 @@
                                     "onImage": "nav-56ecfca56d207b50-on.png",
                                     "offImage": "nav-56ecfca56d207b50-off.png",
                                     "buttonId": 34,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150508,7 +150889,7 @@
                                     "onImage": "nav-7a9a22565c0f765c-on.png",
                                     "offImage": "nav-7a9a22565c0f765c-off.png",
                                     "buttonId": 35,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150545,7 +150926,7 @@
                                     "onImage": "nav-52408d1ad515d812-on.png",
                                     "offImage": "nav-52408d1ad515d812-off.png",
                                     "buttonId": 36,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150582,7 +150963,7 @@
                                     "onImage": "nav-6f1043e41a75fbeb-on.png",
                                     "offImage": "nav-6f1043e41a75fbeb-off.png",
                                     "buttonId": 37,
-                                    "numButtonsInGroup": 41,
+                                    "numButtonsInGroup": 42,
                                     "handleName": "BoundhandleName",
                                     "gestureBehaviour": "Instant"
                                 }
@@ -150636,7 +151017,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/0/41/Parameter 1863"
+                                    "IndexedEnabling/0/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -150668,7 +151049,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/1/41/Parameter 1863"
+                                    "IndexedEnabling/1/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -150700,7 +151081,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/2/41/Parameter 1863"
+                                    "IndexedEnabling/2/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -150732,7 +151113,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/3/41/Parameter 1863"
+                                    "IndexedEnabling/3/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -150764,7 +151145,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/4/41/Parameter 1863"
+                                    "IndexedEnabling/4/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -150796,7 +151177,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/5/41/Parameter 1863"
+                                    "IndexedEnabling/5/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -150828,7 +151209,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/6/41/Parameter 1863"
+                                    "IndexedEnabling/6/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -150860,7 +151241,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/7/41/Parameter 1863"
+                                    "IndexedEnabling/7/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -150892,7 +151273,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/8/41/Parameter 1863"
+                                    "IndexedEnabling/8/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -150924,7 +151305,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/9/41/Parameter 1863"
+                                    "IndexedEnabling/9/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151020,7 +151401,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/24/41/Parameter 1863"
+                                    "IndexedEnabling/24/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151052,7 +151433,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/25/41/Parameter 1863"
+                                    "IndexedEnabling/25/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151084,7 +151465,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/26/41/Parameter 1863"
+                                    "IndexedEnabling/26/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151116,7 +151497,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/27/41/Parameter 1863"
+                                    "IndexedEnabling/27/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151148,7 +151529,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/28/41/Parameter 1863"
+                                    "IndexedEnabling/28/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151180,7 +151561,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/29/41/Parameter 1863"
+                                    "IndexedEnabling/29/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151212,7 +151593,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/30/41/Parameter 1863"
+                                    "IndexedEnabling/30/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151244,7 +151625,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/31/41/Parameter 1863"
+                                    "IndexedEnabling/31/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151276,7 +151657,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/32/41/Parameter 1863"
+                                    "IndexedEnabling/32/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151308,7 +151689,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/33/41/Parameter 1863"
+                                    "IndexedEnabling/33/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151340,7 +151721,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/34/41/Parameter 1863"
+                                    "IndexedEnabling/34/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151372,7 +151753,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/35/41/Parameter 1863"
+                                    "IndexedEnabling/35/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151404,7 +151785,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/36/41/Parameter 1863"
+                                    "IndexedEnabling/36/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151436,7 +151817,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/37/41/Parameter 1863"
+                                    "IndexedEnabling/37/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151468,7 +151849,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/38/41/Parameter 1863"
+                                    "IndexedEnabling/38/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151500,7 +151881,7 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/39/41/Parameter 1863"
+                                    "IndexedEnabling/39/42/Parameter 1863"
                                 ]
                             }
                         },
@@ -151532,7 +151913,39 @@
                                 "boundsType": "Absolute",
                                 "bounds": "0 64 1280 500",
                                 "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/40/41/Parameter 1863"
+                                    "IndexedEnabling/40/42/Parameter 1863"
+                                ]
+                            }
+                        },
+                        {
+                            "version": 2,
+                            "componentData": {
+                                "version": 1,
+                                "name": "Appearance",
+                                "type": "view-41",
+                                "data": {
+                                    "version": 1,
+                                    "handleName": "Data"
+                                }
+                            },
+                            "handle remapping": {
+                                "version": 1,
+                                "map": [
+                                    {
+                                        "key": "Data",
+                                        "value": "Parameter 1863"
+                                    }
+                                ]
+                            },
+                            "bounds": {
+                                "version": 2,
+                                "acceptsHWFocus": "Children",
+                                "showWhenDataModelInvalid": "Hide",
+                                "whenVisible": "Always",
+                                "boundsType": "Absolute",
+                                "bounds": "0 64 1280 500",
+                                "additionalInvalidatingHandles": [
+                                    "IndexedEnabling/41/42/Parameter 1863"
                                 ]
                             }
                         },

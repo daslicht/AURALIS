@@ -569,6 +569,46 @@ int main(int argc,char** argv){
   }
   ctx.midi=notes.data();ctx.numMidiEvents=0;
  }
+ // 0.3.55 (user request): the APPEARANCE page switches skin themes. The two buttons are
+ // the last parameters, exactly one is lit, and a choice lands in Skin.json next to the
+ // plugin. The skin itself is only swapped at load, so the test drives that copy directly
+ // (the fixture ships no five-megabyte skins).
+ {const int count=synth->numParams();
+  check(synth->param(count-3).id=="theme_blue"&&synth->param(count-2).id=="theme_gold"&&synth->param(count-1).id=="theme_status",
+        "the theme switch is appended after every other parameter");
+  check(!synth->param(id("theme_blue")).automatable&&!synth->param(id("theme_gold")).automatable,
+        "a theme choice is a setting, not automation");
+  synth->set(id("theme_gold"),1);settle();
+  check(synth->getInt(id("theme_gold"))==1&&synth->getInt(id("theme_blue"))==0,"choosing gold lights only gold");
+  check(synth->displayText(id("theme_status")).rfind("GOLD",0)==0,"the status line names the chosen theme");
+  bool written=false;nlohmann::json saved;
+  {std::vector<uint8_t> bytes;
+   if(mpc::readFile(synth->testSkinThemePath(),bytes)){
+    try{saved=nlohmann::json::parse(bytes.begin(),bytes.end());written=true;}catch(const std::exception&){}}}
+  check(written&&saved.value("format",0)==1&&saved.value("theme",std::string())=="gold","the choice is saved in Skin.json next to the plugin");
+  // A tap on the lit theme reaches the plugin as 0 (the host toggles the bool); that is
+  // no choice, so the radio must keep the theme instead of clearing it.
+  synth->set(id("theme_gold"),0);settle();
+  check(synth->getInt(id("theme_gold"))==1,"tapping the lit theme keeps the choice");
+  synth->set(id("theme_blue"),1);settle();
+  check(synth->getInt(id("theme_blue"))==1&&synth->getInt(id("theme_gold"))==0&&synth->displayText(id("theme_status")).rfind("BLUE",0)==0,
+        "choosing blue moves the radio and the status line");
+  {namespace fs=std::filesystem;
+   const fs::path folder=fs::path(synth->testSkinThemePath()).parent_path(),skins=folder/"Plugin Skins";
+   fs::create_directories(skins);
+   // The deployed build defines no product macro, so writing only the MPC file left a
+   // Force on the shipped theme however often the plugin was reloaded (user report).
+   {std::ofstream(skins/"TUI Blue.json")<<"blue skin";
+    std::ofstream(skins/"TUI - Force Blue.json")<<"blue force skin";
+    std::ofstream(skins/"TUI.json")<<"another skin, deliberately of another size";
+    std::ofstream(skins/"TUI - Force.json")<<"yet another skin, of yet another size";}
+   check(synth->testInstallSkinTheme("blue"),"the chosen variant is copied over the active skin files");
+   std::ifstream mpc(skins/"TUI.json"),force(skins/"TUI - Force.json");
+   std::string mpcText,forceText;std::getline(mpc,mpcText);std::getline(force,forceText);
+   check(mpcText=="blue skin"&&forceText=="blue force skin","both active skin files hold the chosen variant, because the host draws one of them by product");
+   fs::remove_all(skins);}
+  std::remove(synth->testSkinThemePath().c_str());
+ }
  if(argc>4){
   nlohmann::json skin;std::ifstream input(argv[4]);input>>skin;
   bool browserCommands=false;

@@ -2422,5 +2422,20 @@
         "items": []
       }
     ]
+  },
+  {
+    "family": 0,
+    "sub": 0,
+    "title": "Appearance",
+    "items": [],
+    "chart": "appearance",
+    "color": "osc",
+    "subtitle": "",
+    "sections": [
+      {
+        "title": "THEME",
+        "items": []
+      }
+    ]
   }
 ]
