@@ -578,10 +578,20 @@ def draw_gear(draw,cx,cy,radius,fill):
             points.append((cx+scale*math.cos(angle),cy+scale*math.sin(angle)))
     draw.polygon(points,fill=fill)
     draw.ellipse((cx-inner*.42,cy-inner*.42,cx+inner*.42,cy+inner*.42),fill=(0,0,0,0))
+def draw_arrow(draw,cx,cy,radius,direction,ink):
+    # 0.0.23 (user request): the two browser steps read as arrows, not as the words PREV
+    # and NEXT. One filled head on a short shaft, as wide as the cog, so the two glyphs
+    # carry the same weight as every caption around them; direction +1 points down.
+    length=radius*1.9;head=length*.6;shaft=max(4.0,radius*.26)
+    tip=cy+direction*length/2;neck=tip-direction*head
+    draw.rectangle((cx-shaft/2,min(cy-direction*length/2,neck),cx+shaft/2,max(cy-direction*length/2,neck)),fill=ink)
+    draw.polygon([(cx-head/2,neck),(cx+head/2,neck),(cx,tip)],fill=ink)
 def nav_images(text,w,h,color='osc',font_size=22,icon=None):
     # Native-sized caption assets; no text widget ever covers a button. Returns the file
     # stem, so a caller can build more looks from the same two state images. icon='gear'
-    # draws the cog instead of the caption (the text still names the entry and the tab).
+    # draws the cog instead of the caption (the text still names the entry and the tab);
+    # icon='up'/'down' draws the arrow that PREV and NEXT stand for.
+    assert icon in (None,'gear','up','down'),icon
     # 0.0.17 (audit): an icon-less caption keeps the name it had before the icon existed,
     # so adding the cog did not rename every button asset and double the skin folder.
     key=hashlib.sha256((f'{text}:{w}:{h}:{color}'+(f':{icon}' if icon else '')).encode()).hexdigest()[:16]
@@ -592,6 +602,8 @@ def nav_images(text,w,h,color='osc',font_size=22,icon=None):
         d.rectangle((0,0,w-1,h-1),outline='#'+(COLORS[color] if state=='on' else LINE)[2:],width=2 if state=='on' else 1)
         if icon=='gear':
             draw_gear(d,w/2,h/2,min(w,h)/2-8,(237,240,247,255))
+        elif icon in ('up','down'):
+            draw_arrow(d,w/2,h/2,min(w,h)/2-8,-1 if icon=='up' else 1,(237,240,247,255))
         else:
             size=font_size;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
             while d.textlength(caption,font=font)>w-12 and size>13:size-=1;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
@@ -639,8 +651,8 @@ def make_effect_checkbox_images():
         if checked:draw.line((20,42,34,57,64,26),fill='#181a23',width=7,joint='curve')
         image.save(skin/filename)
 def dice_tile(w,h,pressed):
-    # The random command is the only LIBRARY button that reads better as a glyph than
-    # as a word: a die with pips, same frame and colours as every nav button. Pressed
+    # The random command reads better as a glyph than as a word (as do PREV and NEXT):
+    # a die with pips, same frame and colours as every nav button. Pressed
     # inverts it -- accent fill, dark die -- because a flash has to read across the
     # room, not by a hairline border.
     tile=Image.new('RGBA',(w,h),'#222531');d=ImageDraw.Draw(tile);ink='#edf0f7'
@@ -962,7 +974,10 @@ def add_library(c):
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
     # row was full, so the wheel's page label is gone: the same page number already ends the
     # status line ("... Page 2/5"), and the buttons slide 72 px left to make room for SAVE.
-    c.append(nav_button('PREV',sx(376),108,full(104),52,'Previous Files'));c.append(nav_button('NEXT',sx(488),108,full(104),52,'Next Files'))
+    # 0.0.23 (user request): the two browser steps show an arrow instead of a word -- up
+    # for the previous bank, down for the next one. The entry keeps its caption, so the
+    # skin test can still find and bind it, and the command parameters do not move.
+    c.append(nav_button('PREV',sx(376),108,full(104),52,'Previous Files',icon='up'));c.append(nav_button('NEXT',sx(488),108,full(104),52,'Next Files',icon='down'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
     # installed sound has played once). It sits after the browser commands, where a tap
     # cannot land on a drive or a bank by accident. 88 px wide: check_surface requires

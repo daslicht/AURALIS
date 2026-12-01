@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.23
+
+- **PREV and NEXT are arrows** (user request): the two browser steps on LIBRARY show an up arrow for the previous bank and a down arrow for the next one instead of their captions, drawn in the same frame and ink as the dice and the other buttons. The entry names, the touch targets and the `Previous Files` / `Next Files` commands are unchanged, and the checks now bind both steps so a rename cannot slip through.
+- `tools/deploy-force.sh` proves its own work: after the swap it compares every shipped file (both binaries, `plugin.json`, `version.xml`, all skins) with the build and fails on a single difference, `--verify` runs that comparison alone, and `--reboot` waits for the device to come back with the plugin folder and compares again. A warm reboot that left the external drive unpresented used to pass as success.
+
 ## 0.0.22
 
 - **The LIBRARY command row no longer carries INSTALLED** (user request). The seven remaining buttons take the width it left, so the row still ends at 992 and no hole appears where INSTALLED stood: DRIVES, UP, PREV, NEXT, the dice, FAVS and the two preset actions. The `Installed Banks` parameter keeps its index and stays in projects, but nothing draws or triggers it any more: the full bank list also comes back on a project load, and when a sound from outside the open bank is loaded.

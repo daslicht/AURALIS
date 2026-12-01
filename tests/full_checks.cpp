@@ -728,6 +728,10 @@ int main(int argc,char** argv){
    const std::string command="Parameter "+std::to_string(id("storage_command_5"));
    const std::string unbound=name+": nothing writes the INSTALLED command any more";
    check(!bindsParameter(document,command),unbound.c_str());
+   // 0.0.23 (user request): PREV and NEXT are drawn as arrows, so only the entry name is
+   // left to prove they are still there and still write their own command.
+   const std::string steps=name+": the two browser steps still write their commands";
+   check(library!=nullptr&&handleOf(*library,"PREV")=="Parameter "+std::to_string(id("storage_command_3"))&&handleOf(*library,"NEXT")=="Parameter "+std::to_string(id("storage_command_4")),steps.c_str());
    if(appearance==nullptr)return;
    const std::string random="Parameter "+std::to_string(id("library_random_learn")),favourite="Parameter "+std::to_string(id("library_favourite_learn"));
    const std::string randomNote="Parameter "+std::to_string(id("library_random_note")),favouriteNote="Parameter "+std::to_string(id("library_favourite_note"));
