@@ -804,6 +804,19 @@ def add_routing(c):
                                        ('FILTER 1+2','both'),('FX','fx')]):
             c.append(nav_button(dest,bx+k*(bw+gap),y,bw,bh,f'route_pick_{source}_{key}',color='mod'))
     c.append(label('CHOOSE A MODE, THEN A DESTINATION FOR EVERY SOURCE.',(24,496,full(620),24),MUTED,16))
+def add_appearance(c):
+    # 0.3.55 (user request): the skin switch. A skin is a host document that is read
+    # when the plugin loads, so a theme cannot repaint the running screen; the two
+    # buttons choose what the NEXT load draws (the plugin saves the choice next to
+    # itself and copies that variant over the active skin then). The status line is
+    # the plugin's own text, so no button can promise a look the screen does not have.
+    top=164;bw=full(260);bh=56;gap=full(16)
+    c.append(label('SKIN THEME',(24,top,full(180),26),MUTED,18))
+    c.append(nav_button('BLUE',24,top+40,bw,bh,'Theme Blue',color='osc'))
+    c.append(nav_button('GOLD',24+bw+gap,top+40,bw,bh,'Theme Gold',color='osc'))
+    c.append(label('Theme status',(24,top+124,full(700),44),COLORS['env'],26,value='theme_status'))
+    c.append(label('BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+188,full(940),26),MUTED,16))
+    c.append(label('RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.',(24,top+220,full(940),26),MUTED,16))
 def add_library(c):
     # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | action.
     # Rows offer OPEN for folders and banks. Sounds load when the wheel rests on them,
@@ -1235,6 +1248,8 @@ for i,view in enumerate(VIEWS):
             add_sample_list(children)
         elif chart=='routing':
             add_routing(children)
+        elif chart=='appearance':
+            add_appearance(children)
         if chart=='home':
             # Below the second control row (ends at y = 512), like every page.
             # On the Force the second row owns the bottom band, so the bank line

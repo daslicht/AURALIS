@@ -28,6 +28,10 @@ The result looks like this:
 <drive>/VST2 Plugins/AnSolas - VST - Auralis/Content/...
 ```
 
+## Skins
+
+Both skins ship in blue and gold. Choose one in **HOME > APPEARANCE**; the choice is saved in `Skin.json` next to the plugin and drawn the next time the plugin loads (remove and re-add it on the track, or restart the MPC). The plugin folder has to be writable for that, so on a read-only drive the choice lasts only for the session.
+
 ## Your own sounds
 
 - Load sounds from any drive with **HOME > LIBRARY** in the plugin.
@@ -72,6 +76,10 @@ Getestet auf einer MPC Live II und einer Akai Force. Andere Modelle sind ungetes
 3. Auf der MPC **Preferences > Enhancements (Beta)** öffnen und **Enable Enhancements** sowie **External Plugin Support** einschalten.
 4. Das Laufwerk anstecken oder die MPC neu starten, falls das Plugin nicht erscheint.
 5. Eine Plugin-Spur anlegen und unter External Plugins **Auralis** wählen.
+
+## Skins
+
+Beide Skins liegen in Blau und Gold bei. Die Auswahl steht unter **HOME > APPEARANCE**; sie wird in `Skin.json` neben dem Plugin gespeichert und beim nächsten Laden des Plugins gezeichnet (auf der Spur entfernen und neu hinzufügen oder die MPC neu starten). Dafür muss der Plugin-Ordner beschreibbar sein; auf einem schreibgeschützten Laufwerk gilt die Auswahl nur für die laufende Sitzung.
 
 ## Eigene Sounds
 

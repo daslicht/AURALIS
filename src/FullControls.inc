@@ -178,6 +178,15 @@ inline void Vitaleon::createControls(){
     // tap writes the sounding state as a .vital file; the service thread does the disk
     // work, the handle returns to 0 so no host repaint can leave it lit.
     {auto p=mpc::boolParam("library_save","Save Preset",false);p.automatable=false;librarySave_=addParam(p);}
+    // 0.3.55 (user request): the APPEARANCE page switches between the two skins the
+    // build ships. A skin is read when the plugin loads, so the two buttons are a radio
+    // for the NEXT load: the choice goes to Skin.json and the matching variant is copied
+    // over the active skin file then. Theme Status names what is drawn right now, so the
+    // page never promises a look the screen does not have. Appended last, as always.
+    {auto p=mpc::boolParam("theme_blue","Theme Blue",false);p.automatable=false;themeBlue_=addParam(p);}
+    {auto p=mpc::boolParam("theme_gold","Theme Gold",false);p.automatable=false;themeGold_=addParam(p);}
+    themeStatus_=addReadout("theme_status");
+    publishSkinThemes();
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every
     // instance starts with the same remote controls.
@@ -317,6 +326,7 @@ inline void Vitaleon::parameterChanged(int index,float plain){
         return;
     }
     listStep(index,plain);
+    if(index==themeBlue_||index==themeGold_){skinThemeChanged(index,plain);return;}
     fxPlanDirty_.store(true,std::memory_order_relaxed);
     for(int i=0;i<9;++i)if(index==effectEnabled_[size_t(i)]){
         int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);
@@ -508,6 +518,7 @@ inline bool Vitaleon::formatValue(int index,float plain,std::string& out){
         const int named=controlIndex(list[size_t(n)]);
         out=named>=0?param(named).name:list[size_t(n)];return true;}
     if(formatRouting(index,out))return true;
+    if(formatSkinTheme(index,out))return true;
     if(formatStorage(index,out))return true;
     if(homeControls_>=0&&index>=homeControls_&&index<homeControls_+7){
         int target=homeTarget(index-homeControls_);float value=param(target).toPlain(plain);

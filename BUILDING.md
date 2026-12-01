@@ -54,7 +54,9 @@ python tools/generate_surface.py                                           # MPC
 VITALEON_VARIANT=force VITALEON_SAFE_RIGHT=1256 python tools/generate_surface.py
 ```
 
-It also rewrites `tools/surface-pages.json` and `tools/button-captions.json`, both of which are committed. The checks audit one skin at a time:
+It also rewrites `tools/surface-pages.json` and `tools/button-captions.json`, both of which are committed. Both layouts are generated in blue; `tools/generate_skin_variants.py` derives `TUI Gold.json` / `TUI - Force Gold.json` and the `gold-*.png` set from them, and `tools/select_skin.py blue|gold` copies the build's default over `TUI.json` / `TUI - Force.json`. All four files ship in `Plugin Skins`, because the plugin's **APPEARANCE** page switches the device between them without a rebuild: it stores the choice in `Skin.json` and copies the chosen variant over the active skin at the next load, which is why `tools/deploy-force.sh` keeps `Skin.json` beside `Content/`, `Favourites.json` and `MidiLearn.json`.
+
+The checks audit one skin at a time:
 
 ```
 VITALEON_SKIN="skins/TUI - Force.json" VITALEON_SAFE_RIGHT=1256 python tools/check_surface.py
@@ -64,4 +66,4 @@ Without `VITALEON_SKIN` they read `skins/TUI.json` and a 1000 px right edge.
 
 ## Parameter rules
 
-The plugin has 2004 parameters. Projects store them by ID. Never change the ID, order or meaning of an existing parameter and never change the plugin's unique ID. New parameters are appended at the end.
+The plugin has 2078 parameters. Projects store them by ID. Never change the ID, order or meaning of an existing parameter and never change the plugin's unique ID. New parameters are appended at the end.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.4
+
+- **Skin theme switch in the plugin**: **HOME > APPEARANCE** chooses between the two skins every build ships, BLUE and GOLD. A skin is a host document that is read when the plugin loads, so the switch cannot repaint the running screen: the choice is written to `Skin.json` next to the plugin and the matching variant is copied over `Plugin Skins/TUI.json` at the next load. `Theme Status` names what is drawn (`BLUE ACTIVE`) or that a reload is due (`GOLD - RELOAD PLUGIN`); a read-only install folder reports `- NOT SAVED` instead of failing silently. The two buttons are a radio, so the lit one is always the theme the next load draws. Both variants ship for the MPC and the Force, so switching needs no rebuild; `tools/select_skin.py` still sets the skin a fresh install starts with.
+
 ## 0.0.3
 
 - **Macro names reach the screen**: the four HOME knobs kept reading `Macro 1..4` for any preset, because the generated skin put a caption of its own over the parameter name (`WithName[...]`) — the name the plugin set never arrived at the label. Those four cells now take their caption from the parameter itself, and the Q-Link slot of a macro carries the preset's text letter for letter (`CUTOFF` is no longer case-folded to `Cutoff`). A sound such as `TS_OS - Cage.vital` (CUTOFF, DECAY, SUSTAIN, MOD) now names its four macros as Vital Desktop does. Everything 0.0.2 describes otherwise stays as it was.

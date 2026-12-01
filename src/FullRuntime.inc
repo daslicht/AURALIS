@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 inline Vitaleon::Vitaleon(){
+    // Before anything else: the host reads this load's skin while the plugin opens, so a
+    // saved theme choice has to be on disk as the chosen variant by then (FullTheme.inc).
+    prepareSkinTheme();
     for(auto& key:held_)key.store(0);for(auto& group:liveGroups_)group.store(-1);
     rpnMsb_.fill(127);rpnLsb_.fill(127);memberBendRange_.fill(48);
     createControls();defaultTables();syncFullControls(true,true);captureAssets();editLfo();refreshProxies();
@@ -87,6 +90,7 @@ inline void Vitaleon::serviceLoop(){
         serviceRandomMidi();
         serviceFavourites();
         serviceMidiLearn();
+        serviceSkinTheme();
         servicePresetSave();
         const bool slotNames=slotNamesDirty_.exchange(false);
         if(slotNames)syncSlotNames();
