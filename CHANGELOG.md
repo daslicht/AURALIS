@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.12
+
+- **The press flash can no longer come back lit**: a project saved while SAVE was glowing stored the pressed frame, and restoring it left the button lit until the next tap. The restore path now releases both press flashes (SAVE and the dice); a check applies exactly such a project and asserts the button is released.
+- The generated surface is now gated on the SAVE press pair (same box, three frames, transparent at rest, lit while pressed) for both layouts, before the layout-specific assertions run.
+
 ## 0.0.11
 
 - **SAVE lights up when it is tapped** (user request): the button now shows the pressed look like INIT, for as long as the write runs plus a short flash. Its command handle still returns to 0 inside the tap, so a quick second tap is never swallowed; the lit frame comes from its own display readout on the button filmstrip, the same mechanism the dice uses.

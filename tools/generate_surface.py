@@ -588,11 +588,11 @@ def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=
 def press_button(text,x,y,w,h,param,flash_param,value=1,count=1):
     # 0.0.11 (user request): a one-shot command must show that it was pressed, like INIT.
     # The tap returns the handle to 0 inside the write, and SAVE's file write happens later
-    # on the service thread, so the button's own on-image would only show for the instant
-    # the host painted it -- or stay lit, which is why SAVE shipped steady. The feedback is
-    # the filmstrip underneath, drawn from the plugin's own flash readout (0 released,
-    # 0.5 pressed), while the transparent button on top keeps the caption and takes the tap
-    # (the same split as the dice).
+    # on the service thread, so the button's own on-image would only show for the instant the
+    # host painted it (0.3.54 drew SAVE steady for exactly that reason). The feedback is the
+    # filmstrip underneath, drawn from the plugin's own flash readout (0 released, 0.5
+    # pressed), while the transparent button on top keeps the caption and takes the tap (the
+    # same split as the dice).
     key=nav_images(text,w,h)
     name=f'{key}-press-frames.png'
     image=Image.new('RGBA',(w,h*3),(0,0,0,0))
@@ -934,10 +934,12 @@ def add_library(c):
     # and curves). Same one-shot write as the dice.
     c.append(nav_button('INIT',sx(856),108,full(64),52,'Init Sound'))
     # 0.3.54 (user request): SAVE writes the sound to Content/Presets/User as a .vital
-    # file. 0.0.11 (user request): the tap lights it like INIT, from its own flash readout
-    # -- the write runs later on the service thread, so its own on-image cannot hold.
-    # (steady=False, the way INIT is drawn, was SAVE's shipped look before 0.3.54 and left
-    # the button lit: the host keeps the handle it wrote until something repaints it.)
+    # file, and has been drawn steady since then ("a momentary write must not look switched
+    # on"). 0.0.11 (user request): the tap lights it like INIT, from its own flash readout -
+    # the write runs later on the service thread, so its own on-image cannot hold.
+    # Open question for the next device session: steady=False is the cheap route (INIT is
+    # drawn that way) and has never been tried for SAVE; if it lights without staying lit,
+    # it replaces press_button, the flash readout and its tests.
     c.extend(press_button('SAVE',sx(928),108,full(64),52,'Save Preset','library_save_flash'))
     # The heart in front of the message line says whether the LOADED preset carries a heart
     # (filled) or not (outline); the text moved right by its width.

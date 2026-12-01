@@ -885,7 +885,14 @@ int main(int argc,char** argv){
    {const unsigned framed=readoutUpdates.load();native->set(id("library_save"),1);
     bool lit=false;for(int i=0;i<200&&!lit;++i){effect->processReplacing(effect,nullptr,outputs,128);lit=std::abs(native->getNormalised(id("library_save_flash"))-.5f)<1e-6;std::this_thread::sleep_for(std::chrono::milliseconds(1));}
     check(lit&&readoutUpdates.load()>framed,"the SAVE tap lights the button and the host hears about it");
-    check(native->displayText(id("storage_status_0")).rfind("Save failed",0)==0,"a refused save still says why");}
+    check(native->displayText(id("storage_status_0")).rfind("Save failed",0)==0,"a refused save still says why");
+    // A project stores every parameter by id, so one saved while the button is lit carries
+    // the pressed value: restoring it must not leave SAVE glowing until the next tap.
+    check(std::abs(native->getNormalised(id("library_save_flash"))-.5f)<1e-6,"the pressed frame is on while the chunk is captured");
+    {void* pressed=nullptr;const auto pressedBytes=dispatch(effGetChunk,0,0,&pressed);
+     std::vector<uint8_t> midFlash((uint8_t*)pressed,(uint8_t*)pressed+pressedBytes);
+     dispatch(effSetChunk,0,pressedBytes,midFlash.data());waitNative();
+     check(native->getNormalised(id("library_save_flash"))==0.f,"a restored project never comes back with SAVE lit");}}
    command(5);command(0);dispatch(effSetChunk,0,kept.size(),kept.data());waitNative();}
   // Every rendered module/section must remap Q-Links to its actual parameters.
   auto spec=nlohmann::json::parse(surfaceMapJson);bool mapped=true;int sectionCount=0;nlohmann::json snapshots;int expectedSections=0;for(const auto& pageSpec:spec)expectedSections+=int(pageSpec["sections"].size());
