@@ -24,7 +24,9 @@ SKINS = ROOT / "skins"
 # checked without touching this file; the count guards against a rename hiding one.
 DOCUMENT_GLOB = "TUI*.json"
 EXPECTED_DOCUMENTS = 6
-PRUNABLE = ("nav-", "gold-nav-")
+# Both are built on demand when a caption or a blank row is drawn, so a file no skin
+# names is a leftover from an earlier layout.
+PRUNABLE = ("nav-", "gold-nav-", "table-row-blank-")
 IMAGE = re.compile(r"[A-Za-z0-9_./-]+\.png")
 
 
@@ -39,7 +41,7 @@ def main() -> int:
     parser.add_argument(
         "--prune",
         action="store_true",
-        help="delete nav-*.png and gold-nav-*.png that no shipped skin names",
+        help="delete captions and blank rows that no shipped skin names",
     )
     args = parser.parse_args()
 

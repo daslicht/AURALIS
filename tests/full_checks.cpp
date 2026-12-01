@@ -712,6 +712,22 @@ int main(int argc,char** argv){
    check(library!=nullptr&&!skinHasComponent(*library,"LEARN RANDOM")&&!skinHasComponent(*library,"LEARN FAV"),keeps.c_str());
    const std::string installed=name+": the LIBRARY command row no longer draws INSTALLED";
    check(!skinHasComponent(document,"INSTALLED"),installed.c_str());
+   // The caption alone would not catch a rename, so the command parameter itself must be
+   // unbound as well: no cell may still write it.
+   auto bindsParameter=[&](const nlohmann::json& page,const std::string& parameter)->bool{
+    bool bound=false;
+    std::function<void(const nlohmann::json&)> visit=[&](const nlohmann::json& node){
+     if(bound)return;
+     if(node.is_object()){
+      auto remap=node.find("handle remapping");
+      if(remap!=node.end()&&remap->is_object())for(const auto& pair:remap->value("map",nlohmann::json::array()))
+       if(pair.value("value",std::string())==parameter)bound=true;
+      for(auto member=node.begin();member!=node.end();++member)visit(member.value());return;}
+     if(node.is_array())for(const auto& item:node)visit(item);};
+    visit(page);return bound;};
+   const std::string command="Parameter "+std::to_string(id("storage_command_5"));
+   const std::string unbound=name+": nothing writes the INSTALLED command any more";
+   check(!bindsParameter(document,command),unbound.c_str());
    if(appearance==nullptr)return;
    const std::string random="Parameter "+std::to_string(id("library_random_learn")),favourite="Parameter "+std::to_string(id("library_favourite_learn"));
    const std::string randomNote="Parameter "+std::to_string(id("library_random_note")),favouriteNote="Parameter "+std::to_string(id("library_favourite_note"));
