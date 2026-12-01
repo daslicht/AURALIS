@@ -276,6 +276,27 @@ inline void Vitaleon::serviceRandomFlash(){
     notifyHostParameterChanged(libraryRandomFlash_);
     browserDisplayDirty_.store(true);
 }
+inline void Vitaleon::flashSavePress(){
+    // The SAVE handle returns to 0 inside the tap, and the file is written later on this
+    // thread, so a lit on-image would only show for the instant the host painted it -- or
+    // stay lit (why it used to be steady). Its own readout drives the button filmstrip
+    // instead: 0.5 selects the pressed frame (user request: SAVE must feel pressed like INIT).
+    if(librarySaveFlash_<0)return;
+    publishNormalised(librarySaveFlash_,.5f);
+    notifyHostParameterChanged(librarySaveFlash_);
+    saveFlashDue_.store(nowMs()+kRandomFlashMs,std::memory_order_relaxed);
+    browserDisplayDirty_.store(true);
+}
+inline void Vitaleon::serviceSaveFlash(){
+    // Ends the flash on its own, like the dice: the service loop runs this on every pass.
+    if(librarySaveFlash_<0)return;
+    long long due=saveFlashDue_.load(std::memory_order_relaxed);
+    if(!due||nowMs()<due)return;
+    if(!saveFlashDue_.compare_exchange_strong(due,0,std::memory_order_relaxed))return;
+    publishNormalised(librarySaveFlash_,0.f);
+    notifyHostParameterChanged(librarySaveFlash_);
+    browserDisplayDirty_.store(true);
+}
 inline void Vitaleon::serviceRandomMidi(){
     // The audio thread only records what it saw (see handleFullMidi); everything that
     // touches parameters or loads a sound happens here, on the service thread.

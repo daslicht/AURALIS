@@ -186,6 +186,10 @@ inline void Vitaleon::createControls(){
     {auto p=mpc::boolParam("theme_blue","Theme Blue",false);p.automatable=false;themeBlue_=addParam(p);}
     {auto p=mpc::boolParam("theme_gold","Theme Gold",false);p.automatable=false;themeGold_=addParam(p);}
     themeStatus_=addReadout("theme_status");
+    // Press feedback for SAVE (user request: the tap must light the button like INIT). A
+    // display-only readout appended last, so no index moves: the host picks the pressed
+    // frame of the button filmstrip from its value, and the command handle stays 0.
+    librarySaveFlash_=addReadout("library_save_flash");
     publishSkinThemes();
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every

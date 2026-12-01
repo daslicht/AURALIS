@@ -254,6 +254,10 @@ int main(int argc,char** argv){
     synth->set(id("storage_command_3"),1);settle();
     check(synth->displayText(id("storage_page")).rfind("1 / ",0)==0,"the save test pages away from the preset it loaded");
     synth->set(id("library_save"),1);
+    // 0.0.11 (user request): the tap lights the button from its own flash readout, like INIT.
+    bool lit=false;
+    for(int i=0;i<200&&!lit;++i){settle();lit=std::abs(synth->getNormalised(id("library_save_flash"))-.5f)<1e-6;std::this_thread::sleep_for(std::chrono::milliseconds(1));}
+    check(lit,"SAVE lights its press flash while it writes");
     // Wait for the message AND the refresh it queues: the save thread publishes the text
     // before it queues the job, so the page alone decides when the reveal has landed.
     const std::string expectedPage=std::to_string(at/6+1)+" / ";
@@ -266,6 +270,8 @@ int main(int argc,char** argv){
     check(synth->testBrowserStatus()=="Saved: "+target,"a later list refresh keeps the save message");
     const std::string longName=std::string(80,'A')+".vital";const std::string shortened=presetStatusName(longName);
     check(shortened.size()<=48&&shortened.rfind(".vital")!=std::string::npos,"a long preset name keeps its extension and fits the status line");
+    for(int i=0;i<60;++i){settle();std::this_thread::sleep_for(std::chrono::milliseconds(10));}
+    check(synth->getNormalised(id("library_save_flash"))==0.f,"the press flash ends on its own");
    }
   }
   synth->testImport(ramps);}
@@ -603,12 +609,13 @@ int main(int argc,char** argv){
   }
   ctx.midi=notes.data();ctx.numMidiEvents=0;
  }
- // 0.3.55 (user request): the APPEARANCE page switches skin themes. The two buttons are
- // the last parameters, exactly one is lit, and a choice lands in Skin.json next to the
- // plugin. The skin itself is only swapped at load, so the test drives that copy directly
- // (the fixture ships no five-megabyte skins).
+ // 0.3.55 (user request): the APPEARANCE page switches skin themes. The two buttons sit at
+ // the tail of the parameter list, exactly one is lit, and a choice lands in Skin.json next
+ // to the plugin. The skin itself is only swapped at load, so the test drives that copy
+ // directly (the fixture ships no five-megabyte skins). New parameters are appended, never
+ // inserted: the SAVE press flash (0.0.11, user request) is the last one.
  {const int count=synth->numParams();
-  check(synth->param(count-3).id=="theme_blue"&&synth->param(count-2).id=="theme_gold"&&synth->param(count-1).id=="theme_status",
+  check(synth->param(count-4).id=="theme_blue"&&synth->param(count-3).id=="theme_gold"&&synth->param(count-2).id=="theme_status"&&synth->param(count-1).id=="library_save_flash",
         "the theme switch is appended after every other parameter");
   check(!synth->param(id("theme_blue")).automatable&&!synth->param(id("theme_gold")).automatable,
         "a theme choice is a setting, not automation");

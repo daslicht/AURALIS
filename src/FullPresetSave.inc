@@ -150,4 +150,6 @@ inline void Vitaleon::servicePresetSave(){
     // favourites file and the learned notes.
     if(!presetSavePending_.exchange(false,std::memory_order_relaxed))return;
     saveVitalPreset();
+    // The button lights after the write, so the flash is not spent on the disk work.
+    flashSavePress();
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.11
+
+- **SAVE lights up when it is tapped** (user request): the button now shows the pressed look like INIT, for as long as the write runs plus a short flash. Its command handle still returns to 0 inside the tap, so a quick second tap is never swallowed; the lit frame comes from its own display readout on the button filmstrip, the same mechanism the dice uses.
+
 ## 0.0.10
 
 - **A long preset name keeps the page number**: the SAVE confirmation elides a very long file name in the middle, so `Saved: <file>` and the page suffix still fit the four 28-character parts of the status line.

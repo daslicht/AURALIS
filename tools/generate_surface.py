@@ -563,8 +563,9 @@ definitions.append(g.obj(('key','effect-toggle'),('value',g.component_definition
     ent('Effect state','Label',g.label_data('Value',COLORS['fx'],SLOT_FONT),(TOGGLE_W+8,28,SLOT_W-TOGGLE_W-8,52)),
 ],'00000000'))))
 pages=[]
-def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=False,font_size=22):
-    # Native-sized caption assets; no text widget ever covers a button.
+def nav_images(text,w,h,color='osc',font_size=22):
+    # Native-sized caption assets; no text widget ever covers a button. Returns the file
+    # stem, so a caller can build more looks from the same two state images.
     key=hashlib.sha256(f'{text}:{w}:{h}:{color}'.encode()).hexdigest()[:16]
     for state in ['off','on']:
         caption=text[0 if state=='off' else 1] if isinstance(text,tuple) else text
@@ -575,12 +576,32 @@ def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=
         while d.textlength(caption,font=font)>w-12 and size>13:size-=1;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
         assert d.textlength(caption,font=font)<=w-10,(caption,w)
         bb=d.textbbox((0,0),caption,font=font);d.text(((w-d.textlength(caption,font=font))/2,(h-(bb[3]-bb[1]))/2-bb[1]),caption,font=font,fill='#edf0f7');im.save(skin/filename)
+    return f'nav-{key}'
+def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=False,font_size=22):
+    key=nav_images(text,w,h,color,font_size)
     # steady: a momentary write must not look like a switch. The handle is a bool that
     # reads 0 at rest, so with buttonId 0 the host drew the on image permanently and
     # flipped to the off image for the instant of the tap (user report: the row button
     # looked switched on, then disabled). Both states now use the same neutral image.
-    data={'version':2,'onImage':f'nav-{key}-{"off" if steady else "on"}.png','offImage':f'nav-{key}-off.png','buttonId':value,'numButtonsInGroup':count,'handleName':handle(param),'gestureBehaviour':'Instant'}
+    data={'version':2,'onImage':f'{key}-{"off" if steady else "on"}.png','offImage':f'{key}-off.png','buttonId':value,'numButtonsInGroup':count,'handleName':handle(param),'gestureBehaviour':'Instant'}
     return ent(text[0] if isinstance(text,tuple) else text,'Button',data,(x,y,w,h),focus)
+def press_button(text,x,y,w,h,param,flash_param,value=1,count=1):
+    # 0.0.11 (user request): a one-shot command must show that it was pressed, like INIT.
+    # The tap returns the handle to 0 inside the write, and SAVE's file write happens later
+    # on the service thread, so the button's own on-image would only show for the instant
+    # the host painted it -- or stay lit, which is why SAVE shipped steady. The feedback is
+    # the filmstrip underneath, drawn from the plugin's own flash readout (0 released,
+    # 0.5 pressed), while the transparent button on top keeps the caption and takes the tap
+    # (the same split as the dice).
+    key=nav_images(text,w,h)
+    name=f'{key}-press-frames.png'
+    image=Image.new('RGBA',(w,h*3),(0,0,0,0))
+    for frame,state in enumerate(['off','on','on']):image.paste(Image.open(skin/f'{key}-{state}.png').convert('RGBA'),(0,frame*h))
+    image.save(skin/name)
+    blank=table_row_blank(w,h)
+    data={'version':2,'onImage':blank,'offImage':blank,'buttonId':value,'numButtonsInGroup':count,'handleName':handle(param),'gestureBehaviour':'Instant'}
+    return [ent(text+' press','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':name,'numFrames':3,'handleName':handle(flash_param),'animated':False},(x,y,w,h)),
+            ent(text,'Button',data,(x,y,w,h),True)]
 def effect_checkbox(children,x,y,slot):
     filename_on='fx-checkbox-on-f.png';filename_off='fx-checkbox-off-f.png'
     data=g.button_data(filename_on,filename_off,1,1)
@@ -910,8 +931,9 @@ def add_library(c):
     # and curves). Same one-shot write as the dice.
     c.append(nav_button('INIT',sx(856),108,full(64),52,'Init Sound'))
     # 0.3.54 (user request): SAVE writes the sound to Content/Presets/User as a .vital
-    # file. One-shot like INIT, and steady so a momentary write never looks switched on.
-    c.append(nav_button('SAVE',sx(928),108,full(64),52,'Save Preset',steady=True))
+    # file. 0.0.11 (user request): the tap lights it like INIT, from its own flash readout
+    # -- the write runs later on the service thread, so its own on-image cannot hold.
+    c.extend(press_button('SAVE',sx(928),108,full(64),52,'Save Preset','library_save_flash'))
     # The heart in front of the message line says whether the LOADED preset carries a heart
     # (filled) or not (outline); the text moved right by its width.
     c.append(ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(24,status_y+2,26,22)))

@@ -292,6 +292,7 @@ private:
     void publishTables();
     void showTableCursor(int entry);
     void serviceRandomFlash();
+    void serviceSaveFlash();
     void serviceRandomMidi();
     void serviceFavourites();
     void serviceMidiLearn();
@@ -375,6 +376,10 @@ private:
     // LIBRARY > SAVE writes back to the loaded loose .vital source file. One-shot like
     // INIT; the service thread writes the file. Bank entries have no writable source file.
     int librarySave_=-1;
+    // Press feedback for SAVE (user request: the button must feel pressed like INIT). The
+    // command handle returns to 0 inside the tap and the file is written later on the
+    // service thread, so the lit look comes from this display readout, like the dice.
+    int librarySaveFlash_=-1;
     std::atomic<bool> presetSavePending_{false};
     // A host that dumps or restores parameters writes values before it ever prepares
     // audio; SAVE must not put files on disk from such a write.
@@ -410,6 +415,9 @@ private:
     // service loop. Long enough to be seen: the first repaint after a tap can only
     // arrive once the loading callback has returned.
     std::atomic<long long> randomFlashDue_{0};
+    // Same deadline for the SAVE button. It starts after the file is written, so the lit
+    // look is not spent on the disk work.
+    std::atomic<long long> saveFlashDue_{0};
     static constexpr long long kRandomFlashMs=400;
     // MIDI learn for the dice. The audio thread only records what it saw and never
     // touches a parameter; the service loop writes the note and starts the load,
@@ -637,6 +645,7 @@ private:
     void pointProgramAtFile(int file);
     int drawRandomFile();
     void flashRandomPress();
+    void flashSavePress();
     static std::string textPart(const std::string& text,int part);
     void publishLoadedName();
     void loadSelections();
