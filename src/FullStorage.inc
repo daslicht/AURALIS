@@ -363,7 +363,10 @@ inline void Vitaleon::serviceBrowser(){
             if(job.command==0||job.command==2){job.path.clear();job.root.clear();}
             if(job.command==1){if(job.path==job.root){job.path.clear();job.root.clear();}else job.path=std::filesystem::path(job.path).parent_path().string();}
             auto entries=job.path.empty()?vitaleon_storage::discover(mpc::pluginFolder()):vitaleon_storage::list(job.path,job.root);
-            std::lock_guard<std::mutex> lock(browserMutex_);browser_.entries=std::move(entries);browser_.path=job.path;browser_.root=job.root;browser_.page=0;browserCursor_=0;browser_.status=browser_.entries.empty()?"Nothing to open here.":browser_.path.empty()?"Choose a drive.":"OPEN a folder, LOAD a sound.";publishBrowser();
+            std::lock_guard<std::mutex> lock(browserMutex_);browser_.entries=std::move(entries);browser_.path=job.path;browser_.root=job.root;browser_.page=0;browserCursor_=0;
+            // A refresh a save queued keeps the message it published.
+            if(!job.keepStatus)browser_.status=browser_.entries.empty()?"Nothing to open here.":browser_.path.empty()?"Choose a drive.":"OPEN a folder, LOAD a sound.";
+            publishBrowser();
         }
     }catch(const std::exception& e){std::lock_guard<std::mutex> lock(browserMutex_);browser_.status=std::string("Cannot open: ")+e.what();publishBrowser();}
     browserPending_.fetch_sub(1);

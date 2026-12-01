@@ -234,22 +234,33 @@ int main(int argc,char** argv){
   {std::error_code ec;std::filesystem::remove_all(saveFolder,ec);
    if(ec)std::cout<<"save_cleanup_failed="<<ec.message()<<std::endl;
    check(!std::filesystem::exists(saveFolder),"the save test cleans up after itself");}
-  // 0.0.8 (user report): SAVE named the file it wrote and then the folder refresh it
-  // queued replaced that with "OPEN a folder, LOAD a sound.", which read like a failure.
+  // 0.0.8 (user report): tapping SAVE wrote the file, then the folder refresh the save
+  // queued replaced the confirmation with "OPEN a folder, LOAD a sound." and jumped to
+  // page 1. The line the page draws must name the file from whichever page it is on.
   {
-   const std::string folder=synth->testBrowserFolder();
-   check(!folder.empty()&&std::filesystem::is_directory(folder),"the browser shows a folder a save can refresh");
-   if(!folder.empty()&&std::filesystem::is_directory(folder)){
-    size_t before=0;for([[maybe_unused]] const auto& item:std::filesystem::directory_iterator(folder))++before;
-    const std::string saved=synth->testSaveVitalPreset(folder);
-    const std::string file=folder+"/"+std::filesystem::path(saved.substr(7)).filename().string();
-    check(saved.rfind("Saved: ",0)==0&&std::filesystem::exists(file),"a save into the shown folder writes the file it names");
-    check(before+1==size_t(std::distance(std::filesystem::directory_iterator(folder),std::filesystem::directory_iterator())),"the save status check adds one fixture file instead of replacing a preset");
-    settle();
-    check(synth->testBrowserStatus()==saved,"the list refresh a save queues keeps the saved file's name on the status line");
-    {std::error_code ec;std::filesystem::remove(file,ec);}
+   const std::string folder=synth->testBrowserFolder();std::vector<std::string> presets;
+   if(!folder.empty()){
+    for(const auto& item:std::filesystem::directory_iterator(folder)){
+        auto extension=item.path().extension().string();
+        if(extension==".vital")presets.push_back(item.path().filename().string());}
+    std::sort(presets.begin(),presets.end());}
+   check(presets.size()>6,"the fixture folder fills more than one browser page for the save test");
+   if(presets.size()>6){
+    const std::string target=presets.back();const int at=int(presets.size())-1;
+    std::ifstream input(folder+"/"+target,std::ios::binary);
+    const std::string original((std::istreambuf_iterator<char>(input)),std::istreambuf_iterator<char>());
+    synth->set(id("library_favourite_step"),float(at));settle();
+    synth->set(id("library_row_enter"),1);settle();
+    synth->set(id("storage_command_3"),1);settle();
+    check(synth->displayText(id("storage_page")).rfind("1 / ",0)==0,"the save test pages away from the preset it loaded");
+    synth->set(id("library_save"),1);
+    for(int i=0;i<600&&synth->testBrowserStatus().rfind("Saved: ",0)!=0;++i)settle();
+    std::string drawn;for(int i=0;i<4;++i)drawn+=synth->displayText(id("storage_status_"+std::to_string(i)));
+    check(drawn.rfind("Saved: "+target,0)==0,"the page draws SAVE's confirmation with the file name it wrote");
+    check(synth->displayText(id("storage_page")).rfind(std::to_string(at/6+1)+" / ",0)==0,"the list refresh stays on the page of the saved preset");
+    {std::ofstream output(folder+"/"+target,std::ios::binary);output<<original;}
     synth->testRefreshBrowser();settle();
-    check(!std::filesystem::exists(file),"the save status check leaves the fixture as it found it");
+    check(synth->testBrowserStatus()=="Saved: "+target,"a later list refresh keeps the save message");
    }
   }
   synth->testImport(ramps);}
@@ -862,10 +873,7 @@ int main(int argc,char** argv){
   auto spec=nlohmann::json::parse(surfaceMapJson);bool mapped=true;int sectionCount=0;nlohmann::json snapshots;int expectedSections=0;for(const auto& pageSpec:spec)expectedSections+=int(pageSpec["sections"].size());
   for(int page=0;page<int(spec.size());++page){native->set(id("ui_page"),float(page));
     for(int sec=0;sec<int(spec[page]["sections"].size());++sec){native->set(id("ui_section"),float(sec));waitNative();++sectionCount;
-      int slot=0;for(const auto& value:spec[page]["sections"][sec]["items"]){std::string name=value;int target=-1;for(int p=0;p<native->numParams();++p)if(native->param(p).name==name)target=p;if(target<0){std::replace(name.begin(),name.end(),'_',' ');for(int p=0;p<native->numParams();++p)if(native->param(p).name==name)target=p;}
-        const bool slotMapped=target>=0&&std::abs(native->getNormalised(id("ui_knob_"+std::to_string(slot)))-native->getNormalised(target))<1e-6;
-        if(!slotMapped)std::cout<<"qlink_unmapped page="<<page<<" section="<<sec<<" slot="<<slot<<" name="<<name<<" target="<<target<<" knob="<<(target>=0?native->getNormalised(id("ui_knob_"+std::to_string(slot))):-1.f)<<" value="<<(target>=0?native->getNormalised(target):-1.f)<<std::endl;
-        mapped&=slotMapped;++slot;}
+      int slot=0;for(const auto& value:spec[page]["sections"][sec]["items"]){std::string name=value;int target=-1;for(int p=0;p<native->numParams();++p)if(native->param(p).name==name)target=p;if(target<0){std::replace(name.begin(),name.end(),'_',' ');for(int p=0;p<native->numParams();++p)if(native->param(p).name==name)target=p;}mapped&=target>=0&&std::abs(native->getNormalised(id("ui_knob_"+std::to_string(slot)))-native->getNormalised(target))<1e-6;++slot;}
       if(argc>2){auto values=nlohmann::json::array();for(int p=0;p<native->numParams();++p)values.push_back({{"index",p},{"name",native->param(p).name},{"value",native->getNormalised(p)},{"display",native->displayText(p)}});snapshots[std::to_string(page)+"-"+std::to_string(sec)]=std::move(values);}
     }
   }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.9
+
+- **The SAVE confirmation fits the line** (follow-up to 0.0.8): it named the whole path, and a deep folder pushed the file name past the four 28-character parts the page shows. It now names only the file, so the file and the page number are always readable. A list refresh a save queues keeps that message whatever it re-lists, and the checks now read the text the page draws (`Saved: <file>`) instead of the internal string.
+
 ## 0.0.8
 
 - **SAVE now keeps its confirmation** (user report): the tap wrote the file, but the folder refresh the save queued reset the LIBRARY status line to `OPEN a folder, LOAD a sound.`, so it looked as if nothing had been written. That refresh now keeps `Saved: <file>`, puts the frame on the saved file instead of jumping back to the first page, and leaves the list where it was.

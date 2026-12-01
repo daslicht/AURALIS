@@ -81,11 +81,10 @@ inline void Vitaleon::saveVitalPreset(){
         {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Save failed: the loaded sound's source .vital file is unavailable.";}
         setLoadStatus(2);return;
     }
-    std::string displayTarget=path.string();
-    const auto relative=path.lexically_normal().lexically_relative(std::filesystem::path(mpc::pluginFolder()).lexically_normal());
-    if(!relative.empty()&&*relative.begin()!="..")displayTarget=relative.generic_string();
-    else displayTarget=(path.parent_path().filename()/path.filename()).generic_string();
-    writeVitalPreset(path.string(),loaded,displayTarget);
+    // The Directory line already names the folder, and the status line is four parts of 28
+    // characters: a deep path pushed the file name out of the first part the page shows, so
+    // the confirmation names only the file it wrote.
+    writeVitalPreset(path.string(),loaded,path.filename().string());
 }
 inline void Vitaleon::saveVitalPreset(const std::string& folder){
     std::string loaded;{std::lock_guard<std::mutex> lock(stateMutex_);loaded=loadedName_;}
