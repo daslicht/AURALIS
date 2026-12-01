@@ -615,7 +615,9 @@ def draw_folder(draw,cx,cy,size,ink,background=None):
     draw.rounded_rectangle((left,top,left+width*.54,top+tab),radius=2,fill=ink)
     draw.rounded_rectangle((left,body,left+width,top+height),radius=3,fill=ink)
     if background:
-        radius=max(2,size*.07);gap=radius*2.4;middle=body+(top+height-body)/2
+        # Two separate dots, not a dash: the gap between them is wider than a dot, measured at 1x
+        # (audit of 0.0.24: a tight pair merged into one 12 px run on the button).
+        radius=max(1.5,size*.05);gap=size*.27;middle=body+(top+height-body)/2
         for offset in (-gap/2,gap/2):
             draw.ellipse((cx+offset-radius,middle-radius,cx+offset+radius,middle+radius),fill=background)
 def nav_images(text,w,h,color='osc',font_size=22,icon=None):
@@ -642,11 +644,12 @@ def nav_images(text,w,h,color='osc',font_size=22,icon=None):
         elif icon in ('up','down'):
             draw_arrow(d,w/2,h/2,min(w,h)/2-8,-1 if icon=='up' else 1,(237,240,247,255))
         elif icon=='heart':
-            # Outline while the filter is off, filled while it is on: the button's own value
-            # picks the image, so the filter reads like the row markers under it.
+            # Outline while the filter is off, filled while it is on, and both in the colours
+            # the row markers use (grey outline, favourite fill): the button's own value picks
+            # the image, so one heart language is spoken on the page (user request 0.0.24).
             points=heart_points(w/2,h/2,min(w,h)-12)
             if state=='on':d.polygon(points,fill=HEART)
-            else:d.line(points+[points[0]],fill=HEART,width=3,joint='curve')
+            else:d.line(points+[points[0]],fill='#'+MUTED[2:],width=3,joint='curve')
         elif icon=='folder':
             draw_folder(d,w/2,h/2,min(w,h)-14,(237,240,247,255),background)
         else:
@@ -748,8 +751,10 @@ def heart_tile(w,h,filled):
     else:d.line(points+[points[0]],fill=ink,width=3,joint='curve')
     return tile
 def heart_image(w,h,filled):
+    # Written on every run: a cache that only fills gaps once shipped a marker whose pixels
+    # no longer matched the curve after the curve was corrected (audit of 0.0.24).
     name=f'fav-heart-{"on" if filled else "off"}-{w}x{h}{DEF_SUFFIX}.png'
-    if not (skin/name).exists():heart_tile(w,h,filled).save(skin/name)
+    heart_tile(w,h,filled).save(skin/name)
     return name
 def heart_frames(w,h,blank=False):
     # Two frames: 0 outline, 1 filled. The host picks the frame from the row's state
@@ -760,12 +765,11 @@ def heart_frames(w,h,blank=False):
     # request), and the plugin publishes 0 empty / 0.5 outline / 1 filled.
     frames=3 if blank else 2
     name=f'fav-heart-{w}x{h}{"-blank" if blank else ""}-frames{DEF_SUFFIX}.png'
-    if not (skin/name).exists():
-        image=Image.new('RGBA',(w,h*frames))
-        for frame in range(frames):
-            tile=Image.new('RGBA',(w,h),(0,0,0,0)) if blank and frame==0 else heart_tile(w,h,frame==frames-1)
-            image.paste(tile,(0,frame*h))
-        image.save(skin/name)
+    image=Image.new('RGBA',(w,h*frames))
+    for frame in range(frames):
+        tile=Image.new('RGBA',(w,h),(0,0,0,0)) if blank and frame==0 else heart_tile(w,h,frame==frames-1)
+        image.paste(tile,(0,frame*h))
+    image.save(skin/name)
     return name
 def heart_button(text,x,y,w,h,param,state,focus=True):
     # The image below carries the look, the transparent button on top takes the tap as a

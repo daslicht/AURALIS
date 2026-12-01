@@ -2,7 +2,7 @@
 
 ## 0.0.24
 
-- **UP and FAVS are icons** (user request): the favourites filter shows the favourite heart — an outline while the filter is off, filled while it is on, the same curve and colour as the row markers — and UP shows a folder with `..` inside, the browser's own word for the parent folder (no up arrow). Entry names, touch targets and the `Up Folder` / `Favourites Only` parameters are unchanged. Row markers, the button and the dice share one heart curve and one colour, and the row markers are regenerated so the shipped pixels match it. The checks bind all four icon buttons (PREV, NEXT, UP, FAVS) on both layouts and fail if one of them stops drawing an icon asset.
+- **UP and FAVS are icons** (user request): the favourites filter shows the favourite heart — a grey outline while the filter is off, filled in the favourite colour while it is on, exactly the curve and colours of the row markers — and UP shows a folder with two dots (`..`) inside, the browser's own word for the parent folder (no up arrow; measured at 1× so the dots do not merge into a dash). Entry names, touch targets and the `Up Folder` / `Favourites Only` parameters are unchanged. Row markers, the button and the dice share one heart curve and one colour, and the row markers are regenerated so the shipped pixels match it. The checks bind all four icon buttons (PREV, NEXT, UP, FAVS) on both layouts and fail if one of them stops drawing an icon asset.
 
 ## 0.0.23
 
