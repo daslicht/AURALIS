@@ -13,6 +13,29 @@ assert 'Parameter '+str(NAMES['Value']) not in replacement
 assert replacement['Parameter '+str(NAMES['voice override'])]==['Kill','Steal']
 assert len(replacement['Parameter '+str(NAMES['Table Step'])])==512
 assert len(replacement['Parameter '+str(NAMES['Favourite Step'])])==512
+# 0.0.11 (user request): the SAVE tap lights the button like INIT. The lit frame comes from the
+# plugin's own flash readout on a filmstrip underneath, and the transparent button on top must
+# stay the widget that takes the tap (the dice uses the same split). Checked up here, before the
+# layout-specific assertions below, so neither a broken Q-Link bank nor a later page check can
+# hide a broken button.
+def press_index(handle,mapping):
+    found=re.search(r'Parameter (\d+)',resolve(handle,mapping or {}))
+    return int(found[1]) if found else -1
+LIBRARY_PAGE=[i for i,v in enumerate(VIEWS) if v['chart']=='library'][0]
+LIBRARY_STATE=next(values for page,section,values in states() if page==LIBRARY_PAGE)
+press=[e for e in expand(tab_entries(LIBRARY_PAGE),LIBRARY_STATE) if e['kind'] in ('Image','Button')]
+strip=[e for e in press if e['kind']=='Image' and e['data'].get('imageType')=='FilmStrip'
+       and e['data'].get('numFrames')==3 and press_index(e['data']['handleName'],e['mapping'])==NAMES['library_save_flash']]
+assert len(strip)==1,('save press filmstrip',len(strip))
+save=[e for e in press if e['kind']=='Button' and press_index(e['data']['handleName'],e['mapping'])==NAMES['Save Preset']]
+assert len(save)==1,('save button',len(save))
+assert save[0]['box']==strip[0]['box'],('save press bounds',save[0]['box'],strip[0]['box'])
+strip_w,strip_h=strip[0]['box'][2]-strip[0]['box'][0],strip[0]['box'][3]-strip[0]['box'][1]
+strip_image=Image.open(skin/strip[0]['data']['image']).convert('RGBA')
+assert strip_image.size==(strip_w,strip_h*3),('save press frames',strip_image.size,(strip_w,strip_h*3))
+assert strip_image.getchannel('A').getextrema()!=(0,0),'the press filmstrip must be visible'
+assert Image.open(skin/save[0]['data']['offImage']).convert('RGBA').getchannel('A').getextrema()==(0,0),'the button at rest must let the filmstrip show'
+assert Image.open(skin/save[0]['data']['onImage']).convert('RGBA').getchannel('A').getextrema()==(255,255),'the pressed image must be visible'
 # 0.3.42: the table rows are the data wheel's focus stops, like the LIBRARY rows.
 # Each row accepts hardware focus, remaps its Data handle onto Table Step and writes
 # its own Select Table Row N on a tap; the separate cursor tile is gone.

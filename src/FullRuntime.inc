@@ -564,6 +564,12 @@ inline void Vitaleon::stateRestored(uint32_t,bool){
     // 0.4.0: the fifteen legacy controls are gone, so a project saved by 0.1.x/0.2.x
     // restores every parameter it still shares by id and starts the rest at their
     // defaults. There is no conversion step left to run.
+    // A project stores every parameter by id, so one saved during a press flash comes back
+    // with 0.5 and no deadline: the button would stay lit until the next tap. Put both
+    // flashes back to their released state (0.0.11: SAVE lights while it writes).
+    for(const int flash:{libraryRandomFlash_,librarySaveFlash_})
+        if(flash>=0){publishNormalised(flash,0.f);notifyHostParameterChanged(flash);}
+    randomFlashDue_.store(0,std::memory_order_relaxed);saveFlashDue_.store(0,std::memory_order_relaxed);
     applyMidiLearn();refreshLibrary();requestService();
     {std::lock_guard<std::mutex> nav(navigationMutex_);updateNavigation();}
 }

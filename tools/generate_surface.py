@@ -936,6 +936,8 @@ def add_library(c):
     # 0.3.54 (user request): SAVE writes the sound to Content/Presets/User as a .vital
     # file. 0.0.11 (user request): the tap lights it like INIT, from its own flash readout
     # -- the write runs later on the service thread, so its own on-image cannot hold.
+    # (steady=False, the way INIT is drawn, was SAVE's shipped look before 0.3.54 and left
+    # the button lit: the host keeps the handle it wrote until something repaints it.)
     c.extend(press_button('SAVE',sx(928),108,full(64),52,'Save Preset','library_save_flash'))
     # The heart in front of the message line says whether the LOADED preset carries a heart
     # (filled) or not (outline); the text moved right by its width.
