@@ -866,20 +866,22 @@ def add_appearance(c):
     # learn buttons fill what is left of it. The parameter row keeps the shared slot grid,
     # because those three cells are the component every page uses.
     col=col_x(2)-24;bw=full(128);bh=52;gap=full(12)
+    # The learn block starts after the theme block and fills the rest of the column, so the
+    # two blocks cannot drift apart or leave the column when a button width changes.
+    mx=24+2*bw+gap+full(24);lw=(24+col-mx-gap)//2
+    assert lw>=full(150),'the MIDI learn buttons would drop below the readable width'
     top=136
-    c.append(label('SKIN THEME',(24,top,full(180),24),MUTED,18))
+    c.append(label('SKIN THEME',(24,top,bw,24),MUTED,18))
     c.append(nav_button('BLUE',24,top+30,bw,bh,'Theme Blue',color='osc'))
     c.append(nav_button('GOLD',24+bw+gap,top+30,bw,bh,'Theme Gold',color='osc'))
-    c.append(label('Theme status',(24,top+90,full(292),26),COLORS['env'],24,value='theme_status'))
+    # The status ends just before the learn block, so a longer text cannot run into the
+    # note readout beside it.
+    c.append(label('Theme status',(24,top+90,mx-24-full(8),26),COLORS['env'],24,value='theme_status'))
     # 0.0.19 (user request): the two MIDI learns moved here from LIBRARY, where they sat
     # in the command row and read their notes in the header line. The theme keeps the left
     # column, the learns own the right one, and each note sits under the button that learns
     # it. Same parameters, same one-shot write: only the place on the screen changed.
-    # The MIDI learn block follows the theme block inside the same column, so the two
-    # cannot drift apart or leave the column when a button width changes.
-    mx=24+2*bw+gap+full(24);lw=(24+col-mx-gap)//2
-    assert lw>=full(150),'the MIDI learn buttons would drop below the readable width'
-    c.append(label('MIDI LEARN',(mx,top,full(180),24),MUTED,18))
+    c.append(label('MIDI LEARN',(mx,top,2*lw+gap,24),MUTED,18))
     c.append(nav_button('LEARN RANDOM',mx,top+30,lw,bh,'Random MIDI Learn',steady=True))
     c.append(nav_button('LEARN FAV',mx+lw+gap,top+30,lw,bh,'Favourite MIDI Learn',steady=True))
     c.append(label('Random MIDI',(mx,top+90,lw,26),TEXT,18,value='Random MIDI Note'))

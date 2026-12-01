@@ -3,7 +3,7 @@
 ## 0.0.22
 
 - **The LIBRARY command row no longer carries INSTALLED** (user request). The seven remaining buttons take the width it left, so the row still ends at 992 and no hole appears where INSTALLED stood: DRIVES, UP, PREV, NEXT, the dice, FAVS and the two preset actions. The `Installed Banks` parameter keeps its index and stays in projects, but nothing draws or triggers it any more: the full bank list also comes back on a project load, and when a sound from outside the open bank is loaded.
-- **The APPEARANCE page is narrower** (user request): the theme buttons, the two MIDI learns, their note readouts and the two hint lines sit in one column of 700 px (879 on the Force) instead of stretching across the screen. The parameter row below keeps the slot grid every other page uses, because those cells are the shared component.
+- **The APPEARANCE page is narrower** (user request): the theme buttons, the two MIDI learns, their note readouts and the two hint lines sit in one column that ends where the third cell starts (688 px on the MPC, 860 on the Force) instead of stretching across the screen. The parameter row below keeps the slot grid every other page uses, because those three cells are the shared component.
 
 ## 0.0.21
 
