@@ -14201,7 +14201,7 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "gold-table-row-blank-64x52.png",
+                    "onImage": "gold-nav-64cbe26c750c4221-on.png",
                     "offImage": "gold-table-row-blank-64x52.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 1,

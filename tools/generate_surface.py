@@ -599,7 +599,10 @@ def press_button(text,x,y,w,h,param,flash_param,value=1,count=1):
     for frame,state in enumerate(['off','on','on']):image.paste(Image.open(skin/f'{key}-{state}.png').convert('RGBA'),(0,frame*h))
     image.save(skin/name)
     blank=table_row_blank(w,h)
-    data={'version':2,'onImage':blank,'offImage':blank,'buttonId':value,'numButtonsInGroup':count,'handleName':handle(param),'gestureBehaviour':'Instant'}
+    # The top button's on image is the lit caption, so the host paints the press before the
+    # plugin can repaint anything (the dice does the same); at rest it is transparent and the
+    # filmstrip's released frame shows through.
+    data={'version':2,'onImage':f'{key}-on.png','offImage':blank,'buttonId':value,'numButtonsInGroup':count,'handleName':handle(param),'gestureBehaviour':'Instant'}
     return [ent(text+' press','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':name,'numFrames':3,'handleName':handle(flash_param),'animated':False},(x,y,w,h)),
             ent(text,'Button',data,(x,y,w,h),True)]
 def effect_checkbox(children,x,y,slot):

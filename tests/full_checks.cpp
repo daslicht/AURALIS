@@ -880,6 +880,12 @@ int main(int argc,char** argv){
    check(native->getNormalised(id("library_favourite_state_0"))>0.75f,"the marked preset keeps its heart on its own row");
    native->set(id("library_favourite_row_0"),1);waitNative();
    check(std::abs(native->getNormalised(id("library_favourite_state_0"))-.5f)<1e-6&&heartsText().find("01 Import Test.vital")==std::string::npos,"a second tap removes the heart again");
+   // 0.0.11 (user request): the SAVE tap lights the button and tells the host to repaint,
+   // also when the save is refused (a preset inside a bank has no file to write).
+   {const unsigned framed=readoutUpdates.load();native->set(id("library_save"),1);
+    bool lit=false;for(int i=0;i<200&&!lit;++i){effect->processReplacing(effect,nullptr,outputs,128);lit=std::abs(native->getNormalised(id("library_save_flash"))-.5f)<1e-6;std::this_thread::sleep_for(std::chrono::milliseconds(1));}
+    check(lit&&readoutUpdates.load()>framed,"the SAVE tap lights the button and the host hears about it");
+    check(native->displayText(id("storage_status_0")).rfind("Save failed",0)==0,"a refused save still says why");}
    command(5);command(0);dispatch(effSetChunk,0,kept.size(),kept.data());waitNative();}
   // Every rendered module/section must remap Q-Links to its actual parameters.
   auto spec=nlohmann::json::parse(surfaceMapJson);bool mapped=true;int sectionCount=0;nlohmann::json snapshots;int expectedSections=0;for(const auto& pageSpec:spec)expectedSections+=int(pageSpec["sections"].size());

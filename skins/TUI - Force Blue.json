@@ -13534,7 +13534,7 @@
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "table-row-blank-80x52-f.png",
+                                        "onImage": "nav-d8396ffe427b67f3-on.png",
                                         "offImage": "table-row-blank-80x52-f.png",
                                         "buttonId": 1,
                                         "numButtonsInGroup": 1,

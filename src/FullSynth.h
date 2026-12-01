@@ -646,6 +646,9 @@ private:
     int drawRandomFile();
     void flashRandomPress();
     void flashSavePress();
+    // The press flash both LIBRARY one-shots share: publish 0.5, tell the host, end it on time.
+    void flashPress(int index,std::atomic<long long>& due);
+    void servicePressFlash(int index,std::atomic<long long>& due);
     static std::string textPart(const std::string& text,int part);
     void publishLoadedName();
     void loadSelections();

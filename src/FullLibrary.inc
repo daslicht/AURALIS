@@ -249,54 +249,40 @@ inline void Vitaleon::publishLoadedName(){
     // Called under stateMutex_ by the load paths, so only the favourites lock is taken.
     if(libraryLoadedFavourite_>=0)publishNormalised(libraryLoadedFavourite_,isFavourite(selectedAsset_.label)?1.f:0.f);
 }
-inline void Vitaleon::flashRandomPress(){
-    // The command handle never latches (see libraryChanged), so the lit look comes
-    // from its own readout: 0.5 selects the pressed frame of the button filmstrip.
-    if(libraryRandomFlash_<0)return;
-    publishNormalised(libraryRandomFlash_,.5f);
-    notifyHostParameterChanged(libraryRandomFlash_);
-    randomFlashDue_.store(nowMs()+kRandomFlashMs,std::memory_order_relaxed);
+inline void Vitaleon::flashPress(int index,std::atomic<long long>& due){
+    // The one-shot command handles never latch (see libraryChanged), so a lit look cannot come
+    // from the handle itself: it comes from a readout of its own, where 0.5 selects the pressed
+    // frame of the button filmstrip. The host only repaints what it is told about.
+    if(index<0)return;
+    publishNormalised(index,.5f);
+    notifyHostParameterChanged(index);
+    due.store(nowMs()+kRandomFlashMs,std::memory_order_relaxed);
     browserDisplayDirty_.store(true);
 }
+inline void Vitaleon::servicePressFlash(int index,std::atomic<long long>& due){
+    // Same deadline pattern as the browser load: the service loop runs this on every pass,
+    // also while idle, and ends the flash once its time is up.
+    if(index<0)return;
+    long long when=due.load(std::memory_order_relaxed);
+    if(!when||nowMs()<when)return;
+    if(!due.compare_exchange_strong(when,0,std::memory_order_relaxed))return;
+    publishNormalised(index,0.f);
+    notifyHostParameterChanged(index);
+    browserDisplayDirty_.store(true);
+}
+inline void Vitaleon::flashRandomPress(){flashPress(libraryRandomFlash_,randomFlashDue_);}
 inline void Vitaleon::serviceRandomFlash(){
-    // Same deadline pattern as the browser load: the service loop runs this on every
-    // pass, also while idle. A load runs inside the host's parameter callback, and
-    // the host cannot repaint while it is inside that callback, so a countdown
-    // started at the tap would be over before the first repaint arrives. Keep the
-    // dice lit for as long as the load runs, then for the full flash duration.
-    if(libraryRandomFlash_<0)return;
-    if(!randomFlashDue_.load(std::memory_order_relaxed))return;
+    // A load runs inside the host's parameter callback, and the host cannot repaint while it
+    // is inside that callback, so the countdown is extended while the load runs and the lit
+    // look lasts the full flash after it returns.
+    if(libraryRandomFlash_<0||!randomFlashDue_.load(std::memory_order_relaxed))return;
     if(requested_.load(std::memory_order_relaxed)!=completed_.load(std::memory_order_relaxed)){
         randomFlashDue_.store(nowMs()+kRandomFlashMs,std::memory_order_relaxed);return;
     }
-    long long due=randomFlashDue_.load(std::memory_order_relaxed);
-    if(nowMs()<due)return;
-    if(!randomFlashDue_.compare_exchange_strong(due,0,std::memory_order_relaxed))return;
-    publishNormalised(libraryRandomFlash_,0.f);
-    notifyHostParameterChanged(libraryRandomFlash_);
-    browserDisplayDirty_.store(true);
+    servicePressFlash(libraryRandomFlash_,randomFlashDue_);
 }
-inline void Vitaleon::flashSavePress(){
-    // The SAVE handle returns to 0 inside the tap, and the file is written later on this
-    // thread, so a lit on-image would only show for the instant the host painted it -- or
-    // stay lit (why it used to be steady). Its own readout drives the button filmstrip
-    // instead: 0.5 selects the pressed frame (user request: SAVE must feel pressed like INIT).
-    if(librarySaveFlash_<0)return;
-    publishNormalised(librarySaveFlash_,.5f);
-    notifyHostParameterChanged(librarySaveFlash_);
-    saveFlashDue_.store(nowMs()+kRandomFlashMs,std::memory_order_relaxed);
-    browserDisplayDirty_.store(true);
-}
-inline void Vitaleon::serviceSaveFlash(){
-    // Ends the flash on its own, like the dice: the service loop runs this on every pass.
-    if(librarySaveFlash_<0)return;
-    long long due=saveFlashDue_.load(std::memory_order_relaxed);
-    if(!due||nowMs()<due)return;
-    if(!saveFlashDue_.compare_exchange_strong(due,0,std::memory_order_relaxed))return;
-    publishNormalised(librarySaveFlash_,0.f);
-    notifyHostParameterChanged(librarySaveFlash_);
-    browserDisplayDirty_.store(true);
-}
+inline void Vitaleon::flashSavePress(){flashPress(librarySaveFlash_,saveFlashDue_);}
+inline void Vitaleon::serviceSaveFlash(){servicePressFlash(librarySaveFlash_,saveFlashDue_);}
 inline void Vitaleon::serviceRandomMidi(){
     // The audio thread only records what it saw (see handleFullMidi); everything that
     // touches parameters or loads a sound happens here, on the service thread.

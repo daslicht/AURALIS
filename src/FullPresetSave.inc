@@ -149,7 +149,11 @@ inline void Vitaleon::servicePresetSave(){
     // The tap only records the request; the service thread owns the disk, like the
     // favourites file and the learned notes.
     if(!presetSavePending_.exchange(false,std::memory_order_relaxed))return;
-    saveVitalPreset();
-    // The button lights after the write, so the flash is not spent on the disk work.
+    // The button lights at the tap, not after the disk work: a sample-heavy preset takes long
+    // enough that the press would otherwise look dead (user request: feedback like INIT).
     flashSavePress();
+    saveVitalPreset();
+    // A slow write blocks this loop, so start the visible flash again once the file is
+    // written: the lit look is never spent on the disk work.
+    saveFlashDue_.store(nowMs()+kRandomFlashMs,std::memory_order_relaxed);
 }
