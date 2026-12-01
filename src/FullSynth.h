@@ -415,6 +415,18 @@ private:
     // renames the slots before its display update, never on the audio thread.
     std::atomic<bool> slotNamesDirty_{false};
     std::string loadedName_="Built-in / current";
+    // Names Vital stores for the four macros (macro1..macro4, beside preset_name).
+    // They rename the macro parameters, because that is what HOME, the Q-Link strip
+    // and the matrix readouts print: no skin text and no new parameter is involved.
+    std::array<std::string,4> macroNames_{{"Macro 1","Macro 2","Macro 3","Macro 4"}};
+    // True once a preset or a project brought names of its own; until then the controls
+    // keep the names the catalog built them with, exactly as before.
+    bool macroNamesSet_=false;
+    std::array<std::string,4> macroDeclared_;
+    // The four macro parameters by index, so the Q-Link slots can be captioned with the
+    // preset's own name instead of the case-folded caption slotCaption() builds.
+    std::array<int,4> macroControls_{{-1,-1,-1,-1}};
+    bool isMacroControl(int index)const{for(int i=0;i<4;++i)if(index>=0&&macroControls_[size_t(i)]==index)return true;return false;}
     int homeControls_=-1;
     int homeFilter_=-1;
     std::array<int,7> homeFullTargets_{};
@@ -549,6 +561,8 @@ public:
     bool testSlotsAtRest()const{return slotEditMs_.load()==0;}
 #ifdef VITALEON_TEST
     const std::string& testDeclaredName(int i)const{return declaredNames_[size_t(i)];}
+    std::string testMacroName(int i)const{return i>=0&&i<4?macroNames_[size_t(i)]:std::string();}
+    std::string testParamName(const std::string& id){for(int i=0;i<numParams();++i)if(param(i).id==id)return param(i).name;const int index=controlIndex(id);return index>=0?param(index).name:std::string();}
 #endif
     void testClearLive(){liveProxy_=-1;liveTarget_=-1;liveGroup_=-1;liveGroupCount_=0;for(auto& g:liveGroups_)g.store(-1);liveWriteMs_=0;liveDirty_=false;}
     void testSetGroupTarget(int g,int i,int t){if(g>=0&&g<7&&i>=0&&i<16)groupTargets_[size_t(g)][size_t(i)].store(t,std::memory_order_relaxed);}
@@ -597,6 +611,8 @@ private:
     void publishLoadedName();
     void loadSelections();
     void loadPreset(const Json& preset);
+    static std::string cleanMacroName(const std::string& raw,int index);
+    void applyMacroNames();
     void restoreAssets(const Json& state,bool tables=true,bool samples=true);
     void loadTable(int oscillator,const Json& table);
     void loadSampleState(const Json& sample,const vitaleon_assets::SampleData* decoded=nullptr);

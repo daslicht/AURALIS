@@ -235,6 +235,39 @@ int main(int argc,char** argv){
    if(ec)std::cout<<"save_cleanup_failed="<<ec.message()<<std::endl;
    check(!std::filesystem::exists(saveFolder),"the save test cleans up after itself");}
   synth->testImport(ramps);}
+  // Macro names (0.0.2): Vital stores a renamed macro beside the preset name, and this
+  // project shows it as the macro control's own name, so HOME, the strip and the matrix
+  // follow without a skin change.
+  {const int count=synth->numParams();
+   const std::string declared=synth->testParamName("macro_control_1");
+   nlohmann::json named={{"synth_version","1.0.6"},{"macro1","Cutoff"},{"macro2","Reso"},{"macro4","Space"},
+     {"settings",{{"filter_1_cutoff",30}}}};
+   synth->testImport(named);
+   check(synth->testParamName("macro_control_1")=="Cutoff"&&synth->testParamName("macro_control_2")=="Reso"&&synth->testParamName("macro_control_4")=="Space","a preset's macro names rename the macro controls");
+   // 0.0.3 (user report): the HOME cells and the Q-Link strip print the slot parameter,
+   // so its caption has to carry the preset's name once the service thread renamed it.
+   std::this_thread::sleep_for(std::chrono::milliseconds(60));settle();
+   check(synth->testParamName("ui_g0_slot_0")=="Cutoff"&&synth->testParamName("ui_g0_slot_1")=="Reso","the HOME knob and Q-Link slot of a macro carry the preset's name");
+   check(synth->testParamName("macro_control_3")=="Macro 3","a macro the preset leaves unnamed takes its default name");
+   const auto naming=synth->testBuildVitalPreset();
+   check(naming["macro1"]=="Cutoff"&&naming["macro2"]=="Reso"&&naming["macro3"]=="Macro 3"&&naming["macro4"]=="Space","SAVE writes the macro names back for Vital Desktop");
+   check(synth->numParams()==count,"macro names add no parameter and move no id");
+   {const auto assets=synth->testAssets();
+    check(assets.count("macro_names")&&assets["macro_names"].size()==4&&assets["macro_names"][0]=="Cutoff","a project keeps the macro names with the sound");}
+   nlohmann::json messy={{"synth_version","1.0.6"},{"macro1","  Low\nCut  "},{"macro2",""},{"macro3","12345678901234567\xC3\xB6"},{"macro4","Auralis Macro Name Long"},
+     {"settings",nlohmann::json::object()}};
+   synth->testImport(messy);
+   check(synth->testParamName("macro_control_1")=="Low Cut","a macro name is trimmed and loses its line breaks");
+   check(synth->testParamName("macro_control_2")=="Macro 2","an empty macro name falls back to the default");
+   check(synth->testParamName("macro_control_3")=="12345678901234567","a cut at 18 bytes never splits a UTF-8 character");
+   check(synth->testParamName("macro_control_4")=="Auralis Macro Name","a long macro name is cut to what one cell shows");
+   std::this_thread::sleep_for(std::chrono::milliseconds(60));settle();
+   check(synth->testParamName("ui_g0_slot_0")=="Low Cut","a macro's slot caption is trimmed like its control");
+   nlohmann::json upper={{"synth_version","1.0.6"},{"macro1","CUTOFF"},{"settings",nlohmann::json::object()}};
+   synth->testImport(upper);std::this_thread::sleep_for(std::chrono::milliseconds(60));settle();
+   check(synth->testParamName("ui_g0_slot_0")=="CUTOFF","a macro caption keeps the letter case Vital Desktop shows");
+   synth->testImport(ramps);
+   check(synth->testParamName("macro_control_1")==declared,"a preset without names leaves the built-in names as they were");}
  // Effects mixed to exactly 0 behind a macro are not processed; anything else keeps running.
  {auto settleFx=[&]{for(int i=0;i<40;++i){render();std::this_thread::sleep_for(std::chrono::milliseconds(2));}};
   nlohmann::json gated={{"synth_version","1.0.6"},{"settings",{{"reverb_on",1},{"reverb_dry_wet",0},{"delay_on",1},{"delay_dry_wet",0},{"chorus_on",1},{"chorus_dry_wet",0.3},{"macro_control_1",0},
@@ -551,6 +584,19 @@ int main(int argc,char** argv){
   check(!skinHasComponent(skin,"Page cursor"),"the LIBRARY list needs no separate wheel tile");
   check(skinHasComponent(skin,"Favourite row frame 1")&&skinHasComponent(skin,"Favourite row frame 6"),"the shipped skin carries a frame on every LIBRARY row");
   check(skinHasComponent(skin,"FAV")&&skinHasComponent(skin,"Favourite MIDI"),"the shipped skin carries the favourite learn button and its label");
+  // 0.0.3: WithName[] pins the caption the skin was built with, which kept the four
+  // HOME macros reading "Macro 1..4" for every preset (user report).
+  {std::vector<std::string> pinned;
+   std::function<void(const nlohmann::json&)> visit=[&](const nlohmann::json& node){
+    if(node.is_object()){auto data=node.find("componentData");
+     if(data!=node.end()&&data->is_object()){const std::string name=data->value("name",std::string());
+      if(name.rfind("Macro ",0)==0&&name.size()==7){auto remap=node.find("handle remapping");
+       if(remap!=node.end()&&remap->is_object())for(const auto& pair:remap->value("map",nlohmann::json::array()))
+        if(pair.value("key",std::string())=="Data"&&pair.value("value",std::string()).rfind("WithName[",0)==0)pinned.push_back(name);}}
+     for(auto member=node.begin();member!=node.end();++member)visit(member.value());return;}
+    if(node.is_array())for(const auto& item:node)visit(item);};
+   visit(skin);
+   check(pinned.empty(),"the HOME macro cells take their caption from the parameter, not from the skin");}
  }
  // Verify audible filter action, rather than checking only the displayed value.
  // Both HOME and FILTER 1 use the same parameter handles.

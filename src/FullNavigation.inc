@@ -109,7 +109,9 @@ inline std::string slotCaption(const std::string& raw,int group){
 inline void Vitaleon::syncSlotNames(){
     for(int g=0;g<7;++g)if(groupSlot_[g]>=0)for(int i=0;i<9;++i){
         const int target=groupTargets_[size_t(g)][size_t(i)].load(std::memory_order_relaxed);
-        const std::string name=target>=0?slotCaption(param(target).name,g):std::string("Unused");
+        // A macro is captioned with the name the preset carries, letter for letter:
+        // slotCaption would case-fold 'CUTOFF' to 'Cutoff'.
+        const std::string name=target<0?std::string("Unused"):isMacroControl(target)?param(target).name:slotCaption(param(target).name,g);
         auto& slot=params_[size_t(groupSlot_[g]+i)];
         if(slot.name!=name){slot.name=name;}}
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.3
+
+- **Macro names reach the screen**: the four HOME knobs kept reading `Macro 1..4` for any preset, because the generated skin put a caption of its own over the parameter name (`WithName[...]`) — the name the plugin set never arrived at the label. Those four cells now take their caption from the parameter itself, and the Q-Link slot of a macro carries the preset's text letter for letter (`CUTOFF` is no longer case-folded to `Cutoff`). A sound such as `TS_OS - Cage.vital` (CUTOFF, DECAY, SUSTAIN, MOD) now names its four macros as Vital Desktop does. Everything 0.0.2 describes otherwise stays as it was.
+
+## 0.0.2
+
+- **Macro names**: a `.vital` preset stores a name for each of its four macros, and Vital Desktop lets you rename them. Auralis reads those names and shows them instead of `Macro 1..4`: on the four HOME knobs, in the Q-Link strip and in the matrix rows and readouts. A name is trimmed to one line and to what a cell shows (18 characters, never cutting a character in half); a preset without names, INIT and older projects keep the built names. The names are stored with the MPC project and written back by **LIBRARY > SAVE**, so a file saved here opens in Vital with the same four names.
+
 ## 0.0.1
 
 - **LIBRARY > SAVE** overwrites the loaded `.vital` source in its current folder instead of writing to `Content/Presets/User`.

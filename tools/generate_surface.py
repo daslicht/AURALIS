@@ -418,7 +418,17 @@ def page_nav(page):
         if k is not None and k<12:return 'MOD Page',k,MOD_STEPS
         own=group_pages(VIEWS[page]['group']);return f"Group {VIEWS[page]['group']} Page",own.index(page),len(own)
     return 'UI Page',page,len(VIEWS)
-def slot_data(title,name,slot):return [('Data','WithName['+title+']/'+handle((f'Group {GROUP_SLOT} Slot' if GROUP_SLOT is not None else 'UI Control')+f' {slot+1}')),('Target',handle(name))]
+# 0.0.3 (user report: a preset's macro names never showed): a WithName[] caption pins
+# the text this file was generated with, so the four macro cells kept 'Macro 1..4'
+# whatever the plugin named the parameter. They take their caption from the parameter
+# instead, which names the preset's macro.
+MACRO_IDS=('macro_control_1','macro_control_2','macro_control_3','macro_control_4')
+def caption_handle(title,name):
+    text=handle(name)
+    return text if name in MACRO_IDS else 'WithName['+title+']/'+text
+def slot_data(title,name,slot):
+    text=handle((f'Group {GROUP_SLOT} Slot' if GROUP_SLOT is not None else 'UI Control')+f' {slot+1}')
+    return [('Data',text if name in MACRO_IDS else 'WithName['+title+']/'+text),('Target',handle(name))]
 def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,width=None,narrow=False,small=False,mini=False,tall=False):
     p=parameter(name);choices=p.get('choices',[])
     # 0.3.48 (user request): the COMP page is laid out like Vital's multiband panel,
@@ -464,7 +474,7 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
         # Level is a fader elsewhere; here every SOUND control is a dial in a row.
         assert color=='osc',(name,role)
         key='knob-osc-small-bipolar' if role=='bipolar' else 'knob-osc-small'
-    data=slot_data(title,name,slot) if slot is not None and role in ['knob','bipolar','fader'] else [('Data','WithName['+title+']/'+handle(name))]
+    data=slot_data(title,name,slot) if slot is not None and role in ['knob','bipolar','fader'] else [('Data',caption_handle(title,name))]
     entry_size='128 470' if tall or mini else ('184 188' if compact else f'{width or SLOT_W} {SLOT_H}')
     return g.entry(title,key,{'version':1,'handleName':'Data'},f'{x} {y} {entry_size}','Yes','Hide' if visible else 'Show','Always',data+([('Menu',handle(name))] if role=='menu' else []),invalidating=visible)
 
