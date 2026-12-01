@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.7
+
+- **The favourite markers sit at the right edge of the LIBRARY row** (user request). Since the page took the full width, the heart column floated in the middle of a Force row and left an empty band to its right. The marker now ends 8 px short of the row edge on both screens, and OPEN moves in front of it, so a folder row still ends in a tap target.
+
 ## 0.0.6
 
 - **The LIBRARY page uses the full screen width** (user request). The six rows already reached the right edge on both screens, but the directory header line and the command row (DRIVES … SAVE) were written in MPC pixels and stopped at x = 992, so a Force left a 260 px band empty next to them. Both are now measured from the left margin and scaled with the screen; at 1000 px the layout is unchanged.

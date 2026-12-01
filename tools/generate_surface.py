@@ -832,7 +832,13 @@ def add_library(c):
     # both screens; it is the parameters' own display text, so nothing new is drawn.
     c.append(label('Random MIDI',(sx(490),76,full(240),26),MUTED,18,value='Random MIDI Note'))
     c.append(label('Favourite MIDI',(sx(736),76,full(260),26),MUTED,18,value='Favourite MIDI Note'))
-    row_w=full(976);action_x=full(840);heart_x=full(768)
+    row_w=full(976)
+    # 0.0.7 (user request): the favourite markers sit at the right edge of the row, so the
+    # heart column ends where the list ends instead of floating in the middle of the Force's
+    # wider rows. OPEN moves in front of the marker, where it is still the last tap target
+    # of a folder row; a sound row shows only the heart there.
+    heart_w=64;action_w=full(156)
+    heart_x=row_w-heart_w-8;action_x=heart_x-8-action_w
     # The six rows take the whole height of the section (user request: use the full display
     # height). Only the message line keeps its 26 px at the bottom edge, where the empty
     # band under the old tab strip used to be. On the MPC the page tabs start at y=568, so
@@ -857,14 +863,14 @@ def add_library(c):
             ent(f'Favourite row frame {row+1}','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':library_row_frame(row_w,row_h+1),'numFrames':3,'handleName':handle(f'library_favourite_row_state_{row}'),'animated':False},(0,0,row_w,row_h+1)),
             rect('file separator',(0,row_h,row_w,1),LINE),
             label('File kind',(0,by+9,96,30),MUTED,18,value=f'storage_row_{row*2}'),
-            label('File name',(100,by+4,heart_x-132,44),TEXT,24,value=f'storage_row_{row*2+1}'),
+            label('File name',(100,by+4,action_x-124,44),TEXT,24,value=f'storage_row_{row*2+1}'),
             # The wheel handle is invisible: it sits at the right edge, where no label
             # covers it, and is never drawn -- the row frame shows where the list stands.
             ent('Wheel handle','Knob',{'version':4,'knobType':'ValueSlider','textStyle':dict(sdk_label_data('Text',TEXT,20,'horizontallyCentred verticallyCentred'))['textStyle'],'dragOrientation':'Vertical','handleName':'Data'},(row_w-8,1,8,8)),
             # The heart sits between the name and OPEN: 64 px wide is the touch minimum,
             # and OPEN keeps its full 156 px on both screens.
-            *heart_button(f'Favourite row {row+1}',heart_x-24,by,64,52,f'Favourite Row {row+1}',f'library_favourite_state_{row}',focus=False),
-            conditional(nav_button('OPEN',action_x-24,by,full(156),52,f'Open Row {row+1}',focus=False),['IndexedEnabling/1/3/'+available]),
+            *heart_button(f'Favourite row {row+1}',heart_x,by,heart_w,52,f'Favourite Row {row+1}',f'library_favourite_state_{row}',focus=False),
+            conditional(nav_button('OPEN',action_x,by,action_w,52,f'Open Row {row+1}',focus=False),['IndexedEnabling/1/3/'+available]),
         ]
         key=f'library-row-{row+1}'
         actions=[g.action('Mouse Down','Toggle Switch',handle(f'Row Select {row+1}'),''),
