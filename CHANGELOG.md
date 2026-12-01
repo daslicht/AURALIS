@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.14
+
+- **The APPEARANCE page is marked by a gear** (user request): the word in the page header is gone and a cog icon stands there, with the version line beside it. The tab button keeps its caption, because the Force's tab bar is the host's and can only draw text.
+
 ## 0.0.13
 
 - **The ADVANCED tab is gone** (user request): its content — the Parameter/Value browse pair and LIVE GRAPHICS — now sits on **APPEARANCE**, under the skin switch, so the one visual page of the plugin also holds the switch for the live graphs. The ADVANCED page and the device-only diagnostic readouts it drew (never part of a release build) are removed with it; those figures already appear on HOME's status line. The pages after ADVANCED moved up by one index, so a project saved on one of them opens its neighbour once.
