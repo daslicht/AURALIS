@@ -4,7 +4,7 @@ from PIL import Image
 skin=PROJECT/'skins'
 assert len(UI['tabs'])==(6 if GROUP_MODEL else 1)
 if GROUP_MODEL:assert [t['tabName'] for t in UI['tabs']]==['HOME','OSC','FILTER','ENV','MOD','FX'],'tab bar'
-assert len(VIEWS)==42 and [sum(v['group']==g for v in VIEWS) for g in range(7)]==[5,4,3,6,8,10,6]
+assert len(VIEWS)==41 and [sum(v['group']==g for v in VIEWS) for g in range(7)]==[4,4,3,6,8,10,6]
 assert all(len(v['sections'])<=32 and all(len(s['items'])<=16 for s in v['sections']) for v in VIEWS)
 replacement={x['key']:x['value'] for x in UI['replacementStrings']}
 assert len(replacement['Parameter '+str(NAMES['Target'])])==429
@@ -127,7 +127,7 @@ for page,section,values in states():
         left=min(e['box'][0] for e in segments);right=max(e['box'][2] for e in segments)
         top=min(e['box'][1] for e in segments);bottom=max(e['box'][3] for e in segments)
         assert (right-left)*9==(bottom-top)*16 and right-left==384,'Oscillator graph must be exactly 16:9'
-    if page==24 and section==0:
+    if page==23 and section==0:
         assert len([e for e in leaves if e['name']=='Effect switch'])==9,'FX overview must expose all nine effects'
 if GROUP_MODEL:
     # One source per page: a regular Force page must switch on its own group's

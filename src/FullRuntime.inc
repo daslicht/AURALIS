@@ -178,7 +178,7 @@ inline void Vitaleon::gfxStep(int frames){
     else if(!hold&&gfxHeld_){gfxHeld_=false;engine_->allSoundsOff();}
     int mode=-1;
     if(hold&&view.group==1){gfxFrames_+=frames;mode=int((gfxFrames_/long(preparedRate_*4))%4);}
-    else if(hold&&page!=2)mode=4;
+    else if(hold&&page!=appearanceView_)mode=4;
     static const int intervals[5]={100,66,50,33,66};
     if(mode!=gfxMode_.load()){gfxMode_.store(mode);gfxSince_=0;visualIntervalMs_.store(intervals[size_t(std::max(0,mode))]);}
     gfxSince_+=frames;
@@ -191,7 +191,7 @@ inline void Vitaleon::gfxStep(int frames){
     gfxLastStart_=now;
 }
 inline void Vitaleon::gfxReport(){
-    if(uiPage_<0||getInt(uiPage_)!=2)return;
+    if(uiPage_<0||getInt(uiPage_)!=appearanceView_)return;
     auto now=std::chrono::steady_clock::now();if(now-gfxLastReport_<std::chrono::milliseconds(2500))return;gfxLastReport_=now;
     static const char* names[5]={"A 10 Hz","B 15 Hz","C 20 Hz","D 30 Hz","E other page"};
     const int m=gfxLine_++%5;auto& g=gfx_[size_t(m)];long blocks=std::max(1L,g.blocks.load());
@@ -202,7 +202,7 @@ inline void Vitaleon::gfxReport(){
 }
 #endif
 #ifdef VITALEON_DIAGNOSTIC
-// CPU DIAGNOSTIC (never in a release): while HOME > ADVANCED is open the plugin
+// CPU DIAGNOSTIC (never in a release): while HOME > APPEARANCE is open the plugin
 // holds one note itself and times the engine on the real device in eight
 // configurations of 1.8 s each, switching parts off cumulatively:
 //  a as loaded  b -reverb  c -eq  d all effects off  e -filters
@@ -221,7 +221,7 @@ inline void Vitaleon::diagApply(int config){
     if(config==0)engine_->noteOn(60,.8f,0,0);
 }
 inline void Vitaleon::diagStep(int frames){
-    bool wanted=uiPage_>=0&&getInt(uiPage_)==2;
+    bool wanted=uiPage_>=0&&getInt(uiPage_)==appearanceView_;
     if(wanted&&diagConfig_<0){diagConfig_=0;diagFrames_=0;diagSum_=0;diagCount_=0;asleep_=false;silentFrames_=0;diagApply(0);}
     else if(!wanted&&diagConfig_>=0){diagConfig_=-1;for(auto& b:bindings_)b.value->set(get(b.index));engine_->allSoundsOff();}
     if(diagConfig_<0)return;

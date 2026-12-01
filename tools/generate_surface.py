@@ -834,13 +834,18 @@ def add_appearance(c):
     # buttons choose what the NEXT load draws (the plugin saves the choice next to
     # itself and copies that variant over the active skin then). The status line is
     # the plugin's own text, so no button can promise a look the screen does not have.
-    top=164;bw=full(260);bh=56;gap=full(16)
-    c.append(label('SKIN THEME',(24,top,full(180),26),MUTED,18))
-    c.append(nav_button('BLUE',24,top+40,bw,bh,'Theme Blue',color='osc'))
-    c.append(nav_button('GOLD',24+bw+gap,top+40,bw,bh,'Theme Gold',color='osc'))
-    c.append(label('Theme status',(24,top+124,full(700),44),COLORS['env'],26,value='theme_status'))
-    c.append(label('BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+188,full(940),26),MUTED,16))
-    c.append(label('RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.',(24,top+220,full(940),26),MUTED,16))
+    # 0.0.13 (user request): the page also carries the parameter browser and LIVE
+    # GRAPHICS of the removed ADVANCED page. The theme block keeps the band under the
+    # page header; the three controls fill the second row (ROW2) below their caption,
+    # so nothing has to share a box with the skin buttons.
+    top=136;bw=full(250);bh=52;gap=full(16)
+    c.append(label('SKIN THEME',(24,top,full(180),24),MUTED,18))
+    c.append(nav_button('BLUE',24,top+30,bw,bh,'Theme Blue',color='osc'))
+    c.append(nav_button('GOLD',24+bw+gap,top+30,bw,bh,'Theme Gold',color='osc'))
+    c.append(label('Theme status',(24,top+90,full(700),32),COLORS['env'],24,value='theme_status'))
+    c.append(label('BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+126,full(940),22),MUTED,16))
+    c.append(label('RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.',(24,top+150,full(940),22),MUTED,16))
+    c.append(label('PARAMETERS',(24,ROW2-34,full(200),24),MUTED,18))
 def add_library(c):
     # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | action.
     # Rows offer OPEN for folders and banks. Sounds load when the wheel rests on them,
@@ -947,6 +952,7 @@ def add_library(c):
     for part in range(4):c.append(label('Browser status',(sx(58)+part*full(236),status_y,full(230),26),COLORS['mod'],18,value=f'storage_status_{part}'))  # one reading line, like HOME
 
 # ---- Serum-style modulation matrix and its two-step target picker ------------
+LIBRARY_VIEW=next(i for i,v in enumerate(VIEWS) if v['chart']=='library')
 MATRIX_VIEW=next(i for i,v in enumerate(VIEWS) if v['chart']=='mxtable')
 GROUP_VIEW=next(i for i,v in enumerate(VIEWS) if v['chart']=='pickgroup')
 TARGET_VIEW=next(i for i,v in enumerate(VIEWS) if v['chart']=='picktarget')
@@ -1034,6 +1040,11 @@ def cell_position(chart,section,slot,cols=3):
         # on switch, drawn by the list and the header).
         col,row=divmod(max(0,slot-2),2)
         return col_x(col),166+(ROW2-166)*row
+    if chart=='appearance':
+        # 0.0.13 (user request): the parameter browser and LIVE GRAPHICS fill the row
+        # under the skin block instead of the first one, which the theme now owns.
+        assert slot<3,'the APPEARANCE page holds three controls'
+        return col_x(slot),ROW2
     if chart=='effects':
         row,col=divmod(slot,3);return col_x(col),152+row*132
     if chart in ['env','lfo','curve']:
@@ -1243,7 +1254,10 @@ for i,view in enumerate(VIEWS):
                     control_color=color
                     if chart=='home':
                         if name.startswith('macro_'):control_color='mod'
-                    cell=control(name,caption,x,y,control_color,visible=sec_show(section),slot=qlink_slot,width=home_width if home_width else (WAVE_SLOT_W if narrow else (SMALL_W if small else None)),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8),tall=envelope_force and slot in (0,2,3,4))
+                    # 0.0.13: the APPEARANCE page draws no section strip, so its controls
+                    # must not be gated on UI Section (it still held the last section of
+                    # a multi-section page when the page was opened).
+                    cell=control(name,caption,x,y,control_color,visible=None if chart=='appearance' else sec_show(section),slot=qlink_slot,width=home_width if home_width else (WAVE_SLOT_W if narrow else (SMALL_W if small else None)),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8),tall=envelope_force and slot in (0,2,3,4))
                 if qlink_slot is not None:
                     dict(dict(cell)['handle remapping'])['map'].append(g.obj(('key','QTarget'),('value',handle(f'Group {GROUP_SLOT} Slot {qlink_slot+1}' if GROUP_SLOT is not None else f'UI Control {qlink_slot+1}'))))
                 cells.append(cell)
@@ -1301,12 +1315,11 @@ for i,view in enumerate(VIEWS):
             # The Force already carries the LIBRARY page in the HOME tab's strip,
             # so its HOME page needs no second button. The MPC skin has no strip:
             # there this button is the only way to the library.
-            if not FORCE:children.append(nav_button('LIBRARY',SCREEN_RIGHT-24-156,512,156,52,*page_nav(3)))
+            if not FORCE:children.append(nav_button('LIBRARY',SCREEN_RIGHT-24-156,512,156,52,*page_nav(LIBRARY_VIEW)))
     elif chart=='library':add_library(children)
-    if title=='Advanced' and __import__('os').environ.get('VITALEON_DIAG'):  # device diagnostic only
-        children.append(label('DIAGNOSTIC: a test chord plays on every page except HOME',(24,352,1000,30),COLORS['mod'],20))
-        children.append(label('blk mean/max us   gap max us between callbacks   late callbacks   wait max us for fx core   n host calls/s   call mean/max us   t seconds',(24,386,1230,26),MUTED,17))
-        for part in range(4):children.append(label('Diag status',(24+part*308,424,304,40),TEXT,22,value=f'display_load_text_{part}'))
+    # 0.0.13: the device-only diagnostic readouts lived on the removed ADVANCED page.
+    # They were never part of a release build, and HOME already draws the same four
+    # status parts the plugin writes them into, so the page block is gone.
     for e in children:
         b=dict(e)['bounds'];x,y,w,h=map(int,dict(b)['bounds'].split())
         b[:]=[(k,f'{x} {y-64} {w} {h}' if k=='bounds' else v) for k,v in b]

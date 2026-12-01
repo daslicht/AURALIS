@@ -93,29 +93,6 @@
   {
     "family": 0,
     "sub": 0,
-    "title": "Advanced",
-    "items": [
-      "Parameter",
-      "Value",
-      "Live Graphics"
-    ],
-    "chart": null,
-    "color": "osc",
-    "subtitle": "",
-    "sections": [
-      {
-        "title": "PARAMETERS",
-        "items": [
-          "Parameter",
-          "Value",
-          "Live Graphics"
-        ]
-      }
-    ]
-  },
-  {
-    "family": 0,
-    "sub": 0,
     "title": "Library",
     "items": [],
     "chart": "library",
@@ -2427,14 +2404,22 @@
     "family": 0,
     "sub": 0,
     "title": "Appearance",
-    "items": [],
+    "items": [
+      "Parameter",
+      "Value",
+      "Live Graphics"
+    ],
     "chart": "appearance",
     "color": "osc",
     "subtitle": "",
     "sections": [
       {
-        "title": "THEME",
-        "items": []
+        "title": "SETTINGS",
+        "items": [
+          "Parameter",
+          "Value",
+          "Live Graphics"
+        ]
       }
     ]
   }

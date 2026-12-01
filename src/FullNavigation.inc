@@ -8,7 +8,7 @@ inline void Vitaleon::createNavigation(){
     rememberedPages_.fill(-1);
     for(const auto& page:specification){SurfaceView view{page.at("group"),page.at("member"),{}};view.hidden=page.value("hidden",false);
         if(page.at("chart").is_string()){const std::string chart=page.at("chart");const int at=int(surfaceViews_.size());
-            if(chart=="mxtable")matrixView_=at;else if(chart=="pickgroup")pickGroupView_=at;else if(chart=="picktarget")pickTargetView_=at;else if(chart=="routing")routingView_=at;}for(const auto& section:page.at("sections")){std::vector<int> row;for(const auto& item:section.at("items"))row.push_back(find(item));view.sections.push_back(std::move(row));}if(rememberedPages_[view.group]<0&&!view.hidden)rememberedPages_[view.group]=int(surfaceViews_.size());surfaceViews_.push_back(std::move(view));}
+            if(chart=="mxtable")matrixView_=at;else if(chart=="pickgroup")pickGroupView_=at;else if(chart=="picktarget")pickTargetView_=at;else if(chart=="routing")routingView_=at;else if(chart=="appearance")appearanceView_=at;}for(const auto& section:page.at("sections")){std::vector<int> row;for(const auto& item:section.at("items"))row.push_back(find(item));view.sections.push_back(std::move(row));}if(rememberedPages_[view.group]<0&&!view.hidden)rememberedPages_[view.group]=int(surfaceViews_.size());surfaceViews_.push_back(std::move(view));}
     rememberedSections_.assign(surfaceViews_.size(),0);
     auto integer=[&](const char* id,const char* name,int max){auto p=mpc::intParam(id,name,0,max,0);p.automatable=false;return addParam(p);};
     uiGroup_=integer("ui_group","UI Group",6);uiPage_=integer("ui_page","UI Page",int(surfaceViews_.size())-1);uiSection_=integer("ui_section","UI Section",31);
@@ -26,7 +26,7 @@ inline void Vitaleon::createNavigation(){
     for(int g=0;g<7;++g){
         // A strip button is one step of this parameter: the host quantises it
         // into numButtonsInGroup steps (SDK ui-reference 6.4). With the page index
-        // space of every view (0..39) the four OSC buttons wrote step 13, so
+        // space of every view (0..40) the four OSC buttons wrote step 13, so
         // groupMemberPage() fell back to page 1 and every OSC page, and every
         // Q-Link slot on it, edited oscillator 1 whatever the strip showed.
         int pages=0;for(const auto& view:surfaceViews_)if(view.group==g)++pages;

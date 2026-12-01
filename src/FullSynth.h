@@ -205,7 +205,7 @@ private:
     void noteLiveGroups(int proxy,int target,const int* groups,int count);
     void flushSlotNotifications();
     // Matrix table and its two-step target picker (helper views are hidden).
-    int matrixView_=-1,pickGroupView_=-1,pickTargetView_=-1,routeTargetProxy_=-1,uiPick_=-1,routingView_=-1;
+    int matrixView_=-1,pickGroupView_=-1,pickTargetView_=-1,routeTargetProxy_=-1,uiPick_=-1,routingView_=-1,appearanceView_=-1;
     void navigateTo(int page,int section);
     struct SurfaceView {int group,member;std::vector<std::vector<int>> sections;bool hidden=false;};
     std::vector<SurfaceView> surfaceViews_;
@@ -515,7 +515,7 @@ private:
     // Device measurement (never in a release): the plugin holds a chord itself while
     // any page except HOME is open. On an OSC page it cycles four refresh rates
     // (10, 15, 20, 30 pictures a second), 4 s each; any other page is the baseline.
-    // ADVANCED shows the figures.
+    // HOME draws the figures (the status parts the report writes).
     struct GfxStat{std::atomic<long> blocks{0},late{0},sumUs{0},maxUs{0},maxGapUs{0},maxWaitUs{0},calls{0},callSumUs{0},callMaxUs{0},frames{0};};
     std::array<GfxStat,5> gfx_;std::atomic<int> gfxMode_{-1};long gfxFrames_=0,gfxSince_=0;bool gfxHeld_=false;int gfxLine_=0;long gfxWaitUs_=0;
     std::chrono::steady_clock::time_point gfxLastStart_{},gfxLastReport_{};
@@ -567,7 +567,7 @@ private:
     std::array<FxBypass,8> fxBypass_;std::array<int,4> macroParam_{{-1,-1,-1,-1}};
     std::atomic<bool> fxPlanDirty_{true};
     void planEffectBypass();
-    // Display-refresh diagnostic (ADVANCED page only): a free-running 2 s ramp
+    // Display-refresh diagnostic (APPEARANCE page only): a free-running 2 s ramp
     // written to three parameters that differ only in how the host is told.
     int diagConfig_=-1,diagCount_=0,diagShown_=0;long diagFrames_=0;double diagSum_=0;
     std::array<std::atomic<int>,8> diagResult_{};std::atomic<int> diagBlock_{0},diagVersion_{0};

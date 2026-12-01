@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.13
+
+- **The ADVANCED tab is gone** (user request): its content — the Parameter/Value browse pair and LIVE GRAPHICS — now sits on **APPEARANCE**, under the skin switch, so the one visual page of the plugin also holds the switch for the live graphs. The ADVANCED page and the device-only diagnostic readouts it drew (never part of a release build) are removed with it; those figures already appear on HOME's status line. The pages after ADVANCED moved up by one index, so a project saved on one of them opens its neighbour once.
+
 ## 0.0.12
 
 - **The press flash can no longer come back lit**: a project saved while SAVE was glowing stored the pressed frame, and restoring it left the button lit until the next tap. The restore path now releases both press flashes (SAVE and the dice); a check applies exactly such a project and asserts the button is released.

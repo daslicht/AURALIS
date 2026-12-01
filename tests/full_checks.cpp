@@ -719,7 +719,7 @@ int main(int argc,char** argv){
   // fader writes UI Control 1 of the visible MATRIX section.
   start();int target=id("route_1_destination");synth->set(target,77);
   synth->set(id("route_1_source"),choice(id("route_1_source"),"mod_wheel"));
-  synth->set(id("ui_group"),6);synth->set(id("ui_page"),34);synth->set(id("ui_section"),0);
+  synth->set(id("ui_group"),6);synth->set(id("ui_page"),33);synth->set(id("ui_section"),0);
   synth->setNormalised(id("ui_knob_0"),1.0f);settle();
   std::cout<<"matrix_picker target='"<<synth->displayText(target)<<"' source='"<<synth->displayText(id("route_1_source"))<<"' amount='"<<synth->displayText(byName("modulation 1 amount"))<<"'"<<std::endl;
   check(synth->displayText(target)=="filter 1 cutoff"&&synth->displayText(id("route_1_source"))=="mod wheel","the TARGET picker index reaches the route and the cells spell the route out");
@@ -923,9 +923,9 @@ int main(int argc,char** argv){
    }
    check(stripMapped&&stripOpened>0,"every section opened from its strip handle maps all Q-Links to that section's controls");}
   if(argc>2){std::ofstream f(std::string(argv[2])+"-surface.json");f<<snapshots.dump();}
-  native->set(id("ui_page"),8);native->set(id("ui_section"),0);native->setNormalised(id("ui_knob_0"),.37f);check(std::abs(native->getNormalised(cutoff)-.37f)<1e-6,"filter cutoff Q-Link writes the actual full-engine filter");
-  native->set(id("ui_page"),15);native->set(id("ui_section"),0);native->setNormalised(id("ui_knob_0"),.4f);check(std::abs(native->getNormalised(native->controlIndex("env_6_attack"))-.4f)<1e-6,"Envelope 6 view edits Envelope 6 through Q-Link");
-  native->set(id("ui_page"),23);native->set(id("ui_section"),0);native->setNormalised(id("ui_knob_0"),.6f);check(std::abs(native->getNormalised(native->controlIndex("lfo_8_frequency"))-.6f)<1e-6,"LFO 8 view edits LFO 8 through Q-Link");
+  native->set(id("ui_page"),7);native->set(id("ui_section"),0);native->setNormalised(id("ui_knob_0"),.37f);check(std::abs(native->getNormalised(cutoff)-.37f)<1e-6,"filter cutoff Q-Link writes the actual full-engine filter");
+  native->set(id("ui_page"),14);native->set(id("ui_section"),0);native->setNormalised(id("ui_knob_0"),.4f);check(std::abs(native->getNormalised(native->controlIndex("env_6_attack"))-.4f)<1e-6,"Envelope 6 view edits Envelope 6 through Q-Link");
+  native->set(id("ui_page"),22);native->set(id("ui_section"),0);native->setNormalised(id("ui_knob_0"),.6f);check(std::abs(native->getNormalised(native->controlIndex("lfo_8_frequency"))-.6f)<1e-6,"LFO 8 view edits LFO 8 through Q-Link");
   // The sound parameter is announced once the control rests (0.3.23), not while it moves.
   for(int i=0;i<1000&&!native->testSlotsAtRest();++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}
   check(native->testSlotsAtRest()&&automatedTarget.load()==native->controlIndex("lfo_8_frequency"),"Q-Link automation reports stable LFO 8 parameter rather than navigation proxy");
@@ -933,12 +933,12 @@ int main(int argc,char** argv){
   // the callback. A knob must resolve them from the host's own handles; otherwise
   // FILTER 2 quietly edits FILTER 1, and the slot jumps back when the page lands.
   {const int c2=native->controlIndex("filter_2_cutoff");
-   native->set(id("ui_page"),8);native->set(id("ui_section"),0);
+   native->set(id("ui_page"),7);native->set(id("ui_section"),0);
    native->publishNormalised(id("ui_gpage_2"),native->param(id("ui_gpage_2")).toNormalised(1));
    native->publishNormalised(id("ui_gsec_2"),native->param(id("ui_gsec_2")).toNormalised(0));
    const float before1=native->getNormalised(cutoff);
    native->setNormalised(id("ui_g2_slot_0"),.7f);
-   check(native->getInt(id("ui_page"))==9&&std::abs(native->getNormalised(c2)-.7f)<1e-5&&std::abs(native->getNormalised(cutoff)-before1)<1e-6,
+   check(native->getInt(id("ui_page"))==8&&std::abs(native->getNormalised(c2)-.7f)<1e-5&&std::abs(native->getNormalised(cutoff)-before1)<1e-6,
          "a Force Q-Link follows the FILTER 2 page the host shows, not the plugin's stale page");
    // The host's section strip selects ROUTING; Q-Link 2 must then edit blend,
    // not the SOUND section's cutoff, and the slot must show the target's text.
@@ -1016,7 +1016,7 @@ int main(int argc,char** argv){
           "the group Q-Link slot shows the macro value it just wrote");}
    // The MOD tab's bank belongs to group 4 even while the matrix (group 6) is on
    // screen, so its slot must show the matrix amount rather than the LFO's value.
-   native->set(id("ui_page"),34);native->set(id("ui_section"),0);
+   native->set(id("ui_page"),33);native->set(id("ui_section"),0);
    check(std::abs(native->getNormalised(id("ui_g4_slot_0"))-native->getNormalised(native->controlIndex("modulation_1_amount")))<1e-6&&
          native->displayText(id("ui_g4_slot_0"))==native->displayText(native->controlIndex("modulation_1_amount")),
          "the MOD tab's Q-Link slot shows the matrix amount on the matrix screen");}
@@ -1024,7 +1024,7 @@ int main(int argc,char** argv){
   // stay on the matrix page instead of pulling the LFO page back.
   native->set(id("ui_gpage_6"),0);native->set(id("ui_section"),0);
   const int modPage=native->getInt(id("ui_page"));
-  check(native->getInt(id("ui_group"))==6&&modPage==34,"the OTHER group page shows the matrix");
+  check(native->getInt(id("ui_group"))==6&&modPage==33,"the OTHER group page shows the matrix");
   native->setNormalised(id("ui_g4_slot_0"),.8f);
   check(native->getInt(id("ui_page"))==modPage&&native->getInt(id("ui_group"))==6,"a MOD bank write keeps the matrix page");
   native->set(id("ui_gpage_0"),1);const int homePage=native->getInt(id("ui_page"));
@@ -1033,17 +1033,17 @@ int main(int argc,char** argv){
   // The MOD strip is one parameter, so it opens LFO 1 by default and only one
   // subtab can be selected.
   native->set(id("ui_mod_page"),0);
-  check(native->getInt(id("ui_page"))==16,"MOD Page 0 opens LFO 1");
+  check(native->getInt(id("ui_page"))==15,"MOD Page 0 opens LFO 1");
   native->set(id("ui_mod_page"),8);
-  check(native->getInt(id("ui_page"))==34,"MOD Page 8 opens the matrix");
+  check(native->getInt(id("ui_page"))==33,"MOD Page 8 opens the matrix");
   native->set(id("ui_mod_page"),11);
-  check(native->getInt(id("ui_page"))==37,"MOD Page 11 opens the modulation curve");
+  check(native->getInt(id("ui_page"))==36,"MOD Page 11 opens the modulation curve");
   // A strip button is one step of its parameter (SDK ui-reference 6.4). With the
-  // page index space of every view (0..39) the four OSC buttons wrote step 13 and
+  // page index space of every view (0..40) the four OSC buttons wrote step 13 and
   // every OSC page, and every Q-Link slot on it, edited oscillator 1.
   {const int g1=id("ui_gpage_1");check(native->param(g1).max==3,"the OSC strip has one step per page");
    effect->setParameter(effect,g1,1.0f/3.0f);native->set(id("ui_section"),0);waitNative();
-   check(native->getInt(g1)==1&&native->getInt(id("ui_page"))==5,"pressing OSC 2 opens the Oscillator 2 page");
+   check(native->getInt(g1)==1&&native->getInt(id("ui_page"))==4,"pressing OSC 2 opens the Oscillator 2 page");
    // Phase moved to slot 5 of the SOUND section in 0.3.34, so the per-oscillator
    // phase knob is checked there rather than at PHASE slot 0.
    native->setNormalised(id("ui_g1_slot_5"),.3f);
@@ -1057,11 +1057,11 @@ int main(int argc,char** argv){
   // clamped to it.
   {native->set(id("ui_gpage_1"),0);native->set(id("ui_page"),0);native->set(id("ui_section"),0);
    native->set(id("ui_gsec_1"),3); // OSC 1, SPREAD
-   check(native->getInt(id("ui_page"))==4&&native->getInt(id("ui_section"))==3,"a section button on the group's own handle opens that oscillator tab, not the stale page");
+   check(native->getInt(id("ui_page"))==3&&native->getInt(id("ui_section"))==3,"a section button on the group's own handle opens that oscillator tab, not the stale page");
    native->set(id("ui_gsec_1"),5); // OSC 1, SPECTRAL (the table list is in SOUND now)
-   check(native->getInt(id("ui_page"))==4&&native->getInt(id("ui_section"))==5,"the last section of an oscillator page stays selected");
+   check(native->getInt(id("ui_page"))==3&&native->getInt(id("ui_section"))==5,"the last section of an oscillator page stays selected");
    native->set(id("ui_gsec_1"),0); // OSC 1, SOUND
-   check(native->getInt(id("ui_page"))==4&&native->getInt(id("ui_section"))==0,"SOUND is selectable, not just the sections above it");
+   check(native->getInt(id("ui_page"))==3&&native->getInt(id("ui_section"))==0,"SOUND is selectable, not just the sections above it");
    check(native->getInt(id("ui_gsec_1"))==0,"the strip stays on SOUND after its tap");
    // The host lights the button whose id equals the step and swallows a tap on the
    // one it still holds, so the handle must follow sections the plugin sets itself.
@@ -1074,7 +1074,7 @@ int main(int argc,char** argv){
   // UI Controls, six group slots and the target instead of just the target.
   {native->testClearLive();std::this_thread::sleep_for(std::chrono::milliseconds(80));native->testClearLive();
    native->set(id("ui_page"),0);waitNative();
-   native->set(id("ui_page"),4);waitNative();
+   native->set(id("ui_page"),3);waitNative();
    unsigned proxies=proxyAnnouncements.load();
    native->set(id("ui_section"),0);waitNative();
    const int level=native->controlIndex("osc_1_level");
@@ -1138,7 +1138,7 @@ int main(int argc,char** argv){
     for(int i=0;i<10;++i)writeTable(folder/("Test Table "+std::to_string(i+1)+".wav"));
     native->set(id("table_command_2"),1);waitNative();
     native->set(open,1);waitNative();
-    check(native->getInt(open)==0&&native->getInt(id("ui_page"))==4&&native->getInt(id("ui_section"))==0,"the table button opens the oscillator's SOUND section, where the list now is, and sets itself back");
+    check(native->getInt(open)==0&&native->getInt(id("ui_page"))==3&&native->getInt(id("ui_section"))==0,"the table button opens the oscillator's SOUND section, where the list now is, and sets itself back");
     check(native->testTableCount()==11&&native->displayText(id("table_row_0_name"))=="Built-in / current","the table list starts with the built-in entry");
     const std::string firstName=native->displayText(id("table_row_1_name"));
     check(firstName=="Test Table 1"&&native->displayText(id("table_row_1_folder"))=="Test","the table rows carry the installed names and their folder");
@@ -1236,7 +1236,7 @@ int main(int argc,char** argv){
      bool accepted=found&&native->internalLoadState(chunk.data(),chunk.size());for(int i=0;i<3000&&native->busy();++i)idle(1);rest();
      check(found&&accepted&&native->getInt(voices)==8,"a project saved with 24 voices is restored at eight");}}
    // A list on screen is bound to its own parameter: the host hears of its step at once.
-   native->set(id("ui_page"),16);native->set(id("ui_section"),0);idle(20);int list=named("LFO sync");
+   native->set(id("ui_page"),15);native->set(id("ui_section"),0);idle(20);int list=named("LFO sync");
    bool stepped=list>=0&&native->param(list).kind!=mpc::Param::Kind::Float;float old=stepped?native->getNormalised(list):0;automatedTarget.store(-1);
    effect->setParameter(effect,id("ui_knob_1"),old>.5f?0.0f:1.0f);for(int i=0;i<100&&automatedTarget.load()<0;++i)idle(1);
    check(stepped&&native->getNormalised(list)!=old&&automatedTarget.load()==list,"a list turned by Q-Link is announced to the host for redrawing");
@@ -1268,7 +1268,7 @@ int main(int argc,char** argv){
   // Live graphs (0.3.18): a changed picture asks the host for ONE display update;
   // readouts are never sent as single parameter notifications (they delayed the
   // MPC's audio callback), and a picture that does not change asks for nothing.
-  {native->set(id("ui_page"),4);waitNative();for(int i=0;i<120;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}
+  {native->set(id("ui_page"),3);waitNative();for(int i=0;i<120;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}
    unsigned single=displayAnnouncements.load(),shown=displayUpdates.load();int frame=native->controlIndex("osc_1_wave_frame");native->set(frame,native->get(frame)<100?170.0f:20.0f);
    for(int i=0;i<2000&&displayUpdates.load()==shown;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}
    check(displayUpdates.load()>shown,"a changed oscillator graph asks the host for a display update");
