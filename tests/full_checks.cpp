@@ -732,6 +732,23 @@ int main(int argc,char** argv){
    // entry names are left to prove they are still there and still write their own command.
    const std::string steps=name+": the icon buttons still write their commands";
    check(library!=nullptr&&handleOf(*library,"PREV")=="Parameter "+std::to_string(id("storage_command_3"))&&handleOf(*library,"NEXT")=="Parameter "+std::to_string(id("storage_command_4"))&&handleOf(*library,"UP")=="Parameter "+std::to_string(id("storage_command_1"))&&handleOf(*library,"FAVS")=="Parameter "+std::to_string(id("library_favourites_only")),steps.c_str());
+   // The image itself proves the glyph: an icon draws an asset with its own prefix, so a
+   // caption cannot quietly return to a button the user asked to read as an icon.
+   auto imageOf=[&](const nlohmann::json& page,const std::string& component)->std::string{
+    std::string found;
+    std::function<void(const nlohmann::json&)> visit=[&](const nlohmann::json& node){
+     if(!found.empty())return;
+     if(node.is_object()){auto data=node.find("componentData");
+      if(data!=node.end()&&data->is_object()&&data->value("name",std::string())==component){
+       const nlohmann::json inner=data->value("data",nlohmann::json::object());
+       auto image=inner.find("offImage");
+       if(image!=inner.end()&&image->is_string())found=image->get<std::string>();
+       return;}
+      for(auto member=node.begin();member!=node.end();++member)visit(member.value());return;}
+     if(node.is_array())for(const auto& item:node)visit(item);};
+    visit(page);return found;};
+   const std::string glyphs=name+": the four LIBRARY icons draw icon assets";
+   check(library!=nullptr&&imageOf(*library,"PREV").find("nav-icon-")!=std::string::npos&&imageOf(*library,"NEXT").find("nav-icon-")!=std::string::npos&&imageOf(*library,"UP").find("nav-icon-")!=std::string::npos&&imageOf(*library,"FAVS").find("nav-icon-")!=std::string::npos,glyphs.c_str());
    if(appearance==nullptr)return;
    const std::string random="Parameter "+std::to_string(id("library_random_learn")),favourite="Parameter "+std::to_string(id("library_favourite_learn"));
    const std::string randomNote="Parameter "+std::to_string(id("library_random_note")),favouriteNote="Parameter "+std::to_string(id("library_favourite_note"));

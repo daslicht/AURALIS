@@ -84,6 +84,9 @@ for p in params:
         p['kind']='int';p['choices']=[]
 BG='ff181a23';PANEL='ff222531';LINE='ff353949';TEXT='ffedf0f7';MUTED='ffa0a7b7'
 COLORS={'osc':'ffbca3ff','env':'ff64d9ba','mod':'fff6bf66','fx':'ff7cb9e8'}
+# The favourite colour: every heart in the plugin (the row markers and the favourites button)
+# uses it, so the symbol reads the same wherever it appears.
+HEART='#ff6f8a'
 # Hardware safe area (SDK ui-reference 1.4): the Q-Link sidebar covers the right
 # edge, roughly x >= 1025, as soon as a Q-Link is touched, and stays. Three
 # columns of 308 px at x = 24, 356, 688 end at x = 996, so every control stays
@@ -599,46 +602,60 @@ def heart_points(cx,cy,size,steps=60):
     mid=(max(lift(t) for t in angles)+min(lift(t) for t in angles))/2
     scale=size/34.0
     return [(cx+16*math.sin(t)**3*scale,cy-(lift(t)-mid)*scale) for t in angles]
-def draw_heart(draw,cx,cy,size,ink):
+def draw_heart(draw,cx,cy,size,ink=HEART):
     # 0.0.24 (user request): the favourites filter wears the same pink heart as the rows.
     draw.polygon(heart_points(cx,cy,size),fill=ink)
-def draw_folder(draw,cx,cy,size,ink):
+def draw_folder(draw,cx,cy,size,ink,background=None):
     # 0.0.24 (user request): UP steps out of the folder, so the button shows a folder - not
-    # an arrow. Tab on the left shoulder, body below it, one silhouette.
+    # an arrow. Tab on the left shoulder, body below it, one silhouette. With a background
+    # colour two dots are punched into the body: ".." is what the browser already means by
+    # the parent folder, so the button says "one level up" without an arrow.
     width=size*1.24;height=size*.86
-    left=cx-width/2;top=cy-height/2;tab=height*.3
+    left=cx-width/2;top=cy-height/2;tab=height*.3;body=top+tab*.6
     draw.rounded_rectangle((left,top,left+width*.54,top+tab),radius=2,fill=ink)
-    draw.rounded_rectangle((left,top+tab*.6,left+width,top+height),radius=3,fill=ink)
+    draw.rounded_rectangle((left,body,left+width,top+height),radius=3,fill=ink)
+    if background:
+        radius=max(2,size*.07);gap=radius*2.4;middle=body+(top+height-body)/2
+        for offset in (-gap/2,gap/2):
+            draw.ellipse((cx+offset-radius,middle-radius,cx+offset+radius,middle+radius),fill=background)
 def nav_images(text,w,h,color='osc',font_size=22,icon=None):
     # Native-sized caption assets; no text widget ever covers a button. Returns the file
     # stem, so a caller can build more looks from the same two state images. icon='gear'
     # draws the cog instead of the caption (the text still names the entry and the tab);
     # icon='up'/'down' draws the arrow that PREV and NEXT stand for, 'heart' the favourites
-    # filter and 'folder' the step out of the current folder.
+    # filter (outline off, filled on) and 'folder' the step out of the current folder.
     assert icon in (None,'gear','up','down','heart','folder'),icon
     # 0.0.17 (audit): an icon-less caption keeps the name it had before the icon existed,
     # so adding the cog did not rename every button asset and double the skin folder.
     key=hashlib.sha256((f'{text}:{w}:{h}:{color}'+(f':{icon}' if icon else '')).encode()).hexdigest()[:16]
+    # An icon asset carries its own prefix, so a skin check can tell a glyph from a caption
+    # (the four LIBRARY icons are asserted that way; a caption cannot come back unnoticed).
+    stem=f'nav-icon-{key}' if icon else f'nav-{key}'
     for state in ['off','on']:
         caption=text[0 if state=='off' else 1] if isinstance(text,tuple) else text
-        filename=f'nav-{key}-{state}.png'
-        im=Image.new('RGBA',(w,h),'#373045' if state=='on' else '#222531');d=ImageDraw.Draw(im)
+        filename=f'{stem}-{state}.png'
+        background='#373045' if state=='on' else '#222531'
+        im=Image.new('RGBA',(w,h),background);d=ImageDraw.Draw(im)
         d.rectangle((0,0,w-1,h-1),outline='#'+(COLORS[color] if state=='on' else LINE)[2:],width=2 if state=='on' else 1)
         if icon=='gear':
             draw_gear(d,w/2,h/2,min(w,h)/2-8,(237,240,247,255))
         elif icon in ('up','down'):
             draw_arrow(d,w/2,h/2,min(w,h)/2-8,-1 if icon=='up' else 1,(237,240,247,255))
         elif icon=='heart':
-            draw_heart(d,w/2,h/2,min(w,h)-12,'#ff6f8a')
+            # Outline while the filter is off, filled while it is on: the button's own value
+            # picks the image, so the filter reads like the row markers under it.
+            points=heart_points(w/2,h/2,min(w,h)-12)
+            if state=='on':d.polygon(points,fill=HEART)
+            else:d.line(points+[points[0]],fill=HEART,width=3,joint='curve')
         elif icon=='folder':
-            draw_folder(d,w/2,h/2,min(w,h)-14,(237,240,247,255))
+            draw_folder(d,w/2,h/2,min(w,h)-14,(237,240,247,255),background)
         else:
             size=font_size;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
             while d.textlength(caption,font=font)>w-12 and size>13:size-=1;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
             assert d.textlength(caption,font=font)<=w-10,(caption,w)
             bb=d.textbbox((0,0),caption,font=font);d.text(((w-d.textlength(caption,font=font))/2,(h-(bb[3]-bb[1]))/2-bb[1]),caption,font=font,fill='#edf0f7')
         im.save(skin/filename)
-    return f'nav-{key}'
+    return stem
 def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=False,font_size=22,icon=None):
     key=nav_images(text,w,h,color,font_size,icon)
     # steady: a momentary write must not look like a switch. The handle is a bool that
@@ -725,7 +742,7 @@ def heart_tile(w,h,filled):
     # on or off from the value: no filmstrip and no overlay button on top of it.
     tile=Image.new('RGBA',(w,h),'#222531');d=ImageDraw.Draw(tile)
     d.rectangle((0,0,w-1,h-1),outline='#'+LINE[2:],width=1)
-    ink='#ff6f8a' if filled else '#'+MUTED[2:]
+    ink=HEART if filled else '#'+MUTED[2:]
     points=heart_points(w/2,h/2,min(w,h)-18)
     if filled:d.polygon(points,fill=ink)
     else:d.line(points+[points[0]],fill=ink,width=3,joint='curve')
