@@ -54,22 +54,12 @@ public:
     int controlIndex(const std::string& name)const { auto i=indices_.find(name);return i==indices_.end()?-1:i->second; }
     // Direct integration tests may wait for asynchronous graph/asset edits here.
     bool busy() const {return gate_.load()!=0 || inspectCurve_.load() || browserPending_.load()!=0 || requested_.load()!=completed_.load();}
-    bool visualsEnabled()const{
-#ifdef VITALEON_FORCE
-        return false;
-#else
-        return getBool(visualEnabled_);
-#endif
-    }
-    bool waveVisualsEnabled()const{
-#ifdef VITALEON_FORCE
-        if(uiPage_<0||surfaceViews_.empty())return false;
-        const int page=mpc::clamp(getInt(uiPage_),0,int(surfaceViews_.size())-1);
-        return surfaceViews_[size_t(page)].group==1;
-#else
-        return visualsEnabled();
-#endif
-    }
+    // 0.0.15 (user request): one default for both devices. A VITALEON_FORCE branch
+    // answered "off" here and limited the redraws to the oscillator pages, but no build
+    // defines that macro, so the branch only made the code look as if a Force started
+    // differently. LIVE GRAPHICS is the switch on APPEARANCE, and it alone decides.
+    bool visualsEnabled()const{return getBool(visualEnabled_);}
+    bool waveVisualsEnabled()const{return visualsEnabled();}
 #ifdef VITALEON_TEST
     std::array<double,6> testImportTimings(const nlohmann::json& data){
         std::lock_guard<std::mutex> life(lifecycleMutex_);std::lock_guard<std::mutex> state(stateMutex_);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.15
+
+- **No product-specific default for LIVE GRAPHICS** (user request): `visualsEnabled()` and `waveVisualsEnabled()` answered "off" behind a `VITALEON_FORCE` branch that no build defines, so the code pretended a Force started with the graphs disabled while both devices started with them on. The dead branch and the dead default are gone; the switch on **APPEARANCE** is the only thing that turns the graphs on or off.
+
 ## 0.0.14
 
 - **The APPEARANCE page is marked by a gear** (user request): the word in the page header is gone and a cog icon stands there, with the version line beside it. The tab button keeps its caption, because the Force's tab bar is the host's and can only draw text.

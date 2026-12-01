@@ -50,13 +50,9 @@ inline void Vitaleon::createControls(){
     sampleSelect_=selector("sample_select","Sample File",assets_[2]);
     lfoShapeSelect_=selector("lfo_file","LFO File",assets_[3]);
     loadStatus_=addParam(mpc::intParam("load_status","Load Status",0,2,0));
-    visualEnabled_=addParam(mpc::boolParam("visuals","Live Graphics",
-#ifdef VITALEON_FORCE
-        false
-#else
-        true
-#endif
-    ));
+    // One default (on) for the MPC and the Force alike; the switch on APPEARANCE turns
+    // the live graphs off when the CPU is needed elsewhere (user request 0.0.15).
+    visualEnabled_=addParam(mpc::boolParam("visuals","Live Graphics",true));
     createBanks();createReadouts();
     advancedTargets_.reserve(bindings_.size());std::vector<std::string> names;
     for(const auto& b:bindings_){advancedTargets_.push_back(b.index);names.push_back(b.key);}
