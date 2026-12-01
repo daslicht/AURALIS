@@ -96,6 +96,9 @@ md5 -q "$SRC/VST/vitaleon-arm32.so" 2>/dev/null || md5sum "$SRC/VST/vitaleon-arm
 
 if [ "$reboot" = yes ]; then
     echo "== reboot =="
-    $SSH "sync; reboot" 2>/dev/null || true
+    # 0.0.21: the pause after sync is for the USB bridge, not for the Force. Several
+    # deploy-sync-reboot cycles in a row once left the external drive une numerated after
+    # the reboot even though the plugin folder on it was complete.
+    $SSH "sync; sleep 3; reboot" 2>/dev/null || true
     echo "reboot sent"
 fi
