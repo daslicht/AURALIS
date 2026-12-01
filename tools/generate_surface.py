@@ -863,7 +863,13 @@ def add_appearance(c):
     # 0.0.22 (user request): the settings page keeps its content in one narrow column
     # instead of stretching across the screen; only the parameter row below stays on the
     # grid every other page uses, because its cells are the shared slot component.
-    col=full(700);bw=full(130);lw=full(180);bh=52;gap=full(12)
+    # The column ends on the slot grid: col_x(2) is where the third cell starts, so the
+    # settings cluster lines up with the two cells under it instead of stopping a few
+    # pixels short of them.
+    # The column ends on the slot grid: col_x(2) is where the third cell starts, so the
+    # settings cluster lines up with the two cells under it instead of stopping a few
+    # pixels short of them. The learn buttons then fill what is left of the column.
+    col=col_x(2)-24;bw=full(128);bh=52;gap=full(12)
     top=136
     c.append(label('SKIN THEME',(24,top,full(180),24),MUTED,18))
     c.append(nav_button('BLUE',24,top+30,bw,bh,'Theme Blue',color='osc'))
@@ -875,8 +881,8 @@ def add_appearance(c):
     # it. Same parameters, same one-shot write: only the place on the screen changed.
     # The MIDI learn block follows the theme block inside the same column, so the two
     # cannot drift apart or leave the column when a button width changes.
-    mx=24+2*bw+gap+full(24)
-    assert mx+2*lw+gap<=24+col,'the MIDI learn block leaves the settings column'
+    mx=24+2*bw+gap+full(24);lw=(24+col-mx-gap)//2
+    assert lw>=full(150),'the MIDI learn buttons would drop below the readable width'
     c.append(label('MIDI LEARN',(mx,top,full(180),24),MUTED,18))
     c.append(nav_button('LEARN RANDOM',mx,top+30,lw,bh,'Random MIDI Learn',steady=True))
     c.append(nav_button('LEARN FAV',mx+lw+gap,top+30,lw,bh,'Favourite MIDI Learn',steady=True))
@@ -950,8 +956,8 @@ def add_library(c):
         c.append(ent(f'Library row {row+1}',row_definition(row),{'version':1,'handleName':'Data'},(24,y-1,row_w,row_h+1),True,remap=[('Data','WithName[Favourite Step]/'+handle('Favourite Step'))]))
     # 0.3.45: the command row also carries INIT; every button stays over the 64 x 52 touch
     # minimum and the row ends at 992, inside the 976 px list width.
-    # 0.0.22 (user request): INSTALLED is gone, and the remaining buttons share the row
-    # evenly, so it still ends at 992 and no hole appears where it stood.
+    # 0.0.22 (user request): INSTALLED is gone, and the remaining buttons take the width
+    # it left, so the row still ends at 992 and no hole appears where it stood.
     for caption,param,w,x in [('DRIVES','Drives',176,24),('UP','Up Folder',160,208)]:c.append(nav_button(caption,sx(x),108,full(w),52,param))
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
@@ -960,8 +966,8 @@ def add_library(c):
     # status line ("... Page 2/5"), and the buttons slide 72 px left to make room for SAVE.
     c.append(nav_button('PREV',sx(376),108,full(104),52,'Previous Files'));c.append(nav_button('NEXT',sx(488),108,full(104),52,'Next Files'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
-    # installed sound has played once). It sits last in the command row, where a tap
-    # cannot land on a drive or a bank by accident. 72 px wide: check_surface requires
+    # installed sound has played once). It sits after the browser commands, where a tap
+    # cannot land on a drive or a bank by accident. 88 px wide: check_surface requires
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
     c.extend(dice_button('Random preset',sx(600),108,full(88),52,'Random Preset'))

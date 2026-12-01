@@ -112895,8 +112895,8 @@
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "nav-f4882c7398c30a3b-on.png",
-                                        "offImage": "nav-f4882c7398c30a3b-off.png",
+                                        "onImage": "nav-b081801190a96bc2-on.png",
+                                        "offImage": "nav-b081801190a96bc2-off.png",
                                         "buttonId": 1,
                                         "numButtonsInGroup": 1,
                                         "handleName": "BoundhandleName",
@@ -112918,7 +112918,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 102 130 52"
+                                    "bounds": "24 102 128 52"
                                 }
                             },
                             {
@@ -112929,8 +112929,8 @@
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "nav-7474c7d8a73f4f2d-on.png",
-                                        "offImage": "nav-7474c7d8a73f4f2d-off.png",
+                                        "onImage": "nav-ba24c461f768fd19-on.png",
+                                        "offImage": "nav-ba24c461f768fd19-off.png",
                                         "buttonId": 1,
                                         "numButtonsInGroup": 1,
                                         "handleName": "BoundhandleName",
@@ -112952,7 +112952,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "166 102 130 52"
+                                    "bounds": "164 102 128 52"
                                 }
                             },
                             {
@@ -113036,7 +113036,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "320 72 180 24"
+                                    "bounds": "316 72 180 24"
                                 }
                             },
                             {
@@ -113070,7 +113070,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "320 102 180 52"
+                                    "bounds": "316 102 180 52"
                                 }
                             },
                             {
@@ -113104,7 +113104,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "512 102 180 52"
+                                    "bounds": "508 102 180 52"
                                 }
                             },
                             {
@@ -113146,7 +113146,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "320 162 180 26"
+                                    "bounds": "316 162 180 26"
                                 }
                             },
                             {
@@ -113188,7 +113188,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "512 162 180 26"
+                                    "bounds": "508 162 180 26"
                                 }
                             },
                             {
@@ -113230,7 +113230,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 198 700 22"
+                                    "bounds": "24 198 664 22"
                                 }
                             },
                             {
@@ -113272,7 +113272,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 222 700 22"
+                                    "bounds": "24 222 664 22"
                                 }
                             },
                             {

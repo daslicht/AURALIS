@@ -679,7 +679,7 @@ int main(int argc,char** argv){
   // APPEARANCE page, each with the note it learned; the LIBRARY page keeps none, and the
   // moved buttons still address their own parameters. Both shipped layouts are checked,
   // because only the MPC document reaches the checks on its own.
-  auto checkLearns=[&](const nlohmann::json& document,const std::string& name){
+  auto checkSurface=[&](const nlohmann::json& document,const std::string& name){
    // Each page is one local component definition, so a page is found by a component
    // only it carries: the theme status line names APPEARANCE, the dice names LIBRARY.
    const nlohmann::json* appearance=nullptr;const nlohmann::json* library=nullptr;
@@ -710,15 +710,17 @@ int main(int argc,char** argv){
    check(appearance!=nullptr&&skinHasComponent(*appearance,"LEARN RANDOM")&&skinHasComponent(*appearance,"LEARN FAV")&&skinHasComponent(*appearance,"Random MIDI")&&skinHasComponent(*appearance,"Favourite MIDI"),learns.c_str());
    const std::string keeps=name+": the LIBRARY page keeps no MIDI learn button of its own";
    check(library!=nullptr&&!skinHasComponent(*library,"LEARN RANDOM")&&!skinHasComponent(*library,"LEARN FAV"),keeps.c_str());
+   const std::string installed=name+": the LIBRARY command row no longer draws INSTALLED";
+   check(!skinHasComponent(document,"INSTALLED"),installed.c_str());
    if(appearance==nullptr)return;
    const std::string random="Parameter "+std::to_string(id("library_random_learn")),favourite="Parameter "+std::to_string(id("library_favourite_learn"));
    const std::string randomNote="Parameter "+std::to_string(id("library_random_note")),favouriteNote="Parameter "+std::to_string(id("library_favourite_note"));
    const std::string bound=name+": the moved learns and their readouts still bind their own parameters";
    check(handleOf(*appearance,"LEARN RANDOM")==random&&handleOf(*appearance,"LEARN FAV")==favourite&&handleOf(*appearance,"Random MIDI")==randomNote&&handleOf(*appearance,"Favourite MIDI")==favouriteNote,bound.c_str());
   };
-  checkLearns(skin,"MPC skin");
+  checkSurface(skin,"MPC skin");
   {const std::filesystem::path force=std::filesystem::path(argv[4]).parent_path()/"TUI - Force.json";
-   if(std::filesystem::exists(force)){nlohmann::json document;std::ifstream input(force);input>>document;checkLearns(document,"Force skin");}}
+   if(std::filesystem::exists(force)){nlohmann::json document;std::ifstream input(force);input>>document;checkSurface(document,"Force skin");}}
   // 0.0.3: WithName[] pins the caption the skin was built with, which kept the four
   // HOME macros reading "Macro 1..4" for every preset (user report).
   {std::vector<std::string> pinned;
