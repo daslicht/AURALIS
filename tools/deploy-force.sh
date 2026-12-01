@@ -143,9 +143,23 @@ if [ "$reboot" = yes ]; then
     # the reboot even though the plugin folder on it was complete.
     $SSH "sync; sleep 3; reboot" 2>/dev/null || true
     echo "reboot sent"
-    # A deployment is only done when the device is back with this payload. A warm
-    # reboot left the USB drive unpresented twice; the Force then had no plugin while
-    # the script had already printed success.
+    # The connection keeps answering for a moment after the request, so "reachable" alone
+    # confirms nothing: a plugin folder found 15 s after "reboot sent" may be the old boot.
+    # Wait for the link to drop, then for it to come back with the plugin folder - which is
+    # the only proof that the drive is mounted again after the restart.
+    down=0
+    while $SSH "true" 2>/dev/null; do
+        if [ "$down" -ge 90 ]; then
+            echo "WARN: the Force never dropped the connection; the reboot did not take effect" >&2
+            break
+        fi
+        sleep 3
+        down=$((down + 3))
+    done
+    [ "$down" -ge 90 ] || echo "device went down after ${down}s"
+    # A deployment is only done when the device is back with this payload. A warm reboot
+    # left the USB drive unpresented twice; the Force then had no plugin while the script
+    # had already printed success.
     waited=0
     while ! $SSH "test -f $(q "$PLUGINS/$NAME/plugin.json")" 2>/dev/null; do
         if [ "$waited" -ge 240 ]; then
