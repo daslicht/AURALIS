@@ -668,7 +668,19 @@ int main(int argc,char** argv){
   check(skinHasComponent(skin,"Library row 1")&&skinHasComponent(skin,"Library row 6"),"every LIBRARY row is one focus stop for the data wheel");
   check(!skinHasComponent(skin,"Page cursor"),"the LIBRARY list needs no separate wheel tile");
   check(skinHasComponent(skin,"Favourite row frame 1")&&skinHasComponent(skin,"Favourite row frame 6"),"the shipped skin carries a frame on every LIBRARY row");
-  check(skinHasComponent(skin,"FAV")&&skinHasComponent(skin,"Favourite MIDI"),"the shipped skin carries the favourite learn button and its label");
+  // 0.0.19 (user request): both MIDI learns left the LIBRARY command row for the
+  // APPEARANCE page, each with the note it learned; the LIBRARY page keeps none.
+  {
+   // Each page is one local component definition, so a page is found by a component
+   // only it carries: the theme status line names APPEARANCE, the dice names LIBRARY.
+   const nlohmann::json* appearance=nullptr;const nlohmann::json* library=nullptr;
+   for(const auto& page:skin["pageData"]["componentDefinitions"]["localComponentDefinitions"]){
+    if(skinHasComponent(page,"Theme status"))appearance=&page;
+    if(skinHasComponent(page,"Random preset"))library=&page;
+   }
+   check(appearance!=nullptr&&skinHasComponent(*appearance,"LEARN RANDOM")&&skinHasComponent(*appearance,"LEARN FAV")&&skinHasComponent(*appearance,"Random MIDI")&&skinHasComponent(*appearance,"Favourite MIDI"),"the APPEARANCE page carries both MIDI learns and the notes they learned");
+   check(library!=nullptr&&!skinHasComponent(*library,"LEARN RANDOM")&&!skinHasComponent(*library,"LEARN FAV"),"the LIBRARY page keeps no MIDI learn button of its own");
+  }
   // 0.0.3: WithName[] pins the caption the skin was built with, which kept the four
   // HOME macros reading "Macro 1..4" for every preset (user report).
   {std::vector<std::string> pinned;

@@ -864,7 +864,17 @@ def add_appearance(c):
     c.append(label('SKIN THEME',(24,top,full(180),24),MUTED,18))
     c.append(nav_button('BLUE',24,top+30,bw,bh,'Theme Blue',color='osc'))
     c.append(nav_button('GOLD',24+bw+gap,top+30,bw,bh,'Theme Gold',color='osc'))
-    c.append(label('Theme status',(24,top+90,full(700),32),COLORS['env'],24,value='theme_status'))
+    c.append(label('Theme status',(24,top+90,full(320),26),COLORS['env'],24,value='theme_status'))
+    # 0.0.19 (user request): the two MIDI learns moved here from LIBRARY, where they sat
+    # in the command row and read their notes in the header line. The theme keeps the left
+    # column, the learns own the right one, and each note sits under the button that learns
+    # it. Same parameters, same one-shot write: only the place on the screen changed.
+    mx=24+full(536);mw=full(200);mg=full(16)
+    c.append(label('MIDI LEARN',(mx,top,full(200),24),MUTED,18))
+    c.append(nav_button('LEARN RANDOM',mx,top+30,mw,bh,'Random MIDI Learn',steady=True))
+    c.append(nav_button('LEARN FAV',mx+mw+mg,top+30,mw,bh,'Favourite MIDI Learn',steady=True))
+    c.append(label('Random MIDI',(mx,top+90,mw,26),TEXT,18,value='Random MIDI Note'))
+    c.append(label('Favourite MIDI',(mx+mw+mg,top+90,mw,26),TEXT,18,value='Favourite MIDI Note'))
     c.append(label('BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+126,full(940),22),MUTED,16))
     c.append(label('RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.',(24,top+150,full(940),22),MUTED,16))
     c.append(label('PARAMETERS',(24,ROW2-34,full(200),24),MUTED,18))
@@ -879,10 +889,8 @@ def add_library(c):
     # screen; full() is the identity at 1000 px, so the MPC layout does not move.
     def sx(v):return 24+full(v-24)
     c.append(label('Directory',(24,76,full(460),26),MUTED,18,value='storage_path_0'))
-    # Both learned MIDI notes read in the header line, where the page still has room on
-    # both screens; it is the parameters' own display text, so nothing new is drawn.
-    c.append(label('Random MIDI',(sx(490),76,full(240),26),MUTED,18,value='Random MIDI Note'))
-    c.append(label('Favourite MIDI',(sx(736),76,full(260),26),MUTED,18,value='Favourite MIDI Note'))
+    # 0.0.19 (user request): the two learned MIDI notes left this header line for the
+    # APPEARANCE page, together with the LEARN buttons that arm them.
     row_w=full(976)
     # 0.0.7 (user request): the favourite markers sit at the right edge of the row, so the
     # heart column ends where the list ends instead of floating in the middle of the Force's
@@ -937,8 +945,9 @@ def add_library(c):
     # (never below the 64 px touch minimum) so the row still ends at 992, inside the
     # 976 px list width, and INIT sits after FAVS instead of under it.
     for caption,param,w,x in [('DRIVES','Drives',104,24),('UP','Up Folder',104,136),('INSTALLED','Installed Banks',128,248)]:c.append(nav_button(caption,sx(x),108,full(w),52,param))
-    # Two learns and the favourites view share the end of the command row, so the row is
-    # tighter than it was: still every button over the 64 x 52 minimum, right edge 990.
+    # Two learns and the favourites view used to end the command row; the learns are on
+    # APPEARANCE since 0.0.19, so FAVS follows the dice and the band before INIT and SAVE
+    # keeps the list commands apart from the preset actions.
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
@@ -951,12 +960,8 @@ def add_library(c):
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
     c.extend(dice_button('Random preset',sx(560),108,full(72),52,'Random Preset'))
-    # One-shot like the dice: the plugin arms the learn mode and returns the handle to
-    # 0, so a second tap cancels and the button never looks switched on.
-    c.append(nav_button('LEARN',sx(640),108,full(64),52,'Random MIDI Learn',steady=True))
-    c.append(nav_button('FAV',sx(712),108,full(64),52,'Favourite MIDI Learn',steady=True))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
-    c.append(nav_button('FAVS',sx(784),108,full(64),52,'Favourites Only'))
+    c.append(nav_button('FAVS',sx(640),108,full(64),52,'Favourites Only'))
     # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
     # and curves). Same one-shot write as the dice.
     c.append(nav_button('INIT',sx(856),108,full(64),52,'Init Sound'))

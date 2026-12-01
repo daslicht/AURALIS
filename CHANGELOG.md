@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.19
+
+- **The MIDI learns for the random preset and the favourite marker moved to the APPEARANCE page** (user request). `LEARN RANDOM` and `LEARN FAV` left the LIBRARY command row for the right of the skin theme block, and the note each one learned now reads under its own button instead of in the LIBRARY header line. The parameters, the one-shot write and the learned keys in `MidiLearn.json` are untouched: only the place on the screen changed. LIBRARY keeps DRIVES, UP, INSTALLED, PREV, NEXT, the dice, FAVS, INIT and SAVE; FAVS follows the dice, and the free band before INIT and SAVE separates the list commands from the preset actions.
+
 ## 0.0.18
 
 - **The BLUE theme is complete again** (0.0.17 shipped it without its caption images): the cleanup of the unused caption images counted only the four documents that were active at the time, and after the gold theme was selected those all named the gold images, so the plain ones the BLUE variant still names were removed. All six shipped skins are generated again, and the cleanup now takes its reference set from every one of them.
