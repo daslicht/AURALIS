@@ -20,14 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKINS = ROOT / "skins"
-DOCUMENTS = (
-    "TUI.json",
-    "TUI - Force.json",
-    "TUI Blue.json",
-    "TUI - Force Blue.json",
-    "TUI Gold.json",
-    "TUI - Force Gold.json",
-)
+# Active, Blue and Gold for both layouts. Found by name so a further variant is
+# checked without touching this file; the count guards against a rename hiding one.
+DOCUMENT_GLOB = "TUI*.json"
+EXPECTED_DOCUMENTS = 6
 PRUNABLE = ("nav-", "gold-nav-")
 IMAGE = re.compile(r"[A-Za-z0-9_./-]+\.png")
 
@@ -47,26 +43,28 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    documents = sorted(SKINS.glob(DOCUMENT_GLOB))
+    if len(documents) < EXPECTED_DOCUMENTS:
+        print(f"FAIL: {len(documents)} skin documents in {SKINS}, expected {EXPECTED_DOCUMENTS}")
+        print("FAIL: run tools/generate_surface.py for both layouts, then tools/generate_skin_variants.py")
+        return 1
+
     present = {path.name for path in SKINS.glob("*.png")}
     total = 0
     missing = 0
-    for name in DOCUMENTS:
-        document = SKINS / name
-        if not document.is_file():
-            print(f"FAIL: {name} is missing; run tools/generate_skin_variants.py")
-            return 1
+    for document in documents:
         named = {Path(ref).name for ref in image_refs(document)}
         total += len(named)
         gone = sorted(named - present)
         if gone:
             missing += len(gone)
-            print(f"FAIL: {name} names {len(gone)} images that do not exist, e.g. {gone[:3]}")
+            print(f"FAIL: {document.name} names {len(gone)} images that do not exist, e.g. {gone[:3]}")
     if missing:
         print("FAIL: run tools/generate_surface.py for both layouts, then tools/generate_skin_variants.py")
         return 1
 
     if args.prune:
-        named = {Path(ref).name for name in DOCUMENTS for ref in image_refs(SKINS / name)}
+        named = {Path(ref).name for document in documents for ref in image_refs(document)}
         orphans = sorted(
             path
             for path in SKINS.glob("*.png")
@@ -77,7 +75,7 @@ def main() -> int:
             path.unlink()
         print(f"Pruned {len(orphans)} unreferenced caption images, {freed / 1048576:.2f} MB")
 
-    print(f"PASS: {total} image references in {len(DOCUMENTS)} shipped skins, every one present")
+    print(f"PASS: {total} image references in {len(documents)} shipped skins, every one present")
     return 0
 
 

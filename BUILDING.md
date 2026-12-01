@@ -39,6 +39,7 @@ All from `plugins/Vitaleon`. They need a C++17 `clang++` or `g++` and Python 3 w
 |---|---|
 | `python tests/run_full_checks.py` | The plugin through its exported entry point: import, banks, library, state save and restore, graphs, matrix, CPU guard |
 | `python tools/check_surface.py` and the other `tools/check_*.py` | The generated skin: bindings, step counts, touch targets, duplicates, no baked run-time lists |
+| `python tools/check_skin_refs.py` | Every image the six shipped skins name exists, for both layouts and both themes, not only the active one |
 
 ## Content
 
@@ -56,7 +57,9 @@ VITALEON_VARIANT=force VITALEON_SAFE_RIGHT=1256 python tools/generate_surface.py
 
 It also rewrites `tools/surface-pages.json` and `tools/button-captions.json`, both of which are committed. Both layouts are generated in blue; `tools/generate_skin_variants.py` derives `TUI Gold.json` / `TUI - Force Gold.json` and the `gold-*.png` set from them, and `tools/select_skin.py blue|gold` copies the build's default over `TUI.json` / `TUI - Force.json`. All four files ship in `Plugin Skins`, because the plugin's **APPEARANCE** page switches the device between them without a rebuild: it stores the choice in `Skin.json` and copies the chosen variant over the active skin at the next load, which is why `tools/deploy-force.sh` keeps `Skin.json` beside `Content/`, `Favourites.json` and `MidiLearn.json`.
 
-The checks audit one skin at a time:
+`python tools/check_skin_refs.py --prune` runs after `select_skin.py` and before the second build: it proves all six shipped skins can draw every image they name and deletes the caption images none of them uses. It prunes `nav-*.png` / `gold-nav-*.png` only, because the Force layout reads images the MPC run produced.
+
+The checks below audit one skin at a time:
 
 ```
 VITALEON_SKIN="skins/TUI - Force.json" VITALEON_SAFE_RIGHT=1256 python tools/check_surface.py
