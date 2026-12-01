@@ -378,7 +378,11 @@ def frame_image(w,h,color):
         ImageDraw.Draw(image).rounded_rectangle((1,1,w-2,h-2),radius=10,outline=tuple(int(rgb[i:i+2],16) for i in (0,2,4))+(210,),width=2)
         image.save(skin/name);frame_images.add(name)
     return name
-def qlink_frames(cells,section,color):
+def qlink_frames(cells,section,color,gated=True):
+    # 0.0.17 (audit): the frame follows the same visibility as the cells it outlines.
+    # On a page without a section strip the controls are unconditional, so a frame still
+    # gated on UI Section vanished as soon as that page was opened from a section other
+    # than the first, and the knobs stood there without their Q-Link outline.
     frames=[]
     for group in range(0,len(cells),4):
         boxes=[tuple(map(int,dict(dict(c)['bounds'])['bounds'].split())) for c in cells[group:group+4]]
@@ -387,7 +391,7 @@ def qlink_frames(cells,section,color):
         for x,y,w,h in boxes:
             m=6 if row else 4
             frames.append(g.entry('Q-Link frame','Image',{'version':1,'colour':'0','image':frame_image(w+2*m,h+2*m,color)},f'{x-m} {y-m} {w+2*m} {h+2*m}','No','Hide','Always',
-                invalidating=[f'IndexedEnabling/{section}/32/'+handle('UI Section'),f'IndexedEnabling/{group//4}/4/'+handle('UI Bank')]))
+                invalidating=([f'IndexedEnabling/{section}/32/'+handle('UI Section')] if gated else [])+[f'IndexedEnabling/{group//4}/4/'+handle('UI Bank')]))
     return frames
 
 # Q-Link slots (0.3.22). The 16 hardware knobs write the parameters 'UI Control 1..16';
@@ -578,7 +582,9 @@ def nav_images(text,w,h,color='osc',font_size=22,icon=None):
     # Native-sized caption assets; no text widget ever covers a button. Returns the file
     # stem, so a caller can build more looks from the same two state images. icon='gear'
     # draws the cog instead of the caption (the text still names the entry and the tab).
-    key=hashlib.sha256(f'{text}:{w}:{h}:{color}:{icon}'.encode()).hexdigest()[:16]
+    # 0.0.17 (audit): an icon-less caption keeps the name it had before the icon existed,
+    # so adding the cog did not rename every button asset and double the skin folder.
+    key=hashlib.sha256((f'{text}:{w}:{h}:{color}'+(f':{icon}' if icon else '')).encode()).hexdigest()[:16]
     for state in ['off','on']:
         caption=text[0 if state=='off' else 1] if isinstance(text,tuple) else text
         filename=f'nav-{key}-{state}.png'
@@ -1219,6 +1225,9 @@ for i,view in enumerate(VIEWS):
         for section,part in enumerate(sections):
             if chart in ['mxtable','pickgroup','picktarget']:break
             if part['title']=='TABLE':break  # its list is laid out by add_table below
+            # 0.0.13/0.0.17: the APPEARANCE page draws no section strip, so its controls and
+            # their Q-Link frame must not be gated on UI Section (it still held the last
+            # section of a multi-section page when the page was opened).
             cells=[]
             for slot,name in enumerate(part['items']):
                 if view['group']==1 and title=='Sample' and section==0 and name=='Sample File':
@@ -1276,9 +1285,6 @@ for i,view in enumerate(VIEWS):
                     control_color=color
                     if chart=='home':
                         if name.startswith('macro_'):control_color='mod'
-                    # 0.0.13: the APPEARANCE page draws no section strip, so its controls
-                    # must not be gated on UI Section (it still held the last section of
-                    # a multi-section page when the page was opened).
                     cell=control(name,caption,x,y,control_color,visible=None if chart=='appearance' else sec_show(section),slot=qlink_slot,width=home_width if home_width else (WAVE_SLOT_W if narrow else (SMALL_W if small else None)),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8),tall=envelope_force and slot in (0,2,3,4))
                 if qlink_slot is not None:
                     dict(dict(cell)['handle remapping'])['map'].append(g.obj(('key','QTarget'),('value',handle(f'Group {GROUP_SLOT} Slot {qlink_slot+1}' if GROUP_SLOT is not None else f'UI Control {qlink_slot+1}'))))
@@ -1286,7 +1292,7 @@ for i,view in enumerate(VIEWS):
             # Frames first: they lie under the controls and take no touch. The Force
             # has eight Q-Links in two banks, so its knobs address the eight visible
             # slots directly; a four-slot bank outline would only mislead there.
-            if not FORCE:children.extend(qlink_frames(cells,section,color))
+            if not FORCE:children.extend(qlink_frames(cells,section,color,gated=chart!='appearance'))
             children.extend(cells)
             # These Force-only commands are deliberately direct skin buttons:
             # they are append-only parameters and must not enter SurfaceMap/Q-Link

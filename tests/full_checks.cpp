@@ -165,6 +165,7 @@ int main(int argc,char** argv){
  synth->set(byName("modulation 1 amount"),.8f);settle();
  // 0.0.16 (user request): LIVE GRAPHICS starts off, so a check of the live displays
  // has to switch them on the way the user would.
+ check(!synth->getBool(id("visuals")),"LIVE GRAPHICS starts off and leaves the displays to the switch");
  synth->set(id("visuals"),1);settle();
  float min=1,max=0;for(int b=0;b<700;++b){render();float p=synth->get(id("display_position_0"));min=std::min(min,p);max=std::max(max,p);}check(max-min>.1f,"wavetable display follows actual LFO modulation");std::cout<<"frame_display_min="<<min<<" max="<<max<<std::endl;
  if(argc>2){nlohmann::json values=nlohmann::json::array();for(int i=0;i<synth->numParams();++i)values.push_back({{"id",synth->param(i).id},{"name",synth->testDeclaredName(i)},{"index",i},{"value",synth->getNormalised(i)},{"display",synth->displayText(i)}});std::ofstream file(argv[2]);file<<values.dump(2);}

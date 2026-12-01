@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.17
+
+- **The Q-Link frame keeps up with the APPEARANCE controls** (audit of 0.0.16): the controls on that page are unconditional since they left ADVANCED, but their frame was still gated on `UI Section`, so opening the page from a section other than the first drew the knobs without the outline that shows which Q-Link bank they belong to. Frame and controls now share one visibility.
+- **The cog no longer renames every button asset**: a caption without an icon keeps the name it had before the icon existed, so the gear on the APPEARANCE tab does not change the file name of the other ~650 captions. That rename had doubled the skin folder (3617 → 6239 files); the unused caption images are removed, so the deploy payload is back to its old size.
+- The checks now assert that **LIVE GRAPHICS really starts off** before they switch it on for the display measurements.
+
 ## 0.0.16
 
 - **LIVE GRAPHICS starts off** (user request): both devices now boot with the live graphs disabled, which is the state that saves the engine's status work and the 30 Hz redraws. The switch on APPEARANCE turns them on; nothing else changed about the feature, and the checks that measure the displays switch them on first.
