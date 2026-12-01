@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.18
+
+- **The BLUE theme is complete again** (0.0.17 shipped it without its caption images): the cleanup of the unused caption images counted only the four documents that were active at the time, and after the gold theme was selected those all named the gold images, so the plain ones the BLUE variant still names were removed. All six shipped skins are generated again, and the cleanup now takes its reference set from every one of them.
+- **`tools/check_skin_refs.py`** makes that class of mistake impossible to ship: it fails when any of the six skins names an image the folder does not have, for both layouts and both themes, not only the active one. `--prune` deletes the caption images no skin names and nothing else, because the Force layout reads images the MPC run produced.
+
 ## 0.0.17
 
 - **The Q-Link frame keeps up with the APPEARANCE controls** (audit of 0.0.16): the controls on that page are unconditional since they left ADVANCED, but their frame was still gated on `UI Section`, so opening the page from a section other than the first drew the knobs without the outline that shows which Q-Link bank they belong to. Frame and controls now share one visibility.
