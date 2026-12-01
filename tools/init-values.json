@@ -5448,10 +5448,10 @@
   "value": 0.0
  },
  {
-  "display": "On",
+  "display": "Off",
   "index": 908,
   "name": "Live Graphics",
-  "value": 1.0
+  "value": 0.0
  },
  {
   "display": "1",

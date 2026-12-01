@@ -563,22 +563,38 @@ definitions.append(g.obj(('key','effect-toggle'),('value',g.component_definition
     ent('Effect state','Label',g.label_data('Value',COLORS['fx'],SLOT_FONT),(TOGGLE_W+8,28,SLOT_W-TOGGLE_W-8,52)),
 ],'00000000'))))
 pages=[]
-def nav_images(text,w,h,color='osc',font_size=22):
+def draw_gear(draw,cx,cy,radius,fill):
+    # 0.0.16 (user request): an eight-tooth cog with a punched hub. The APPEARANCE tab
+    # button wears it instead of the word; the page itself draws no title at all.
+    inner=radius*.74;points=[]
+    for tooth in range(8):
+        base=2*math.pi*tooth/8
+        for offset,scale in [(-.34,inner),(-.20,radius),(.20,radius),(.34,inner)]:
+            angle=base+offset*2*math.pi/8
+            points.append((cx+scale*math.cos(angle),cy+scale*math.sin(angle)))
+    draw.polygon(points,fill=fill)
+    draw.ellipse((cx-inner*.42,cy-inner*.42,cx+inner*.42,cy+inner*.42),fill=(0,0,0,0))
+def nav_images(text,w,h,color='osc',font_size=22,icon=None):
     # Native-sized caption assets; no text widget ever covers a button. Returns the file
-    # stem, so a caller can build more looks from the same two state images.
-    key=hashlib.sha256(f'{text}:{w}:{h}:{color}'.encode()).hexdigest()[:16]
+    # stem, so a caller can build more looks from the same two state images. icon='gear'
+    # draws the cog instead of the caption (the text still names the entry and the tab).
+    key=hashlib.sha256(f'{text}:{w}:{h}:{color}:{icon}'.encode()).hexdigest()[:16]
     for state in ['off','on']:
         caption=text[0 if state=='off' else 1] if isinstance(text,tuple) else text
         filename=f'nav-{key}-{state}.png'
         im=Image.new('RGBA',(w,h),'#373045' if state=='on' else '#222531');d=ImageDraw.Draw(im)
         d.rectangle((0,0,w-1,h-1),outline='#'+(COLORS[color] if state=='on' else LINE)[2:],width=2 if state=='on' else 1)
-        size=font_size;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
-        while d.textlength(caption,font=font)>w-12 and size>13:size-=1;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
-        assert d.textlength(caption,font=font)<=w-10,(caption,w)
-        bb=d.textbbox((0,0),caption,font=font);d.text(((w-d.textlength(caption,font=font))/2,(h-(bb[3]-bb[1]))/2-bb[1]),caption,font=font,fill='#edf0f7');im.save(skin/filename)
+        if icon=='gear':
+            draw_gear(d,w/2,h/2,min(w,h)/2-8,(237,240,247,255))
+        else:
+            size=font_size;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
+            while d.textlength(caption,font=font)>w-12 and size>13:size-=1;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
+            assert d.textlength(caption,font=font)<=w-10,(caption,w)
+            bb=d.textbbox((0,0),caption,font=font);d.text(((w-d.textlength(caption,font=font))/2,(h-(bb[3]-bb[1]))/2-bb[1]),caption,font=font,fill='#edf0f7')
+        im.save(skin/filename)
     return f'nav-{key}'
-def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=False,font_size=22):
-    key=nav_images(text,w,h,color,font_size)
+def nav_button(text,x,y,w,h,param,value=1,count=1,color='osc',focus=True,steady=False,font_size=22,icon=None):
+    key=nav_images(text,w,h,color,font_size,icon)
     # steady: a momentary write must not look like a switch. The handle is a bool that
     # reads 0 at rest, so with buttonId 0 the host drew the on image permanently and
     # flipped to the off image for the instant of the tap (user report: the row button
@@ -828,25 +844,6 @@ def add_routing(c):
                                        ('FILTER 1+2','both'),('FX','fx')]):
             c.append(nav_button(dest,bx+k*(bw+gap),y,bw,bh,f'route_pick_{source}_{key}',color='mod'))
     c.append(label('CHOOSE A MODE, THEN A DESTINATION FOR EVERY SOURCE.',(24,496,full(620),24),MUTED,16))
-GEAR=48 if not FORCE else 56
-def gear_image():
-    # 0.0.14 (user request): a gear marks the APPEARANCE page in place of the word. It
-    # is drawn in the page-title colour, which the gold variant leaves alone (a neutral
-    # grey is not an accent), so both skins show the same icon the title used to be.
-    name=f'gear-{GEAR}.png';path=skin/name
-    if not path.exists():
-        image=Image.new('RGBA',(GEAR,GEAR),(0,0,0,0));draw=ImageDraw.Draw(image)
-        rgb=tuple(bytes.fromhex(TEXT[2:]))+(255,);c=GEAR/2;outer=GEAR/2-1;inner=outer*.74
-        points=[]
-        for tooth in range(8):
-            base=2*math.pi*tooth/8
-            for offset,radius in [(-.34,inner),(-.20,outer),(.20,outer),(.34,inner)]:
-                angle=base+offset*2*math.pi/8
-                points.append((c+radius*math.cos(angle),c+radius*math.sin(angle)))
-        draw.polygon(points,fill=rgb)
-        draw.ellipse((c-inner*.42,c-inner*.42,c+inner*.42,c+inner*.42),fill=(0,0,0,0))
-        image.save(path)
-    return name
 def add_appearance(c):
     # 0.3.55 (user request): the skin switch. A skin is a host document that is read
     # when the plugin loads, so a theme cannot repaint the running screen; the two
@@ -1105,18 +1102,19 @@ if FORCE:
         for slot,(i,p) in enumerate(members):
             group=p['group'];all_pages=group_pages(group);page_slot=all_pages.index(i)
             caption=SHORT_CAPTIONS.get(p['tab'].upper(),p['tab'])
+            icon='gear' if p['tab']=='APPEARANCE' else None
             x=24+slot*(width+7)
             k=mod_page_index(i)
             if k is not None and k<12:
-                row.append(nav_button(caption,x,4,width,56,'MOD Page',k,MOD_STEPS,p['color']))
+                row.append(nav_button(caption,x,4,width,56,'MOD Page',k,MOD_STEPS,p['color'],icon=icon))
             else:
-                row.append(nav_button(caption,x,4,width,56,f'Group {group} Page',page_slot,len(all_pages),p['color']))
+                row.append(nav_button(caption,x,4,width,56,f'Group {group} Page',page_slot,len(all_pages),p['color'],icon=icon))
         member_rows[tab_name]=row
 else:
     for group,group_name in enumerate(GROUPS):
         members=[(i,p) for i,p in enumerate(VIEWS) if p['group']==group and not p.get('hidden')]
         width=(SCREEN_RIGHT-24-8*(len(members)-1))//len(members)
-        row=[conditional(nav_button(p['tab'],24+slot*(width+8),4,width,56,'UI Page',i,len(VIEWS),p['color']),[f'IndexedEnabling/{group}/7/'+handle('UI Group')]) for slot,(i,p) in enumerate(members)]
+        row=[conditional(nav_button(p['tab'],24+slot*(width+8),4,width,56,'UI Page',i,len(VIEWS),p['color'],icon='gear' if p['tab']=='APPEARANCE' else None),[f'IndexedEnabling/{group}/7/'+handle('UI Group')]) for slot,(i,p) in enumerate(members)]
         member_rows[group]=row
         all_children.extend(row)
 for i,view in enumerate(VIEWS):
@@ -1155,21 +1153,18 @@ for i,view in enumerate(VIEWS):
             children.append(label('ENVELOPE' if view['group']==3 else 'LFO',(24,72,296,38),TEXT,30))
         elif view['group']==2:
             children.append(label(title.upper(),(160,72,title_room,38),TEXT,30))
-        elif view['group']!=1 and chart not in ['effects','home']:
-            if chart=='appearance':
-                # 0.0.14 (user request): the gear replaces the caption; the tab button
-                # still spells the page out, so nothing has to be guessed.
-                children.append(ent('Settings gear','Image',{'version':1,'colour':'0','image':gear_image()},(24,70,GEAR,GEAR)))
-            else:
-                children.append(label(title.upper() if chart not in ['pickgroup','picktarget'] else 'CHOOSE TARGET',(24,72,title_room,38),TEXT,30))
+        elif view['group']!=1 and chart not in ['effects','home'] and chart!='appearance':
+            # 0.0.16 (user request): APPEARANCE draws no title, neither word nor icon in the
+            # content; the cog sits on its tab button and the version line owns the corner.
+            children.append(label(title.upper() if chart not in ['pickgroup','picktarget'] else 'CHOOSE TARGET',(24,72,title_room,38),TEXT,30))
         if view['group']!=1 and chart!='effects':
             if chart=='home':
                 children.append(label('AURALIS '+version,(SCREEN_RIGHT-204,72,180,24),MUTED,17,justification='right verticallyCentred'))
             elif view['group']==2:
                 children.append(label('AURALIS '+version,(160,110,200,24),MUTED,17))
             elif chart=='appearance':
-                # 0.0.14: the version line reads beside the gear, not under a title.
-                children.append(label('AURALIS '+version,(24+GEAR+12,80,min(260,section_buttons[0][1]-32) if section_buttons else 260,24),MUTED,17))
+                # 0.0.16 (user request): AURALIS and its version read at the top right.
+                children.append(label('AURALIS '+version,(SCREEN_RIGHT-24-300,72,300,24),MUTED,17,justification='right verticallyCentred'))
             else:
                 children.append(label('AURALIS '+version,(24,110,150 if view['group'] in [3,4] else (min(260,section_buttons[0][1]-32) if section_buttons else 260),24),MUTED,17))
         if view['group'] in [3,4]:

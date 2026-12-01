@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.16
+
+- **LIVE GRAPHICS starts off** (user request): both devices now boot with the live graphs disabled, which is the state that saves the engine's status work and the 30 Hz redraws. The switch on APPEARANCE turns them on; nothing else changed about the feature, and the checks that measure the displays switch them on first.
+- **The APPEARANCE page has no title any more** (user request): the word in the page header is gone, and its tab button carries a cog instead, drawn into the button's own two state images — so the lit state still shows which page is open. `AURALIS <version>` moved to the top right of that page.
+
 ## 0.0.15
 
 - **No product-specific default for LIVE GRAPHICS** (user request): `visualsEnabled()` and `waveVisualsEnabled()` answered "off" behind a `VITALEON_FORCE` branch that no build defines, so the code pretended a Force started with the graphs disabled while both devices started with them on. The dead branch and the dead default are gone; the switch on **APPEARANCE** is the only thing that turns the graphs on or off.
