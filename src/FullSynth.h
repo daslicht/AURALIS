@@ -584,8 +584,6 @@ private:
     std::string detectSkinTheme()const;
     std::string skinFolder()const;
     std::string skinThemePath()const;
-    std::string skinVariantPath(const std::string& theme)const;
-    std::string skinActivePath()const;
     bool installSkinTheme(const std::string& theme,std::string& error);
     void chooseSkinTheme(const std::string& theme);
     void skinThemeChanged(int index,float plain);

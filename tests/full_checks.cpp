@@ -596,15 +596,16 @@ int main(int argc,char** argv){
   {namespace fs=std::filesystem;
    const fs::path folder=fs::path(synth->testSkinThemePath()).parent_path(),skins=folder/"Plugin Skins";
    fs::create_directories(skins);
-#ifdef VITALEON_FORCE
-   const fs::path variant=skins/"TUI - Force Blue.json",active=skins/"TUI - Force.json";
-#else
-   const fs::path variant=skins/"TUI Blue.json",active=skins/"TUI.json";
-#endif
-   {std::ofstream(variant)<<"blue skin";std::ofstream(active)<<"another skin, deliberately of another size";}
-   check(synth->testInstallSkinTheme("blue"),"the chosen variant is copied over the active skin file");
-   std::ifstream swapped(active);std::string text;std::getline(swapped,text);
-   check(text=="blue skin","the active skin file holds the chosen variant after the swap");
+   // The deployed build defines no product macro, so writing only the MPC file left a
+   // Force on the shipped theme however often the plugin was reloaded (user report).
+   {std::ofstream(skins/"TUI Blue.json")<<"blue skin";
+    std::ofstream(skins/"TUI - Force Blue.json")<<"blue force skin";
+    std::ofstream(skins/"TUI.json")<<"another skin, deliberately of another size";
+    std::ofstream(skins/"TUI - Force.json")<<"yet another skin, of yet another size";}
+   check(synth->testInstallSkinTheme("blue"),"the chosen variant is copied over the active skin files");
+   std::ifstream mpc(skins/"TUI.json"),force(skins/"TUI - Force.json");
+   std::string mpcText,forceText;std::getline(mpc,mpcText);std::getline(force,forceText);
+   check(mpcText=="blue skin"&&forceText=="blue force skin","both active skin files hold the chosen variant, because the host draws one of them by product");
    fs::remove_all(skins);}
   std::remove(synth->testSkinThemePath().c_str());
  }

@@ -1,8 +1,12 @@
 # Changelog
 
+## 0.0.5
+
+- **The skin switch reaches the Force**: choosing BLUE on the Force left the gold skin drawn however often the plugin was reloaded (user report). The choice was copied only over `Plugin Skins/TUI.json`, while the Force draws `Plugin Skins/TUI - Force.json` — the deployed build carries no product macro, so the plugin took the MPC path. The chosen variant is now copied over both active skin files, which is what one folder shipped to either device needs, and a theme counts as active only when every shipped skin file holds it, so a half-switched folder is repaired at the next load.
+
 ## 0.0.4
 
-- **Skin theme switch in the plugin**: **HOME > APPEARANCE** chooses between the two skins every build ships, BLUE and GOLD. A skin is a host document that is read when the plugin loads, so the switch cannot repaint the running screen: the choice is written to `Skin.json` next to the plugin and the matching variant is copied over `Plugin Skins/TUI.json` at the next load. `Theme Status` names what is drawn (`BLUE ACTIVE`) or that a reload is due (`GOLD - RELOAD PLUGIN`); a read-only install folder reports `- NOT SAVED` instead of failing silently. The two buttons are a radio, so the lit one is always the theme the next load draws. Both variants ship for the MPC and the Force, so switching needs no rebuild; `tools/select_skin.py` still sets the skin a fresh install starts with.
+- **Skin theme switch in the plugin**: **HOME > APPEARANCE** chooses between the two skins every build ships, BLUE and GOLD. A skin is a host document that is read when the plugin loads, so the switch cannot repaint the running screen: the choice is written to `Skin.json` next to the plugin and the matching variant is copied over the active skin file at the next load. `Theme Status` names what is drawn (`BLUE ACTIVE`) or that a reload is due (`GOLD - RELOAD PLUGIN`); a read-only install folder reports `- NOT SAVED` instead of failing silently. The two buttons are a radio, so the lit one is always the theme the next load draws. Both variants ship for the MPC and the Force, so switching needs no rebuild; `tools/select_skin.py` still sets the skin a fresh install starts with.
 
 ## 0.0.3
 
