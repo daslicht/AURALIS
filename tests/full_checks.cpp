@@ -668,19 +668,50 @@ int main(int argc,char** argv){
   check(skinHasComponent(skin,"Library row 1")&&skinHasComponent(skin,"Library row 6"),"every LIBRARY row is one focus stop for the data wheel");
   check(!skinHasComponent(skin,"Page cursor"),"the LIBRARY list needs no separate wheel tile");
   check(skinHasComponent(skin,"Favourite row frame 1")&&skinHasComponent(skin,"Favourite row frame 6"),"the shipped skin carries a frame on every LIBRARY row");
-  // 0.0.19 (user request): both MIDI learns left the LIBRARY command row for the
-  // APPEARANCE page, each with the note it learned; the LIBRARY page keeps none.
-  {
+  // 0.0.19/0.0.20 (user request): both MIDI learns left the LIBRARY command row for the
+  // APPEARANCE page, each with the note it learned; the LIBRARY page keeps none, and the
+  // moved buttons still address their own parameters. Both shipped layouts are checked,
+  // because only the MPC document reaches the checks on its own.
+  auto checkLearns=[&](const nlohmann::json& document,const std::string& name){
    // Each page is one local component definition, so a page is found by a component
    // only it carries: the theme status line names APPEARANCE, the dice names LIBRARY.
    const nlohmann::json* appearance=nullptr;const nlohmann::json* library=nullptr;
-   for(const auto& page:skin["pageData"]["componentDefinitions"]["localComponentDefinitions"]){
+   for(const auto& page:document["pageData"]["componentDefinitions"]["localComponentDefinitions"]){
     if(skinHasComponent(page,"Theme status"))appearance=&page;
     if(skinHasComponent(page,"Random preset"))library=&page;
    }
-   check(appearance!=nullptr&&skinHasComponent(*appearance,"LEARN RANDOM")&&skinHasComponent(*appearance,"LEARN FAV")&&skinHasComponent(*appearance,"Random MIDI")&&skinHasComponent(*appearance,"Favourite MIDI"),"the APPEARANCE page carries both MIDI learns and the notes they learned");
-   check(library!=nullptr&&!skinHasComponent(*library,"LEARN RANDOM")&&!skinHasComponent(*library,"LEARN FAV"),"the LIBRARY page keeps no MIDI learn button of its own");
-  }
+   // The parameter a component writes: the component names its handle in its own data
+   // (a button 'BoundhandleName', a value label 'Data'), and the entry's remap turns that
+   // local name into the parameter the host binds.
+   auto handleOf=[&](const nlohmann::json& page,const std::string& component)->std::string{
+    std::string found;
+    std::function<void(const nlohmann::json&)> visit=[&](const nlohmann::json& node){
+     if(!found.empty())return;
+     if(node.is_object()){auto data=node.find("componentData");
+      if(data!=node.end()&&data->is_object()&&data->value("name",std::string())==component){
+       const std::string local=data->value("data",nlohmann::json::object()).value("handleName",std::string());
+       found=local;
+       auto remap=node.find("handle remapping");
+       if(remap!=node.end()&&remap->is_object()&&!local.empty())
+        for(const auto& pair:remap->value("map",nlohmann::json::array()))
+         if(pair.value("key",std::string())==local)found=pair.value("value",std::string());
+       return;}
+      for(auto member=node.begin();member!=node.end();++member)visit(member.value());return;}
+     if(node.is_array())for(const auto& item:node)visit(item);};
+    visit(page);return found;};
+   const std::string learns=name+": the APPEARANCE page carries both MIDI learns and the notes they learned";
+   check(appearance!=nullptr&&skinHasComponent(*appearance,"LEARN RANDOM")&&skinHasComponent(*appearance,"LEARN FAV")&&skinHasComponent(*appearance,"Random MIDI")&&skinHasComponent(*appearance,"Favourite MIDI"),learns.c_str());
+   const std::string keeps=name+": the LIBRARY page keeps no MIDI learn button of its own";
+   check(library!=nullptr&&!skinHasComponent(*library,"LEARN RANDOM")&&!skinHasComponent(*library,"LEARN FAV"),keeps.c_str());
+   if(appearance==nullptr)return;
+   const std::string random="Parameter "+std::to_string(id("library_random_learn")),favourite="Parameter "+std::to_string(id("library_favourite_learn"));
+   const std::string randomNote="Parameter "+std::to_string(id("library_random_note")),favouriteNote="Parameter "+std::to_string(id("library_favourite_note"));
+   const std::string bound=name+": the moved learns and their readouts still bind their own parameters";
+   check(handleOf(*appearance,"LEARN RANDOM")==random&&handleOf(*appearance,"LEARN FAV")==favourite&&handleOf(*appearance,"Random MIDI")==randomNote&&handleOf(*appearance,"Favourite MIDI")==favouriteNote,bound.c_str());
+  };
+  checkLearns(skin,"MPC skin");
+  {const std::filesystem::path force=std::filesystem::path(argv[4]).parent_path()/"TUI - Force.json";
+   if(std::filesystem::exists(force)){nlohmann::json document;std::ifstream input(force);input>>document;checkLearns(document,"Force skin");}}
   // 0.0.3: WithName[] pins the caption the skin was built with, which kept the four
   // HOME macros reading "Macro 1..4" for every preset (user report).
   {std::vector<std::string> pinned;

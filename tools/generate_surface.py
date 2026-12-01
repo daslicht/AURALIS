@@ -860,7 +860,7 @@ def add_appearance(c):
     # GRAPHICS of the removed ADVANCED page. The theme block keeps the band under the
     # page header; the three controls fill the second row (ROW2) below their caption,
     # so nothing has to share a box with the skin buttons.
-    top=136;bw=full(250);bh=52;gap=full(16)
+    top=136;bw=full(240);bh=52;gap=full(16)
     c.append(label('SKIN THEME',(24,top,full(180),24),MUTED,18))
     c.append(nav_button('BLUE',24,top+30,bw,bh,'Theme Blue',color='osc'))
     c.append(nav_button('GOLD',24+bw+gap,top+30,bw,bh,'Theme Gold',color='osc'))
@@ -869,7 +869,11 @@ def add_appearance(c):
     # in the command row and read their notes in the header line. The theme keeps the left
     # column, the learns own the right one, and each note sits under the button that learns
     # it. Same parameters, same one-shot write: only the place on the screen changed.
-    mx=24+full(536);mw=full(200);mg=full(16)
+    # The right column follows the theme column instead of a fixed 536 px, and its two
+    # buttons share what is left up to the page edge, so a change to the theme buttons
+    # cannot silently collide the two blocks.
+    mx=24+2*bw+gap+full(40);mg=full(16);mw=(SCREEN_RIGHT-24-mx-mg)//2
+    assert mw>=full(150) and mx+2*mw+mg<=SCREEN_RIGHT-24,'the MIDI learn block leaves the page'
     c.append(label('MIDI LEARN',(mx,top,full(200),24),MUTED,18))
     c.append(nav_button('LEARN RANDOM',mx,top+30,mw,bh,'Random MIDI Learn',steady=True))
     c.append(nav_button('LEARN FAV',mx+mw+mg,top+30,mw,bh,'Favourite MIDI Learn',steady=True))
@@ -944,24 +948,24 @@ def add_library(c):
     # 0.3.45: the command row also carries INIT. The older buttons lose a little width
     # (never below the 64 px touch minimum) so the row still ends at 992, inside the
     # 976 px list width, and INIT sits after FAVS instead of under it.
-    for caption,param,w,x in [('DRIVES','Drives',104,24),('UP','Up Folder',104,136),('INSTALLED','Installed Banks',128,248)]:c.append(nav_button(caption,sx(x),108,full(w),52,param))
-    # Two learns and the favourites view used to end the command row; the learns are on
-    # APPEARANCE since 0.0.19, so FAVS follows the dice and the band before INIT and SAVE
-    # keeps the list commands apart from the preset actions.
+    # 0.0.20: with the two MIDI learns on APPEARANCE, the three name buttons take their
+    # 144 px, so PREV, NEXT, the dice, FAVS, INIT and SAVE keep their places and the row
+    # still ends at 992.
+    for caption,param,w,x in [('DRIVES','Drives',152,24),('UP','Up Folder',152,184),('INSTALLED','Installed Banks',176,344)]:c.append(nav_button(caption,sx(x),108,full(w),52,param))
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
     # row was full, so the wheel's page label is gone: the same page number already ends the
     # status line ("... Page 2/5"), and the buttons slide 72 px left to make room for SAVE.
-    c.append(nav_button('PREV',sx(384),108,full(80),52,'Previous Files'));c.append(nav_button('NEXT',sx(472),108,full(80),52,'Next Files'))
+    c.append(nav_button('PREV',sx(528),108,full(80),52,'Previous Files'));c.append(nav_button('NEXT',sx(616),108,full(80),52,'Next Files'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
     # installed sound has played once). It sits last in the command row, where a tap
     # cannot land on a drive or a bank by accident. 72 px wide: check_surface requires
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
-    c.extend(dice_button('Random preset',sx(560),108,full(72),52,'Random Preset'))
+    c.extend(dice_button('Random preset',sx(704),108,full(72),52,'Random Preset'))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
-    c.append(nav_button('FAVS',sx(640),108,full(64),52,'Favourites Only'))
+    c.append(nav_button('FAVS',sx(784),108,full(64),52,'Favourites Only'))
     # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
     # and curves). Same one-shot write as the dice.
     c.append(nav_button('INIT',sx(856),108,full(64),52,'Init Sound'))

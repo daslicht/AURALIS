@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.20
+
+- **The LIBRARY command row closes the hole the two learns left** (audit of 0.0.19): DRIVES, UP and INSTALLED take the freed width, so PREV, NEXT, the dice, FAVS, INIT and SAVE keep their places and the row still ends at 992. README names the APPEARANCE page for the learns and for the parameter browser.
+- The skin check now proves that the moved learns and their readouts still bind their own parameters, and runs it on the Force document as well as the MPC one; the MIDI learn block on APPEARANCE derives its position from the theme column instead of a fixed 536 px.
+
 ## 0.0.19
 
 - **The MIDI learns for the random preset and the favourite marker moved to the APPEARANCE page** (user request). `LEARN RANDOM` and `LEARN FAV` left the LIBRARY command row for the right of the skin theme block, and the note each one learned now reads under its own button instead of in the LIBRARY header line. The parameters, the one-shot write and the learned keys in `MidiLearn.json` are untouched: only the place on the screen changed. LIBRARY keeps DRIVES, UP, INSTALLED, PREV, NEXT, the dice, FAVS, INIT and SAVE; FAVS follows the dice, and the free band before INIT and SAVE separates the list commands from the preset actions.
