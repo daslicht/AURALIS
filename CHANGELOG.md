@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.6
+
+- **The LIBRARY page uses the full screen width** (user request). The six rows already reached the right edge on both screens, but the directory header line and the command row (DRIVES … SAVE) were written in MPC pixels and stopped at x = 992, so a Force left a 260 px band empty next to them. Both are now measured from the left margin and scaled with the screen; at 1000 px the layout is unchanged.
+
 ## 0.0.5
 
 - **The skin switch reaches the Force**: choosing BLUE on the Force left the gold skin drawn however often the plugin was reloaded (user report). The choice was copied only over `Plugin Skins/TUI.json`, while the Force draws `Plugin Skins/TUI - Force.json` — the deployed build carries no product macro, so the plugin took the MPC path. The chosen variant is now copied over both active skin files, which is what one folder shipped to either device needs, and a theme counts as active only when every shipped skin file holds it, so a half-switched folder is repaired at the next load.

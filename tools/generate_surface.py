@@ -821,11 +821,17 @@ def add_library(c):
     # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | action.
     # Rows offer OPEN for folders and banks. Sounds load when the wheel rests on them,
     # so they have no separate LOAD button. REFRESH is gone: DRIVES rescans.
-    c.append(label('Directory',(24,76,460,26),MUTED,18,value='storage_path_0'))
+    # 0.0.6 (user request): the LIBRARY page uses the full width of the screen. The rows
+    # already reached the right edge, but the header line and the command row were written
+    # in MPC pixels and stopped at x = 992, which left a 260 px band empty on the Force.
+    # Every position below is measured from the 24 px left margin and scaled with the
+    # screen; full() is the identity at 1000 px, so the MPC layout does not move.
+    def sx(v):return 24+full(v-24)
+    c.append(label('Directory',(24,76,full(460),26),MUTED,18,value='storage_path_0'))
     # Both learned MIDI notes read in the header line, where the page still has room on
     # both screens; it is the parameters' own display text, so nothing new is drawn.
-    c.append(label('Random MIDI',(490,76,240,26),MUTED,18,value='Random MIDI Note'))
-    c.append(label('Favourite MIDI',(736,76,260,26),MUTED,18,value='Favourite MIDI Note'))
+    c.append(label('Random MIDI',(sx(490),76,full(240),26),MUTED,18,value='Random MIDI Note'))
+    c.append(label('Favourite MIDI',(sx(736),76,full(260),26),MUTED,18,value='Favourite MIDI Note'))
     row_w=full(976);action_x=full(840);heart_x=full(768)
     # The six rows take the whole height of the section (user request: use the full display
     # height). Only the message line keeps its 26 px at the bottom edge, where the empty
@@ -858,7 +864,7 @@ def add_library(c):
             # The heart sits between the name and OPEN: 64 px wide is the touch minimum,
             # and OPEN keeps its full 156 px on both screens.
             *heart_button(f'Favourite row {row+1}',heart_x-24,by,64,52,f'Favourite Row {row+1}',f'library_favourite_state_{row}',focus=False),
-            conditional(nav_button('OPEN',action_x-24,by,156,52,f'Open Row {row+1}',focus=False),['IndexedEnabling/1/3/'+available]),
+            conditional(nav_button('OPEN',action_x-24,by,full(156),52,f'Open Row {row+1}',focus=False),['IndexedEnabling/1/3/'+available]),
         ]
         key=f'library-row-{row+1}'
         actions=[g.action('Mouse Down','Toggle Switch',handle(f'Row Select {row+1}'),''),
@@ -873,7 +879,7 @@ def add_library(c):
     # 0.3.45: the command row also carries INIT. The older buttons lose a little width
     # (never below the 64 px touch minimum) so the row still ends at 992, inside the
     # 976 px list width, and INIT sits after FAVS instead of under it.
-    for caption,param,w,x in [('DRIVES','Drives',104,24),('UP','Up Folder',104,136),('INSTALLED','Installed Banks',128,248)]:c.append(nav_button(caption,x,108,w,52,param))
+    for caption,param,w,x in [('DRIVES','Drives',104,24),('UP','Up Folder',104,136),('INSTALLED','Installed Banks',128,248)]:c.append(nav_button(caption,sx(x),108,full(w),52,param))
     # Two learns and the favourites view share the end of the command row, so the row is
     # tighter than it was: still every button over the 64 x 52 minimum, right edge 990.
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
@@ -881,29 +887,29 @@ def add_library(c):
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
     # row was full, so the wheel's page label is gone: the same page number already ends the
     # status line ("... Page 2/5"), and the buttons slide 72 px left to make room for SAVE.
-    c.append(nav_button('PREV',384,108,80,52,'Previous Files'));c.append(nav_button('NEXT',472,108,80,52,'Next Files'))
+    c.append(nav_button('PREV',sx(384),108,full(80),52,'Previous Files'));c.append(nav_button('NEXT',sx(472),108,full(80),52,'Next Files'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
     # installed sound has played once). It sits last in the command row, where a tap
     # cannot land on a drive or a bank by accident. 72 px wide: check_surface requires
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
-    c.extend(dice_button('Random preset',560,108,72,52,'Random Preset'))
+    c.extend(dice_button('Random preset',sx(560),108,full(72),52,'Random Preset'))
     # One-shot like the dice: the plugin arms the learn mode and returns the handle to
     # 0, so a second tap cancels and the button never looks switched on.
-    c.append(nav_button('LEARN',640,108,64,52,'Random MIDI Learn',steady=True))
-    c.append(nav_button('FAV',712,108,64,52,'Favourite MIDI Learn',steady=True))
+    c.append(nav_button('LEARN',sx(640),108,full(64),52,'Random MIDI Learn',steady=True))
+    c.append(nav_button('FAV',sx(712),108,full(64),52,'Favourite MIDI Learn',steady=True))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
-    c.append(nav_button('FAVS',784,108,64,52,'Favourites Only'))
+    c.append(nav_button('FAVS',sx(784),108,full(64),52,'Favourites Only'))
     # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
     # and curves). Same one-shot write as the dice.
-    c.append(nav_button('INIT',856,108,64,52,'Init Sound'))
+    c.append(nav_button('INIT',sx(856),108,full(64),52,'Init Sound'))
     # 0.3.54 (user request): SAVE writes the sound to Content/Presets/User as a .vital
     # file. One-shot like INIT, and steady so a momentary write never looks switched on.
-    c.append(nav_button('SAVE',928,108,64,52,'Save Preset',steady=True))
+    c.append(nav_button('SAVE',sx(928),108,full(64),52,'Save Preset',steady=True))
     # The heart in front of the message line says whether the LOADED preset carries a heart
     # (filled) or not (outline); the text moved right by its width.
     c.append(ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(24,status_y+2,26,22)))
-    for part in range(4):c.append(label('Browser status',(58+part*full(236),status_y,full(230),26),COLORS['mod'],18,value=f'storage_status_{part}'))  # one reading line, like HOME
+    for part in range(4):c.append(label('Browser status',(sx(58)+part*full(236),status_y,full(230),26),COLORS['mod'],18,value=f'storage_status_{part}'))  # one reading line, like HOME
 
 # ---- Serum-style modulation matrix and its two-step target picker ------------
 MATRIX_VIEW=next(i for i,v in enumerate(VIEWS) if v['chart']=='mxtable')
