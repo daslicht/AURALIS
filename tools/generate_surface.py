@@ -586,12 +586,36 @@ def draw_arrow(draw,cx,cy,radius,direction,ink):
     tip=cy+direction*length/2;neck=tip-direction*head
     draw.rectangle((cx-shaft/2,min(cy-direction*length/2,neck),cx+shaft/2,max(cy-direction*length/2,neck)),fill=ink)
     draw.polygon([(cx-head/2,neck),(cx+head/2,neck),(cx,tip)],fill=ink)
+def heart_points(cx,cy,size,steps=60):
+    # The curve every favourite marker in the plugin uses (16 sin^3 t wide,
+    # 13 cos t - 5 cos 2t - 2 cos 3t - cos 4t tall), scaled to `size` pixels and centred on
+    # (cx, cy). The row markers and the favourites button share it, so the symbol is the
+    # same everywhere it appears.
+    # 0.0.24: the curve's own centre is not the formula's zero (its top lobes reach further
+    # than an eyeballed guess), so it is measured from the sampled points and the shape is
+    # placed around it. Screen y grows downwards, hence the subtraction.
+    def lift(t):return 13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t)
+    angles=[2*math.pi*step/steps for step in range(steps)]
+    mid=(max(lift(t) for t in angles)+min(lift(t) for t in angles))/2
+    scale=size/34.0
+    return [(cx+16*math.sin(t)**3*scale,cy-(lift(t)-mid)*scale) for t in angles]
+def draw_heart(draw,cx,cy,size,ink):
+    # 0.0.24 (user request): the favourites filter wears the same pink heart as the rows.
+    draw.polygon(heart_points(cx,cy,size),fill=ink)
+def draw_folder(draw,cx,cy,size,ink):
+    # 0.0.24 (user request): UP steps out of the folder, so the button shows a folder - not
+    # an arrow. Tab on the left shoulder, body below it, one silhouette.
+    width=size*1.24;height=size*.86
+    left=cx-width/2;top=cy-height/2;tab=height*.3
+    draw.rounded_rectangle((left,top,left+width*.54,top+tab),radius=2,fill=ink)
+    draw.rounded_rectangle((left,top+tab*.6,left+width,top+height),radius=3,fill=ink)
 def nav_images(text,w,h,color='osc',font_size=22,icon=None):
     # Native-sized caption assets; no text widget ever covers a button. Returns the file
     # stem, so a caller can build more looks from the same two state images. icon='gear'
     # draws the cog instead of the caption (the text still names the entry and the tab);
-    # icon='up'/'down' draws the arrow that PREV and NEXT stand for.
-    assert icon in (None,'gear','up','down'),icon
+    # icon='up'/'down' draws the arrow that PREV and NEXT stand for, 'heart' the favourites
+    # filter and 'folder' the step out of the current folder.
+    assert icon in (None,'gear','up','down','heart','folder'),icon
     # 0.0.17 (audit): an icon-less caption keeps the name it had before the icon existed,
     # so adding the cog did not rename every button asset and double the skin folder.
     key=hashlib.sha256((f'{text}:{w}:{h}:{color}'+(f':{icon}' if icon else '')).encode()).hexdigest()[:16]
@@ -604,6 +628,10 @@ def nav_images(text,w,h,color='osc',font_size=22,icon=None):
             draw_gear(d,w/2,h/2,min(w,h)/2-8,(237,240,247,255))
         elif icon in ('up','down'):
             draw_arrow(d,w/2,h/2,min(w,h)/2-8,-1 if icon=='up' else 1,(237,240,247,255))
+        elif icon=='heart':
+            draw_heart(d,w/2,h/2,min(w,h)-12,'#ff6f8a')
+        elif icon=='folder':
+            draw_folder(d,w/2,h/2,min(w,h)-14,(237,240,247,255))
         else:
             size=font_size;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
             while d.textlength(caption,font=font)>w-12 and size>13:size-=1;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
@@ -698,10 +726,7 @@ def heart_tile(w,h,filled):
     tile=Image.new('RGBA',(w,h),'#222531');d=ImageDraw.Draw(tile)
     d.rectangle((0,0,w-1,h-1),outline='#'+LINE[2:],width=1)
     ink='#ff6f8a' if filled else '#'+MUTED[2:]
-    scale=(min(w,h)-18)/34.0;cx=w/2;cy=h/2-1;points=[]
-    for step in range(60):
-        t=2*math.pi*step/60
-        points.append((cx+16*math.sin(t)**3*scale,cy-(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))*scale))
+    points=heart_points(w/2,h/2,min(w,h)-18)
     if filled:d.polygon(points,fill=ink)
     else:d.line(points+[points[0]],fill=ink,width=3,joint='curve')
     return tile
@@ -968,7 +993,10 @@ def add_library(c):
     # minimum and the row ends at 992, inside the 976 px list width.
     # 0.0.22 (user request): INSTALLED is gone, and the remaining buttons take the width
     # it left, so the row still ends at 992 and no hole appears where it stood.
-    for caption,param,w,x in [('DRIVES','Drives',176,24),('UP','Up Folder',160,208)]:c.append(nav_button(caption,sx(x),108,full(w),52,param))
+    # 0.0.24 (user request): UP shows a folder instead of the word; a folder already says
+    # what the button opens, so it needs no arrow.
+    c.append(nav_button('DRIVES',sx(24),108,full(176),52,'Drives'))
+    c.append(nav_button('UP',sx(208),108,full(160),52,'Up Folder',icon='folder'))
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
@@ -985,7 +1013,8 @@ def add_library(c):
     # shows the flash, then the blank button on top that takes the tap.
     c.extend(dice_button('Random preset',sx(600),108,full(88),52,'Random Preset'))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
-    c.append(nav_button('FAVS',sx(696),108,full(88),52,'Favourites Only'))
+    # 0.0.24 (user request): the favourites filter wears the same heart as the rows.
+    c.append(nav_button('FAVS',sx(696),108,full(88),52,'Favourites Only',icon='heart'))
     # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
     # and curves). Same one-shot write as the dice.
     c.append(nav_button('INIT',sx(792),108,full(96),52,'Init Sound'))

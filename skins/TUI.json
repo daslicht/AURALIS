@@ -8736,7 +8736,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -8761,7 +8761,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -9950,7 +9950,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -9975,7 +9975,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -13432,8 +13432,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "gold-nav-d035d812229aa63a-on.png",
-                    "offImage": "gold-nav-d035d812229aa63a-off.png",
+                    "onImage": "gold-nav-fe3a5edd18f59966-on.png",
+                    "offImage": "gold-nav-fe3a5edd18f59966-off.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 1,
                     "handleName": "BoundhandleName",
@@ -13602,8 +13602,8 @@
                   "type": "Button",
                   "data": {
                     "version": 2,
-                    "onImage": "gold-nav-7850015ca467643e-on.png",
-                    "offImage": "gold-nav-7850015ca467643e-off.png",
+                    "onImage": "gold-nav-65938c3be4e82e0e-on.png",
+                    "offImage": "gold-nav-65938c3be4e82e0e-off.png",
                     "buttonId": 1,
                     "numButtonsInGroup": 1,
                     "handleName": "BoundhandleName",
@@ -39938,7 +39938,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -39963,7 +39963,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -41146,7 +41146,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -41171,7 +41171,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -42354,7 +42354,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -42379,7 +42379,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -43368,7 +43368,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -43393,7 +43393,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -52715,7 +52715,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -52740,7 +52740,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -53647,7 +53647,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -53672,7 +53672,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -54855,7 +54855,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -54880,7 +54880,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -55856,7 +55856,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -55881,7 +55881,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -57350,7 +57350,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -57375,7 +57375,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -58338,7 +58338,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -58363,7 +58363,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -59653,7 +59653,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -59678,7 +59678,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -61765,7 +61765,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -61790,7 +61790,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -62856,7 +62856,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -62881,7 +62881,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -64097,7 +64097,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -64122,7 +64122,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -84799,7 +84799,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -84824,7 +84824,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -85584,7 +85584,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -85609,7 +85609,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -85899,7 +85899,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -85924,7 +85924,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -93247,7 +93247,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -93272,7 +93272,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -94425,7 +94425,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -94450,7 +94450,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -111652,7 +111652,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -111677,7 +111677,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },
@@ -112616,7 +112616,7 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
-                  "name": "AURALIS 0.0.23",
+                  "name": "AURALIS 0.0.24",
                   "type": "Label",
                   "data": {
                     "version": 1,
@@ -112641,7 +112641,7 @@
                   "map": [
                     {
                       "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.23]/Parameter 0"
+                      "value": "WithName[AURALIS 0.0.24]/Parameter 0"
                     }
                   ]
                 },

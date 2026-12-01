@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.24
+
+- **UP and FAVS are icons** (user request): the favourites filter wears the same pink heart the rows carry, and UP wears a folder — no up arrow, because the button already names a folder. Entry names, touch targets and the `Up Folder` / `Favourites Only` parameters are unchanged, and the checks now bind all four icon buttons (PREV, NEXT, UP, FAVS) on both layouts. Every favourite marker and the button now share one heart curve, so the symbol cannot drift.
+
 ## 0.0.23
 
 - **PREV and NEXT are arrows** (user request): the two browser steps on LIBRARY show an up arrow for the previous bank and a down arrow for the next one instead of their captions, drawn in the same frame and ink as the dice and the other buttons. The entry names, the touch targets and the `Previous Files` / `Next Files` commands are unchanged, and the checks now bind both steps so a rename cannot slip through.
