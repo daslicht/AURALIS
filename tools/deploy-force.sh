@@ -192,13 +192,14 @@ if [ "$reboot" = yes ]; then
     down=0
     while $SSH "true" 2>/dev/null; do
         if [ "$down" -ge 90 ]; then
-            echo "WARN: the Force never dropped the connection; the reboot did not take effect" >&2
-            break
+            echo "FAIL: the Force never dropped the connection - the reboot did not happen" >&2
+            echo "      the payload is deployed; restart the Force by hand (power-cycle it)" >&2
+            exit 1
         fi
         sleep 3
         down=$((down + 3))
     done
-    [ "$down" -ge 90 ] || echo "device went down after ${down}s"
+    echo "device went down after ${down}s"
     # A deployment is only done when the device is back with this payload. A warm reboot
     # left the USB drive unpresented twice; the Force then had no plugin while the script
     # had already printed success.

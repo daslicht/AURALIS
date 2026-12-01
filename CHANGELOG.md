@@ -3,7 +3,7 @@
 ## 0.0.23
 
 - **PREV and NEXT are arrows** (user request): the two browser steps on LIBRARY show an up arrow for the previous bank and a down arrow for the next one instead of their captions, drawn in the same frame and ink as the dice and the other buttons. The entry names, the touch targets and the `Previous Files` / `Next Files` commands are unchanged, and the checks now bind both steps so a rename cannot slip through.
-- `tools/deploy-force.sh` proves its own work: after the swap it compares every shipped file (both binaries, `plugin.json`, `version.xml`, all skins) with the build and fails on a single difference, `--verify` runs that comparison alone, and `--reboot` waits for the device to come back with the plugin folder and compares again. A warm reboot that left the external drive unpresented used to pass as success.
+- Deploy tooling only, nothing on the Force changes: `tools/deploy-force.sh` proves its own work. After the swap it compares every shipped file (both binaries, `plugin.json`, `version.xml`, all skins) with the build and fails on a single difference, `--verify` runs that comparison alone, and `--reboot` waits for the device to actually drop, to come back with the plugin folder and to match again; a reboot that never happened is a failure, not a warning. A warm reboot that left the external drive unpresented used to pass as success.
 
 ## 0.0.22
 
