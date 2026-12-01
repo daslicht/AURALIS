@@ -51,6 +51,13 @@ if [ "$verify_only" = no ]; then
         echo "FAIL: $stale is newer than the built binary - run the SDK build first" >&2
         exit 1
     fi
+    # The same trap one file over: an edited generator with the old skins in build/ would
+    # ship the previous surface under the new version and the payload comparison would agree.
+    stale=$(find tools/generate_surface.py tools/generate_skin_variants.py -newer skins/TUI.json -print 2>/dev/null | head -n 1)
+    if [ -n "$stale" ]; then
+        echo "FAIL: $stale is newer than the generated skins - regenerate before deploying" >&2
+        exit 1
+    fi
 fi
 
 SSH="ssh -i $KEY -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -o PasswordAuthentication=no -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=10 root@$HOST"
@@ -180,39 +187,42 @@ compare_payload || exit 1
 
 if [ "$reboot" = yes ]; then
     echo "== reboot =="
+    # The clock is the proof: a plugin folder found a moment after the request is the boot
+    # that was already running, and a dropped connection can be a Wi-Fi hiccup. Only a
+    # smaller /proc/uptime afterwards means the Force really restarted.
+    before=$($SSH "cut -d. -f1 /proc/uptime" 2>/dev/null | tr -d ' ')
+    case $before in
+        ''|*[!0-9]*)
+            echo "FAIL: cannot read the device clock - no reboot attempted" >&2
+            echo "      the payload is deployed; restart the Force by hand" >&2
+            exit 1 ;;
+    esac
     # 0.0.21: the pause after sync is for the USB bridge, not for the Force. Several
     # deploy-sync-reboot cycles in a row once left the external drive une numerated after
     # the reboot even though the plugin folder on it was complete.
     $SSH "sync; sleep 3; reboot" 2>/dev/null || true
-    echo "reboot sent"
-    # The connection keeps answering for a moment after the request, so "reachable" alone
-    # confirms nothing: a plugin folder found 15 s after "reboot sent" may be the old boot.
-    # Wait for the link to drop, then for it to come back with the plugin folder - which is
-    # the only proof that the drive is mounted again after the restart.
-    down=0
-    while $SSH "true" 2>/dev/null; do
-        if [ "$down" -ge 90 ]; then
-            echo "FAIL: the Force never dropped the connection - the reboot did not happen" >&2
-            echo "      the payload is deployed; restart the Force by hand (power-cycle it)" >&2
-            exit 1
-        fi
-        sleep 3
-        down=$((down + 3))
-    done
-    echo "device went down after ${down}s"
-    # A deployment is only done when the device is back with this payload. A warm reboot
-    # left the USB drive unpresented twice; the Force then had no plugin while the script
-    # had already printed success.
+    echo "reboot sent (the boot was ${before}s old)"
+    # A deployment is only done when the device is back on a fresh boot with this payload.
+    # A warm reboot left the USB drive unpresented twice; the Force then had no plugin
+    # while the script had already printed success.
     waited=0
-    while ! $SSH "test -f $(q "$PLUGINS/$NAME/plugin.json")" 2>/dev/null; do
+    while :; do
+        now=$($SSH "cut -d. -f1 /proc/uptime" 2>/dev/null | tr -d ' ')
+        case $now in
+            ''|*[!0-9]*) fresh=no ;;
+            *) if [ "$now" -lt "$before" ]; then fresh=yes; else fresh=no; fi ;;
+        esac
+        if [ "$fresh" = yes ] && $SSH "test -f $(q "$PLUGINS/$NAME/plugin.json")" 2>/dev/null; then
+            break
+        fi
         if [ "$waited" -ge 240 ]; then
-            echo "FAIL: the Force did not come back with the plugin folder within 240 s" >&2
+            echo "FAIL: no fresh boot with the plugin folder within 240 s" >&2
             echo "      re-seat the external drive or power-cycle the Force, then run: $0" >&2
             exit 1
         fi
         sleep 5
         waited=$((waited + 5))
     done
-    echo "== device back after ${waited}s, verifying again =="
+    echo "== device back after ${waited}s, boot ${now}s old, verifying again =="
     compare_payload || exit 1
 fi
