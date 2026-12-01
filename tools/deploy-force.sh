@@ -36,13 +36,22 @@ for arg in "$@"; do
         --reboot) reboot=yes ;;
         --verify) verify_only=yes ;;
         --dry-run) dry=yes ;;
-        -h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) awk 'NR>1 && /^#/ {sub(/^# ?/,""); print; next} NR>1 {exit}' "$0"; exit 0 ;;
         *) echo "unknown option: $arg" >&2; exit 2 ;;
     esac
 done
 
 [ -f "$SRC/plugin.json" ] || { echo "no build at $SRC - run the SDK build first" >&2; exit 1; }
 [ -f "$SRC/VST/vitaleon-arm32.so" ] || { echo "no arm32 binary in $SRC/VST" >&2; exit 1; }
+# 0.0.23 (audit): an edited source file with a stale binary would ship the old plugin
+# under the new version, and the payload comparison would still be green.
+if [ "$verify_only" = no ]; then
+    stale=$(find src -type f -newer "$SRC/VST/vitaleon-arm32.so" -print 2>/dev/null | head -n 1)
+    if [ -n "$stale" ]; then
+        echo "FAIL: $stale is newer than the built binary - run the SDK build first" >&2
+        exit 1
+    fi
+fi
 
 SSH="ssh -i $KEY -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -o PasswordAuthentication=no -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=10 root@$HOST"
 q() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
@@ -51,25 +60,50 @@ q() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
 # A directory swap can hide a truncated upload or a bad write on a removable
 # drive: the plugin then starts with a missing skin image or a stale binary, and
 # the script would still have printed "installed". Every shipped file is hashed
-# here, four thousand of them in a few seconds, and the run fails on a single
+# here, a few thousand of them in a few seconds, and the run fails on a single
 # difference instead of leaving two md5 lines for someone to compare by eye.
-# Content/ is user data and is not part of the build, so it is not compared.
+# One list feeds both sides, so a new folder cannot be hashed locally and
+# forgotten on the device; Content/ is user data and is not part of the build, so
+# it is not compared. Finder metadata is skipped on both sides: tar never ships
+# it, and a stray .DS_Store would otherwise fail every later run.
+PAYLOAD='plugin.json|version.xml|VST|Plugin Skins'
 payload_manifest() {
-    python3 - "$SRC" <<'PY'
+    python3 - "$SRC" "$PAYLOAD" <<'PY'
 import hashlib, pathlib, sys
 root = pathlib.Path(sys.argv[1])
-files = [root / 'plugin.json', root / 'version.xml']
-for part in ('VST', 'Plugin Skins'):
-    files += sorted((root / part).rglob('*'))
-rows = [(str(p.relative_to(root)), hashlib.md5(p.read_bytes()).hexdigest()) for p in files if p.is_file()]
+files = []
+for part in sys.argv[2].split('|'):
+    path = root / part
+    files += [path] if path.is_file() else sorted(path.rglob('*'))
+rows = [(str(p.relative_to(root)), hashlib.md5(p.read_bytes()).hexdigest())
+        for p in files
+        if p.is_file() and p.name != '.DS_Store' and not p.name.startswith('._')]
 for name, digest in sorted(rows):
     print(f'{digest}  {name}')
 PY
 }
+payload_find_args() {
+    old_ifs=$IFS
+    IFS='|'
+    for part in $PAYLOAD; do printf '%s ' "$(q "$part")"; done
+    IFS=$old_ifs
+}
 installed_manifest() {
-    $SSH "cd $(q "$PLUGINS/$NAME") && find plugin.json version.xml VST $(q 'Plugin Skins') -type f -exec md5sum {} + | sort -k 2"
+    $SSH "cd $(q "$PLUGINS/$NAME") && find $(payload_find_args) -type f ! -name '.DS_Store' ! -name '._*' -exec md5sum {} + | sort -k 2"
 }
 compare_payload() {
+    # Name the two states that used to surface as "the files differ": an unreachable
+    # Force and a drive that is not mounted.
+    if ! $SSH true 2>/dev/null; then
+        echo "FAIL: the Force is not answering at $HOST" >&2
+        echo "      ssh -i $KEY root@$HOST" >&2
+        return 1
+    fi
+    if ! $SSH "test -d $(q "$PLUGINS/$NAME")" 2>/dev/null; then
+        echo "FAIL: no plugin folder on the device: $PLUGINS/$NAME" >&2
+        echo "      is the external drive mounted? (ls /media on the Force)" >&2
+        return 1
+    fi
     payload_manifest > /tmp/auralis-payload-local.txt
     installed_manifest > /tmp/auralis-payload-device.txt
     if ! diff -u /tmp/auralis-payload-local.txt /tmp/auralis-payload-device.txt > /tmp/auralis-payload.diff; then
@@ -83,7 +117,15 @@ compare_payload() {
 
 echo "== target =="
 $SSH "grep -m1 '\"version\"' $(q "$PLUGINS/$NAME/plugin.json") 2>/dev/null || echo '(not installed yet)'
-echo \"Content files on device: \$(find $(q "$PLUGINS/$NAME/Content") -type f 2>/dev/null | wc -l)\""
+echo \"Content files on device: \$(find $(q "$PLUGINS/$NAME/Content") -type f 2>/dev/null | wc -l)\"" 2>/dev/null || echo "(the Force is not answering at $HOST)"
+
+# Stop before touching anything when the box is unreachable. --verify reports it from
+# compare_payload instead, with the same two lines.
+if [ "$verify_only" = no ] && [ "$dry" = no ] && ! $SSH true 2>/dev/null; then
+    echo "FAIL: the Force is not answering at $HOST" >&2
+    echo "      ssh -i $KEY root@$HOST" >&2
+    exit 1
+fi
 
 if [ "$dry" = yes ]; then
     echo "== would upload =="
