@@ -97,6 +97,16 @@ inline void Vitaleon::saveVitalPreset(const std::string& folder){
     const std::string name=vitalPresetFileName(loaded);
     writeVitalPreset(folder+"/"+name,loaded,"User/"+name);
 }
+// The whole status line is four parts of 28 characters, and the page suffix sits behind it:
+// a long file name keeps its head and its extension, elided in the middle like a row label.
+inline std::string presetStatusName(const std::string& name){
+    constexpr size_t kMax=48,kHead=30,kTail=15;
+    if(name.size()<=kMax)return name;
+    size_t head=kHead,tail=name.size()-kTail;
+    while(head>0&&(uint8_t(name[head])&0xc0)==0x80)--head;
+    while(tail<name.size()&&(uint8_t(name[tail])&0xc0)==0x80)++tail;
+    return name.substr(0,head)+"..."+name.substr(tail);
+}
 inline void Vitaleon::writeVitalPreset(const std::string& path,const std::string& loaded,const std::string& displayTarget){
     const std::string name=std::filesystem::path(path).filename().string();
     std::string text;
@@ -121,7 +131,7 @@ inline void Vitaleon::writeVitalPreset(const std::string& path,const std::string
         {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Save failed: "+name+" was not written.";}
         setLoadStatus(2);return;
     }
-    {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Saved: "+displayTarget;}
+    {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Saved: "+presetStatusName(displayTarget);}
     setLoadStatus(0);
     // Only the listing that already shows this folder is revealed again, so the saved file
     // is the row the frame stands on: a save must not move the list the user is working in.

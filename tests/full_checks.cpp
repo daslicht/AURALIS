@@ -254,13 +254,18 @@ int main(int argc,char** argv){
     synth->set(id("storage_command_3"),1);settle();
     check(synth->displayText(id("storage_page")).rfind("1 / ",0)==0,"the save test pages away from the preset it loaded");
     synth->set(id("library_save"),1);
-    for(int i=0;i<600&&synth->testBrowserStatus().rfind("Saved: ",0)!=0;++i)settle();
+    // Wait for the message AND the refresh it queues: the save thread publishes the text
+    // before it queues the job, so the page alone decides when the reveal has landed.
+    const std::string expectedPage=std::to_string(at/6+1)+" / ";
+    for(int i=0;i<600;++i){settle();std::this_thread::sleep_for(std::chrono::milliseconds(1));if(synth->testBrowserStatus().rfind("Saved: ",0)==0&&synth->displayText(id("storage_page")).rfind(expectedPage,0)==0)break;}
     std::string drawn;for(int i=0;i<4;++i)drawn+=synth->displayText(id("storage_status_"+std::to_string(i)));
     check(drawn.rfind("Saved: "+target,0)==0,"the page draws SAVE's confirmation with the file name it wrote");
-    check(synth->displayText(id("storage_page")).rfind(std::to_string(at/6+1)+" / ",0)==0,"the list refresh stays on the page of the saved preset");
+    check(synth->displayText(id("storage_page")).rfind(expectedPage,0)==0,"the list refresh stays on the page of the saved preset");
     {std::ofstream output(folder+"/"+target,std::ios::binary);output<<original;}
     synth->testRefreshBrowser();settle();
     check(synth->testBrowserStatus()=="Saved: "+target,"a later list refresh keeps the save message");
+    const std::string longName=std::string(80,'A')+".vital";const std::string shortened=presetStatusName(longName);
+    check(shortened.size()<=48&&shortened.rfind(".vital")!=std::string::npos,"a long preset name keeps its extension and fits the status line");
    }
   }
   synth->testImport(ramps);}
