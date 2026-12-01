@@ -8736,7 +8736,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -8761,7 +8761,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -9950,7 +9950,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -9975,7 +9975,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -11249,7 +11249,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "fav-row-976x58.png",
+                                        "image": "fav-row-976x63.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -11270,7 +11270,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 976 58"
+                                    "bounds": "0 0 976 63"
                                 }
                             },
                             {
@@ -11295,7 +11295,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 57 976 1"
+                                    "bounds": "0 62 976 1"
                                 }
                             },
                             {
@@ -11337,7 +11337,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 11 96 30"
+                                    "bounds": "0 14 96 30"
                                 }
                             },
                             {
@@ -11379,7 +11379,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "100 6 616 44"
+                                    "bounds": "100 9 616 44"
                                 }
                             },
                             {
@@ -11451,7 +11451,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -11485,7 +11485,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -11519,7 +11519,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "740 2 156 52",
+                                    "bounds": "740 5 156 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/1/3/Parameter 1816"
                                     ]
@@ -11574,7 +11574,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "fav-row-976x58.png",
+                                        "image": "fav-row-976x63.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -11595,7 +11595,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 976 58"
+                                    "bounds": "0 0 976 63"
                                 }
                             },
                             {
@@ -11620,7 +11620,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 57 976 1"
+                                    "bounds": "0 62 976 1"
                                 }
                             },
                             {
@@ -11662,7 +11662,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 11 96 30"
+                                    "bounds": "0 14 96 30"
                                 }
                             },
                             {
@@ -11704,7 +11704,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "100 6 616 44"
+                                    "bounds": "100 9 616 44"
                                 }
                             },
                             {
@@ -11776,7 +11776,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -11810,7 +11810,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -11844,7 +11844,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "740 2 156 52",
+                                    "bounds": "740 5 156 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/1/3/Parameter 1817"
                                     ]
@@ -11899,7 +11899,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "fav-row-976x58.png",
+                                        "image": "fav-row-976x63.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -11920,7 +11920,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 976 58"
+                                    "bounds": "0 0 976 63"
                                 }
                             },
                             {
@@ -11945,7 +11945,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 57 976 1"
+                                    "bounds": "0 62 976 1"
                                 }
                             },
                             {
@@ -11987,7 +11987,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 11 96 30"
+                                    "bounds": "0 14 96 30"
                                 }
                             },
                             {
@@ -12029,7 +12029,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "100 6 616 44"
+                                    "bounds": "100 9 616 44"
                                 }
                             },
                             {
@@ -12101,7 +12101,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -12135,7 +12135,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -12169,7 +12169,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "740 2 156 52",
+                                    "bounds": "740 5 156 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/1/3/Parameter 1818"
                                     ]
@@ -12224,7 +12224,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "fav-row-976x58.png",
+                                        "image": "fav-row-976x63.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -12245,7 +12245,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 976 58"
+                                    "bounds": "0 0 976 63"
                                 }
                             },
                             {
@@ -12270,7 +12270,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 57 976 1"
+                                    "bounds": "0 62 976 1"
                                 }
                             },
                             {
@@ -12312,7 +12312,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 11 96 30"
+                                    "bounds": "0 14 96 30"
                                 }
                             },
                             {
@@ -12354,7 +12354,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "100 6 616 44"
+                                    "bounds": "100 9 616 44"
                                 }
                             },
                             {
@@ -12426,7 +12426,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -12460,7 +12460,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -12494,7 +12494,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "740 2 156 52",
+                                    "bounds": "740 5 156 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/1/3/Parameter 1819"
                                     ]
@@ -12549,7 +12549,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "fav-row-976x58.png",
+                                        "image": "fav-row-976x63.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -12570,7 +12570,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 976 58"
+                                    "bounds": "0 0 976 63"
                                 }
                             },
                             {
@@ -12595,7 +12595,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 57 976 1"
+                                    "bounds": "0 62 976 1"
                                 }
                             },
                             {
@@ -12637,7 +12637,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 11 96 30"
+                                    "bounds": "0 14 96 30"
                                 }
                             },
                             {
@@ -12679,7 +12679,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "100 6 616 44"
+                                    "bounds": "100 9 616 44"
                                 }
                             },
                             {
@@ -12751,7 +12751,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -12785,7 +12785,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -12819,7 +12819,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "740 2 156 52",
+                                    "bounds": "740 5 156 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/1/3/Parameter 1820"
                                     ]
@@ -12874,7 +12874,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "fav-row-976x58.png",
+                                        "image": "fav-row-976x63.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -12895,7 +12895,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 976 58"
+                                    "bounds": "0 0 976 63"
                                 }
                             },
                             {
@@ -12920,7 +12920,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 57 976 1"
+                                    "bounds": "0 62 976 1"
                                 }
                             },
                             {
@@ -12962,7 +12962,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 11 96 30"
+                                    "bounds": "0 14 96 30"
                                 }
                             },
                             {
@@ -13004,7 +13004,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "100 6 616 44"
+                                    "bounds": "100 9 616 44"
                                 }
                             },
                             {
@@ -13076,7 +13076,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -13110,7 +13110,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "904 2 64 52"
+                                    "bounds": "904 5 64 52"
                                 }
                             },
                             {
@@ -13144,7 +13144,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "740 2 156 52",
+                                    "bounds": "740 5 156 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/1/3/Parameter 1821"
                                     ]
@@ -13178,48 +13178,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Directory",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 18.0
-                                            },
-                                            "colour": "ffa0a7b7",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Value",
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "Parameter 1806"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "24 12 460 26"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "Library row 1",
                                     "type": "library-row-1",
                                     "data": {
@@ -13242,7 +13200,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 109 976 58"
+                                    "bounds": "24 77 976 63"
                                 }
                             },
                             {
@@ -13271,7 +13229,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 168 976 58"
+                                    "bounds": "24 141 976 63"
                                 }
                             },
                             {
@@ -13300,7 +13258,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 227 976 58"
+                                    "bounds": "24 205 976 63"
                                 }
                             },
                             {
@@ -13329,7 +13287,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 286 976 58"
+                                    "bounds": "24 269 976 63"
                                 }
                             },
                             {
@@ -13358,7 +13316,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 345 976 58"
+                                    "bounds": "24 333 976 63"
                                 }
                             },
                             {
@@ -13387,7 +13345,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 404 976 58"
+                                    "bounds": "24 397 976 63"
                                 }
                             },
                             {
@@ -13421,7 +13379,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 44 176 52"
+                                    "bounds": "24 12 176 52"
                                 }
                             },
                             {
@@ -13455,7 +13413,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "208 44 160 52"
+                                    "bounds": "208 12 160 52"
                                 }
                             },
                             {
@@ -13489,7 +13447,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "376 44 104 52"
+                                    "bounds": "376 12 104 52"
                                 }
                             },
                             {
@@ -13523,7 +13481,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "488 44 104 52"
+                                    "bounds": "488 12 104 52"
                                 }
                             },
                             {
@@ -13557,7 +13515,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "600 44 88 52"
+                                    "bounds": "600 12 88 52"
                                 }
                             },
                             {
@@ -13591,7 +13549,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "600 44 88 52"
+                                    "bounds": "600 12 88 52"
                                 }
                             },
                             {
@@ -13625,7 +13583,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "696 44 88 52"
+                                    "bounds": "696 12 88 52"
                                 }
                             },
                             {
@@ -13659,7 +13617,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "792 44 96 52"
+                                    "bounds": "792 12 96 52"
                                 }
                             },
                             {
@@ -13693,7 +13651,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "896 44 96 52"
+                                    "bounds": "896 12 96 52"
                                 }
                             },
                             {
@@ -13727,7 +13685,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "896 44 96 52"
+                                    "bounds": "896 12 96 52"
                                 }
                             },
                             {
@@ -13768,7 +13726,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Browser status",
+                                    "name": "Library path",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -13780,7 +13738,7 @@
                                                 "style": "Regular",
                                                 "height": 18.0
                                             },
-                                            "colour": "fff6bf66",
+                                            "colour": "ffa0a7b7",
                                             "justification": "left verticallyCentred",
                                             "case": "Original"
                                         },
@@ -13793,7 +13751,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 1809"
+                                            "value": "Parameter 1806"
                                         }
                                     ]
                                 },
@@ -13803,14 +13761,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "58 470 230 26"
+                                    "bounds": "58 470 300 26"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Browser status",
+                                    "name": "Loaded preset",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -13820,9 +13778,9 @@
                                                 "version": 1,
                                                 "name": "Roboto",
                                                 "style": "Regular",
-                                                "height": 18.0
+                                                "height": 20.0
                                             },
-                                            "colour": "fff6bf66",
+                                            "colour": "ff64d9ba",
                                             "justification": "left verticallyCentred",
                                             "case": "Original"
                                         },
@@ -13835,7 +13793,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 1810"
+                                            "value": "Parameter 1771"
                                         }
                                     ]
                                 },
@@ -13845,14 +13803,14 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "294 470 230 26"
+                                    "bounds": "366 470 300 26"
                                 }
                             },
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Browser status",
+                                    "name": "Loaded preset 2",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -13862,9 +13820,9 @@
                                                 "version": 1,
                                                 "name": "Roboto",
                                                 "style": "Regular",
-                                                "height": 18.0
+                                                "height": 20.0
                                             },
-                                            "colour": "fff6bf66",
+                                            "colour": "ff64d9ba",
                                             "justification": "left verticallyCentred",
                                             "case": "Original"
                                         },
@@ -13877,7 +13835,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 1811"
+                                            "value": "Parameter 1772"
                                         }
                                     ]
                                 },
@@ -13887,49 +13845,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "530 470 230 26"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "Browser status",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 18.0
-                                            },
-                                            "colour": "fff6bf66",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Value",
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "Parameter 1812"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "766 470 230 26"
+                                    "bounds": "674 470 300 26"
                                 }
                             }
                         ]
@@ -39938,7 +39854,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -39963,7 +39879,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -41146,7 +41062,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -41171,7 +41087,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -42354,7 +42270,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -42379,7 +42295,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -43368,7 +43284,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -43393,7 +43309,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -52715,7 +52631,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -52740,7 +52656,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -53647,7 +53563,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -53672,7 +53588,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -54855,7 +54771,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -54880,7 +54796,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -55856,7 +55772,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -55881,7 +55797,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -57350,7 +57266,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -57375,7 +57291,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -58338,7 +58254,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -58363,7 +58279,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -59653,7 +59569,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -59678,7 +59594,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -61765,7 +61681,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -61790,7 +61706,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -62856,7 +62772,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -62881,7 +62797,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -64097,7 +64013,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -64122,7 +64038,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -84799,7 +84715,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -84824,7 +84740,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -85584,7 +85500,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -85609,7 +85525,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -85899,7 +85815,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -85924,7 +85840,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -93247,7 +93163,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -93272,7 +93188,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -94425,7 +94341,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -94450,7 +94366,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -111652,7 +111568,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -111677,7 +111593,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },
@@ -112616,7 +112532,7 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "AURALIS 0.0.24",
+                                    "name": "AURALIS 0.0.25",
                                     "type": "Label",
                                     "data": {
                                         "version": 1,
@@ -112641,7 +112557,7 @@
                                     "map": [
                                         {
                                             "key": "BoundhandleName",
-                                            "value": "WithName[AURALIS 0.0.24]/Parameter 0"
+                                            "value": "WithName[AURALIS 0.0.25]/Parameter 0"
                                         }
                                     ]
                                 },

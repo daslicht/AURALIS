@@ -747,6 +747,12 @@ int main(int argc,char** argv){
       for(auto member=node.begin();member!=node.end();++member)visit(member.value());return;}
      if(node.is_array())for(const auto& item:node)visit(item);};
     visit(page);return found;};
+   // 0.0.25 (user request): the place line left the top of the page, the bottom line shows the
+   // path and the loaded preset, and the browser's own messages are no longer drawn.
+   const std::string bottom=name+": the LIBRARY bottom line shows the place and the loaded preset";
+   check(library!=nullptr&&!skinHasComponent(*library,"Directory")&&handleOf(*library,"Library path")=="Parameter "+std::to_string(id("storage_path_0"))&&handleOf(*library,"Loaded preset")=="Parameter "+std::to_string(id("library_loaded_0"))&&handleOf(*library,"Loaded preset 2")=="Parameter "+std::to_string(id("library_loaded_1")),bottom.c_str());
+   const std::string quiet=name+": the browser messages have no label on LIBRARY";
+   check(library!=nullptr&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_0")))&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_1")))&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_2")))&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_3"))),quiet.c_str());
    const std::string glyphs=name+": the four LIBRARY icons draw icon assets";
    check(library!=nullptr&&imageOf(*library,"PREV").find("nav-icon-")!=std::string::npos&&imageOf(*library,"NEXT").find("nav-icon-")!=std::string::npos&&imageOf(*library,"UP").find("nav-icon-")!=std::string::npos&&imageOf(*library,"FAVS").find("nav-icon-")!=std::string::npos,glyphs.c_str());
    if(appearance==nullptr)return;

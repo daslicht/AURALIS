@@ -957,7 +957,9 @@ def add_library(c):
     # Every position below is measured from the 24 px left margin and scaled with the
     # screen; full() is the identity at 1000 px, so the MPC layout does not move.
     def sx(v):return 24+full(v-24)
-    c.append(label('Directory',(24,76,full(460),26),MUTED,18,value='storage_path_0'))
+    # 0.0.25 (user request): the place line above the list is gone -- the path now reads at the
+    # bottom, in front of the loaded preset, and the band it stood in is closed by moving the
+    # command row and the list up instead of leaving a hole.
     # 0.0.19 (user request): the two learned MIDI notes left this header line for the
     # APPEARANCE page, together with the LEARN buttons that arm them.
     row_w=full(976)
@@ -973,7 +975,7 @@ def add_library(c):
     # the last message pixel is 560 there.
     lib_bottom=616 if FORCE else 560
     status_y=lib_bottom-26
-    step=(status_y-4-174)//6;row_h=step-2
+    step=(status_y-4-142)//6;row_h=step-2
     def row_definition(row):
         # 0.3.40 (user request): the row is the wheel. Until now the only focusable
         # widgets of a row were OPEN/LOAD, so a tap focused the button and the data wheel
@@ -1008,7 +1010,7 @@ def add_library(c):
     # Rows before the command row: the first row is the first focus stop of the page, so the
     # data wheel reaches the list before anything else can take it.
     for row in range(6):
-        y=174+row*step
+        y=142+row*step
         c.append(ent(f'Library row {row+1}',row_definition(row),{'version':1,'handleName':'Data'},(24,y-1,row_w,row_h+1),True,remap=[('Data','WithName[Favourite Step]/'+handle('Favourite Step'))]))
     # 0.3.45: the command row also carries INIT; every button stays over the 64 x 52 touch
     # minimum and the row ends at 992, inside the 976 px list width.
@@ -1016,8 +1018,8 @@ def add_library(c):
     # it left, so the row still ends at 992 and no hole appears where it stood.
     # 0.0.24 (user request): UP shows a folder instead of the word; a folder already says
     # what the button opens, so it needs no arrow.
-    c.append(nav_button('DRIVES',sx(24),108,full(176),52,'Drives'))
-    c.append(nav_button('UP',sx(208),108,full(160),52,'Up Folder',icon='folder'))
+    c.append(nav_button('DRIVES',sx(24),76,full(176),52,'Drives'))
+    c.append(nav_button('UP',sx(208),76,full(160),52,'Up Folder',icon='folder'))
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
@@ -1026,19 +1028,19 @@ def add_library(c):
     # 0.0.23 (user request): the two browser steps show an arrow instead of a word -- up
     # for the previous bank, down for the next one. The entry keeps its caption, so the
     # skin test can still find and bind it, and the command parameters do not move.
-    c.append(nav_button('PREV',sx(376),108,full(104),52,'Previous Files',icon='up'));c.append(nav_button('NEXT',sx(488),108,full(104),52,'Next Files',icon='down'))
+    c.append(nav_button('PREV',sx(376),76,full(104),52,'Previous Files',icon='up'));c.append(nav_button('NEXT',sx(488),76,full(104),52,'Next Files',icon='down'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
     # installed sound has played once). It sits after the browser commands, where a tap
     # cannot land on a drive or a bank by accident. 88 px wide: check_surface requires
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
-    c.extend(dice_button('Random preset',sx(600),108,full(88),52,'Random Preset'))
+    c.extend(dice_button('Random preset',sx(600),76,full(88),52,'Random Preset'))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
     # 0.0.24 (user request): the favourites filter wears the same heart as the rows.
-    c.append(nav_button('FAVS',sx(696),108,full(88),52,'Favourites Only',icon='heart'))
+    c.append(nav_button('FAVS',sx(696),76,full(88),52,'Favourites Only',icon='heart'))
     # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
     # and curves). Same one-shot write as the dice.
-    c.append(nav_button('INIT',sx(792),108,full(96),52,'Init Sound'))
+    c.append(nav_button('INIT',sx(792),76,full(96),52,'Init Sound'))
     # 0.3.54 (user request): SAVE writes the sound to Content/Presets/User as a .vital
     # file, and has been drawn steady since then ("a momentary write must not look switched
     # on"). 0.0.11 (user request): the tap lights it like INIT, from its own flash readout -
@@ -1046,11 +1048,15 @@ def add_library(c):
     # Open question for the next device session: steady=False is the cheap route (INIT is
     # drawn that way) and has never been tried for SAVE; if it lights without staying lit,
     # it replaces press_button, the flash readout and its tests.
-    c.extend(press_button('SAVE',sx(896),108,full(96),52,'Save Preset','library_save_flash'))
-    # The heart in front of the message line says whether the LOADED preset carries a heart
-    # (filled) or not (outline); the text moved right by its width.
+    c.extend(press_button('SAVE',sx(896),76,full(96),52,'Save Preset','library_save_flash'))
+    # 0.0.25 (user request): the bottom line carries the place and the loaded preset, and
+    # nothing else -- the browser's own messages ("Choose a drive", page counts) are no longer
+    # drawn. The path is the same readout the header line used, so the favourites view still
+    # reads its count there. The heart says whether the LOADED preset carries a heart.
     c.append(ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(24,status_y+2,26,22)))
-    for part in range(4):c.append(label('Browser status',(sx(58)+part*full(236),status_y,full(230),26),COLORS['mod'],18,value=f'storage_status_{part}'))  # one reading line, like HOME
+    c.append(label('Library path',(58,status_y,full(300),26),MUTED,18,value='storage_path_0'))
+    c.append(label('Loaded preset',(58+full(308),status_y,full(300),26),COLORS['env'],20,value='library_loaded_0'))
+    c.append(label('Loaded preset 2',(58+full(616),status_y,full(300),26),COLORS['env'],20,value='library_loaded_1'))
 
 # ---- Serum-style modulation matrix and its two-step target picker ------------
 LIBRARY_VIEW=next(i for i,v in enumerate(VIEWS) if v['chart']=='library')
