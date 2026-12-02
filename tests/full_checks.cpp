@@ -1092,6 +1092,26 @@ int main(int argc,char** argv){
     native->testRefreshNavigation();
     check(std::abs(native->getNormalised(id("ui_g2_slot_0"))-native->getNormalised(c1))<1e-6,
           "the audio refresh repairs a stale group target without a parameter change");}
+   // The echo guard must drop only the host echo of the value the plugin announced.
+   // A Track QControl write arms it; a user turn inside the 500 ms window writes a
+   // different value and must still reach the sound.
+   {const int frame=native->controlIndex("osc_1_wave_frame"),slot=id("ui_g1_slot_0");
+    native->set(id("ui_gpage_1"),0);native->set(id("ui_page"),3);native->set(id("ui_section"),0);waitNative();
+    native->setNormalised(frame,.25f);
+    native->setNormalised(slot,.65f);
+    check(std::abs(native->getNormalised(frame)-.65f)<1e-6,
+          "a real Q-Link turn inside the echo window reaches the sound");
+    // A late echo of the old announced value must not undo the turn.
+    native->setNormalised(slot,.25f);
+    check(std::abs(native->getNormalised(frame)-.65f)<1e-6,
+          "a late host echo does not undo the turn");
+    // The announced value itself stays an echo: move the sound behind the slot's back,
+    // then write the value the host would echo back.
+    native->setNormalised(frame,.3f);
+    native->publishNormalised(frame,.8f);
+    native->setNormalised(slot,.3f);
+    check(std::abs(native->getNormalised(frame)-.8f)<1e-6,
+          "the host echo of the announced value is still ignored");}
    // 0.3.48 (user report): a preset restores ui_page/ui_section without a
    // callback, so uiTargets_ can still hold the page it had before while the
    // host's section handle already names the restored section. The group Q-Link
