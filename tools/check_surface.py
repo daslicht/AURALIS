@@ -76,6 +76,40 @@ for number,entry in enumerate(sample_rows):
     assert any(c['componentData']['type']=='Knob' for c in definition['componentsData']),number
 sample_file='Parameter '+str(NAMES['Sample File'])
 assert not any(sample_file in pair['value'] for e in walk(sample_def['componentsData']) for pair in e['handle remapping']['map']),'the sample file fader is gone'
+# 0.3.55 (user request): HOME has no bank readout, a centred macro row and a
+# centred Master caption. Kept before the Q-Link checks: the Force Q-Link map
+# has a pre-existing failure, and it must not hide the HOME layout on the target.
+home_children=DEFS['view-0']['componentsData']
+assert not any(e['componentData']['name'] in ('Active bank','Bank') for e in home_children),'HOME bank labels'
+macros=sorted((e for e in home_children if e['componentData']['type']=='home-macro-knob'),key=lambda e:list(map(int,e['bounds']['bounds'].split())))
+macro_w=293 if GROUP_MODEL else 229
+step=macro_w+12
+macro_boxes=[list(map(int,e['bounds']['bounds'].split())) for e in macros]
+assert len(macros)==4,('HOME macros',len(macros))
+assert [b[0] for b in macro_boxes]==[24+step*col for col in range(4)],'HOME macro columns'
+assert all(b[2]==macro_w and b[3]==178 for b in macro_boxes),'HOME macro cells'
+macro_def=DEFS['home-macro-knob']
+for child in macro_def['componentsData']:
+    data=child['componentData']['data'];box=list(map(int,child['bounds']['bounds'].split()))
+    if child['componentData']['name']=='name':
+        assert 'horizontallyCentred' in data['textStyle']['justification'],'HOME macro name'
+        assert box[0]==0 and box[2]==macro_w,'HOME macro name bounds'
+    if child['componentData']['name']=='knob':assert abs(box[0]+box[2]/2-macro_w/2)<=.5,'HOME macro knob'
+master=[e for e in home_children if e['componentData']['type']=='home-master-fader']
+assert len(master)==1,('HOME Master',len(master))
+master_w=list(map(int,master[0]['bounds']['bounds'].split()))[2]
+master_def=DEFS['home-master-fader']
+for child in master_def['componentsData']:
+    data=child['componentData']['data'];box=list(map(int,child['bounds']['bounds'].split()))
+    if child['componentData']['name']=='name':
+        assert 'horizontallyCentred' in data['textStyle']['justification'],'HOME Master name'
+        assert box[0]==0 and box[2]==master_w,'HOME Master name bounds'
+    if child['componentData']['name']=='fader':assert box[0]+box[2]/2==master_w/2,'HOME Master fader'
+frames=[list(map(int,e['bounds']['bounds'].split())) for e in home_children if e['componentData']['name']=='Q-Link frame']
+if frames:
+    macro_frame=next(b for b in frames if b[2]>500)
+    master_frame=next(b for b in frames if b[2]<500 and b[1]>200)
+    assert macro_frame[1]+macro_frame[3]<=master_frame[1],('HOME Q-Link frames overlap',macro_frame,master_frame)
 mapping=json.loads((skin/('Q-Links - Force.json' if GROUP_MODEL else 'Q-Links.json')).read_text())['Screen Mode Q-Links']['map']
 if GROUP_MODEL:
     # One Q-Link map per tab, each bound to its group slots, so a knob names
@@ -101,6 +135,21 @@ def parameter(h,mapping):
 checked=0
 for page,section,values in states():
     leaves=expand(tab_entries(page),values);checked+=1
+    # 0.3.54 (user request): the Force ENV tabs have no heading, version or
+    # selected-module readout, and their nine controls fill the page at 134x548.
+    # Kept here, before the older page assertions below, so this layout cannot
+    # regress behind an unrelated earlier failure.
+    if GROUP_MODEL and VIEWS[page]['group']==3:
+        assert not any(e['kind']=='Label' and (e['componentData']['name'] in ('ENVELOPE','Selected module') or e['componentData']['name'].startswith('AURALIS')) for e in leaves),(page,'Force ENV header')
+        env_controls=sorted((e for e in leaves if e['kind'] in ('env-long-fader','env-mini-knob')),key=lambda e:e['box'])
+        assert len(env_controls)==9,(page,len(env_controls))
+        assert [e['box'][0] for e in env_controls]==[24+136*col for col in range(9)],(page,'Force ENV columns')
+        assert all(e['box'][1]==72 and e['box'][2]-e['box'][0]==134 and e['box'][3]-e['box'][1]==548 for e in env_controls),(page,'Force ENV cells')
+        env_strips=[e for e in leaves if e['kind']=='Knob' and e['componentData']['data'].get('knobType')=='FilmStrip' and e['name'] in ('fader','knob')]
+        assert sorted((e['box'][2]-e['box'][0],e['box'][3]-e['box'][1]) for e in env_strips)==[(64,430)]*4+[(96,96)]*5,(page,'Force ENV strip sizes')
+        assert all(image_size(e['componentData']['data']['filmStrip'])==(e['box'][2]-e['box'][0],(e['box'][3]-e['box'][1])*127) for e in env_strips),(page,'Force ENV filmstrips')
+        env_fonts=sorted(e['componentData']['data']['textStyle']['font']['height'] for e in leaves if e['kind']=='Label' and e['name'] in ('name','value'))
+        assert env_fonts==[20]*9+[24]*9,(page,'Force ENV caption sizes',env_fonts)
     for e in leaves:
         d=e['data'];kind=e['kind'];x,y,r,b=e['box'];w,h=r-x,b-y
         if kind=='Label':assert d['type']!='Text'
@@ -121,7 +170,10 @@ for page,section,values in states():
             # of any size; every other knob is a film strip at a native control size.
             if d.get('knobType')=='FilmStrip':
                 assert image_size(d['filmStrip'])==(w,h*d['numFrames'])
-                assert (w,h) in [(112,112),(280,56),(56,112),(120,52),(150,52),(300,56),(120,120),(372,64),(56,56),(64,64),(84,84),(72,72)],(e['name'],w,h)
+                # 0.3.54 (user request): the Force ENV pages use the freed header
+                # height for a 430 px fader and a 96 px rotary; both filmstrips are
+                # generated at exactly these sizes.
+                assert (w,h) in [(112,112),(280,56),(56,112),(120,52),(150,52),(300,56),(120,120),(372,64),(56,56),(64,64),(84,84),(72,72),(64,430),(96,96)],(e['name'],w,h)
     if VIEWS[page]['group']==1 and isinstance(VIEWS[page]['chart'],int) and section==0:
         segments=[e for e in leaves if e['name'].startswith('wave column')]
         left=min(e['box'][0] for e in segments);right=max(e['box'][2] for e in segments)

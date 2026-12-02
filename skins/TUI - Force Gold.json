@@ -57,7 +57,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -157,7 +157,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -233,7 +233,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -333,7 +333,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -409,7 +409,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -480,7 +480,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -571,7 +571,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -671,7 +671,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -747,7 +747,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -818,7 +818,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -923,7 +923,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -986,7 +986,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff312a22",
+                    "colour": "ff3d2e0c",
                     "image": ""
                   }
                 },
@@ -1019,7 +1019,7 @@
                         "style": "Regular",
                         "height": 24.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -1124,7 +1124,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -1224,7 +1224,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -1300,7 +1300,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -1400,7 +1400,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -1476,7 +1476,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -1547,7 +1547,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -1638,7 +1638,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -1738,7 +1738,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -1814,7 +1814,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -1885,7 +1885,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -1990,7 +1990,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -2053,7 +2053,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff312a22",
+                    "colour": "ff3d2e0c",
                     "image": ""
                   }
                 },
@@ -2086,7 +2086,7 @@
                         "style": "Regular",
                         "height": 24.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -2191,7 +2191,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -2291,7 +2291,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -2367,7 +2367,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -2467,7 +2467,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -2543,7 +2543,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -2614,7 +2614,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -2705,7 +2705,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -2805,7 +2805,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -2881,7 +2881,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -2952,7 +2952,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -3057,7 +3057,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -3120,7 +3120,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff312a22",
+                    "colour": "ff3d2e0c",
                     "image": ""
                   }
                 },
@@ -3153,7 +3153,7 @@
                         "style": "Regular",
                         "height": 24.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -3258,7 +3258,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -3358,7 +3358,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -3434,7 +3434,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -3534,7 +3534,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -3610,7 +3610,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -3681,7 +3681,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -3772,7 +3772,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -3872,7 +3872,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -3948,7 +3948,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -4019,7 +4019,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -4124,7 +4124,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -4187,7 +4187,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff312a22",
+                    "colour": "ff3d2e0c",
                     "image": ""
                   }
                 },
@@ -4220,7 +4220,7 @@
                         "style": "Regular",
                         "height": 24.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -4404,12 +4404,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -4466,12 +4466,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -4571,7 +4571,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -4671,7 +4671,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -4747,7 +4747,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -4847,7 +4847,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -4923,7 +4923,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -5023,7 +5023,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -5085,7 +5085,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -5185,7 +5185,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -5261,7 +5261,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -5361,7 +5361,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -5437,7 +5437,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -5537,7 +5537,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -5613,7 +5613,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -5713,7 +5713,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -5775,7 +5775,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -5875,7 +5875,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -5951,7 +5951,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -6051,7 +6051,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -6127,7 +6127,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -6227,7 +6227,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -6303,7 +6303,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -6403,7 +6403,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -6465,7 +6465,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -6565,7 +6565,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -6641,7 +6641,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -6741,7 +6741,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -6817,7 +6817,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -6917,7 +6917,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -6993,7 +6993,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -7093,7 +7093,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -7155,7 +7155,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -7255,7 +7255,7 @@
                         "style": "Regular",
                         "height": 28.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -7274,6 +7274,358 @@
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
                   "bounds": "0 146 184 40"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "home-macro-knob",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "QTarget",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "value overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "value overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "19ffffff",
+                    "outlineColour": "ffffd556",
+                    "backgroundInset": 4.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "86 30 120 120"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "name",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Roboto",
+                        "style": "Regular",
+                        "height": 26.0
+                      },
+                      "colour": "fff7f2ed",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Name",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 293 30"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "knob",
+                  "type": "Knob",
+                  "data": {
+                    "version": 3,
+                    "knobType": "FilmStrip",
+                    "filmStrip": "gold-large-mod-knob-f.png",
+                    "numFrames": 127,
+                    "invert": false,
+                    "dragOrientation": "Vertical",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "86 30 120 120"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Roboto",
+                        "style": "Regular",
+                        "height": 26.0
+                      },
+                      "colour": "ffffd556",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 150 293 28"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "home-master-fader",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "QTarget",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "value overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "value overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "19ffffff",
+                    "outlineColour": "ffffd556",
+                    "backgroundInset": 4.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 394 156"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "name",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Roboto",
+                        "style": "Regular",
+                        "height": 26.0
+                      },
+                      "colour": "fff7f2ed",
+                      "justification": "horizontallyCentred verticallyCentred",
+                      "case": "Original"
+                    },
+                    "type": "Name",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 394 30"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "value",
+                  "type": "Label",
+                  "data": {
+                    "version": 1,
+                    "textStyle": {
+                      "version": 1,
+                      "font": {
+                        "version": 1,
+                        "name": "Roboto",
+                        "style": "Regular",
+                        "height": 26.0
+                      },
+                      "colour": "ffffd556",
+                      "justification": "left",
+                      "case": "Original"
+                    },
+                    "type": "Value",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 24 394 40"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "fader",
+                  "type": "Knob",
+                  "data": {
+                    "version": 3,
+                    "knobType": "FilmStrip",
+                    "filmStrip": "gold-compact-osc-fader-f.png",
+                    "numFrames": 127,
+                    "invert": false,
+                    "dragOrientation": "Horizontal",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "11 78 372 64"
                 }
               }
             ]
@@ -7331,7 +7683,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -7346,7 +7698,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 128 470"
+                  "bounds": "0 0 134 548"
                 }
               },
               {
@@ -7363,7 +7715,7 @@
                         "version": 1,
                         "name": "Roboto",
                         "style": "Regular",
-                        "height": 18.0
+                        "height": 20.0
                       },
                       "colour": "fff7f2ed",
                       "justification": "horizontallyCentred verticallyCentred",
@@ -7383,7 +7735,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 128 30"
+                  "bounds": "0 0 134 40"
                 }
               },
               {
@@ -7395,7 +7747,7 @@
                   "data": {
                     "version": 3,
                     "knobType": "FilmStrip",
-                    "filmStrip": "gold-compact-env-knob-f.png",
+                    "filmStrip": "gold-env-knob-f.png",
                     "numFrames": 127,
                     "invert": false,
                     "dragOrientation": "Vertical",
@@ -7412,7 +7764,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "32 200 64 64"
+                  "bounds": "19 222 96 96"
                 }
               },
               {
@@ -7429,9 +7781,9 @@
                         "version": 1,
                         "name": "Roboto",
                         "style": "Regular",
-                        "height": 21.0
+                        "height": 24.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -7449,7 +7801,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 420 128 40"
+                  "bounds": "0 500 134 44"
                 }
               }
             ]
@@ -7507,7 +7859,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -7522,7 +7874,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "WhenFocussed",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 128 470"
+                  "bounds": "0 0 134 548"
                 }
               },
               {
@@ -7539,7 +7891,7 @@
                         "version": 1,
                         "name": "Roboto",
                         "style": "Regular",
-                        "height": 18.0
+                        "height": 20.0
                       },
                       "colour": "fff7f2ed",
                       "justification": "horizontallyCentred verticallyCentred",
@@ -7559,7 +7911,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 0 128 30"
+                  "bounds": "0 0 134 40"
                 }
               },
               {
@@ -7588,7 +7940,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "32 34 64 372"
+                  "bounds": "35 60 64 430"
                 }
               },
               {
@@ -7605,9 +7957,9 @@
                         "version": 1,
                         "name": "Roboto",
                         "style": "Regular",
-                        "height": 21.0
+                        "height": 24.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -7625,7 +7977,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "0 420 128 40"
+                  "bounds": "0 500 134 44"
                 }
               }
             ]
@@ -7683,7 +8035,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -7783,7 +8135,7 @@
                         "style": "Regular",
                         "height": 18.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -7859,7 +8211,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -7959,7 +8311,7 @@
                         "style": "Regular",
                         "height": 18.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -8035,7 +8387,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffffe63b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -8135,7 +8487,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffffe63b",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -8270,7 +8622,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -8346,7 +8698,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -8485,7 +8837,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -8548,7 +8900,7 @@
                         "style": "Regular",
                         "height": 18.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -8624,7 +8976,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -8720,12 +9072,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -8790,7 +9142,7 @@
                         "style": "Regular",
                         "height": 18.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -8832,7 +9184,7 @@
                         "style": "Regular",
                         "height": 18.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -8874,7 +9226,7 @@
                         "style": "Regular",
                         "height": 18.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -8916,7 +9268,7 @@
                         "style": "Regular",
                         "height": 18.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -8947,7 +9299,7 @@
                 "componentData": {
                   "version": 1,
                   "name": "Macro 1",
-                  "type": "knob-mod",
+                  "type": "home-macro-knob",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -8976,7 +9328,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "24 102 293 156"
+                  "bounds": "24 102 293 178"
                 }
               },
               {
@@ -8984,7 +9336,7 @@
                 "componentData": {
                   "version": 1,
                   "name": "Macro 2",
-                  "type": "knob-mod",
+                  "type": "home-macro-knob",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -9013,7 +9365,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "329 102 293 156"
+                  "bounds": "329 102 293 178"
                 }
               },
               {
@@ -9021,7 +9373,7 @@
                 "componentData": {
                   "version": 1,
                   "name": "Macro 3",
-                  "type": "knob-mod",
+                  "type": "home-macro-knob",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -9050,7 +9402,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "634 102 293 156"
+                  "bounds": "634 102 293 178"
                 }
               },
               {
@@ -9058,7 +9410,7 @@
                 "componentData": {
                   "version": 1,
                   "name": "Macro 4",
-                  "type": "knob-mod",
+                  "type": "home-macro-knob",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -9087,7 +9439,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "939 102 293 156"
+                  "bounds": "939 102 293 178"
                 }
               },
               {
@@ -9095,7 +9447,7 @@
                 "componentData": {
                   "version": 1,
                   "name": "Master",
-                  "type": "fader-osc",
+                  "type": "home-master-fader",
                   "data": {
                     "version": 1,
                     "handleName": "Data"
@@ -9125,132 +9477,6 @@
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
                   "bounds": "431 370 394 156"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Active bank",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 18.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[Active bank]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 296 140 24"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Bank",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 18.0
-                      },
-                      "colour": "ffd9d32b",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "Parameter 1814"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "168 296 320 24"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Bank",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 18.0
-                      },
-                      "colour": "ffd9d32b",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "Parameter 1815"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "498 296 320 24"
                 }
               }
             ]
@@ -9294,7 +9520,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -9448,7 +9674,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -9660,7 +9886,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffd9d32b",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -9785,12 +10011,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -10710,7 +10936,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff493f35",
+                    "colour": "ff4b3a12",
                     "image": ""
                   }
                 },
@@ -11035,7 +11261,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff493f35",
+                    "colour": "ff4b3a12",
                     "image": ""
                   }
                 },
@@ -11360,7 +11586,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff493f35",
+                    "colour": "ff4b3a12",
                     "image": ""
                   }
                 },
@@ -11685,7 +11911,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff493f35",
+                    "colour": "ff4b3a12",
                     "image": ""
                   }
                 },
@@ -12010,7 +12236,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff493f35",
+                    "colour": "ff4b3a12",
                     "image": ""
                   }
                 },
@@ -12335,7 +12561,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff493f35",
+                    "colour": "ff4b3a12",
                     "image": ""
                   }
                 },
@@ -12591,12 +12817,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -13209,7 +13435,7 @@
                         "style": "Regular",
                         "height": 20.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -13251,7 +13477,7 @@
                         "style": "Regular",
                         "height": 20.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -13309,7 +13535,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -13334,7 +13560,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff493f35",
+                    "colour": "ff4b3a12",
                     "image": ""
                   }
                 },
@@ -18843,12 +19069,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -20497,7 +20723,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -20522,7 +20748,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff493f35",
+                    "colour": "ff4b3a12",
                     "image": ""
                   }
                 },
@@ -26031,12 +26257,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -27685,7 +27911,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -27710,7 +27936,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff493f35",
+                    "colour": "ff4b3a12",
                     "image": ""
                   }
                 },
@@ -33219,12 +33445,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -35981,12 +36207,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -36760,12 +36986,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -37562,12 +37788,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -38364,144 +38590,18 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
             "ignoreMousePresses": false,
             "disableCoarseDataWheel": false,
             "componentsData": [
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "ENVELOPE",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 30.0
-                      },
-                      "colour": "fff7f2ed",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[ENVELOPE]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 8 296 38"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "AURALIS 0.0.25",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 17.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.25]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 46 150 24"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Selected module",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 20.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "Parameter 909"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "190 46 130 24"
-                }
-              },
               {
                 "version": 2,
                 "componentData": {
@@ -38536,7 +38636,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "292 86 128 470"
+                  "bounds": "296 8 134 548"
                 }
               },
               {
@@ -38573,7 +38673,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "426 86 128 470"
+                  "bounds": "432 8 134 548"
                 }
               },
               {
@@ -38610,7 +38710,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "560 86 128 470"
+                  "bounds": "568 8 134 548"
                 }
               },
               {
@@ -38647,7 +38747,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "828 86 128 470"
+                  "bounds": "840 8 134 548"
                 }
               },
               {
@@ -38684,7 +38784,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "962 86 128 470"
+                  "bounds": "976 8 134 548"
                 }
               },
               {
@@ -38713,7 +38813,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "24 86 128 470"
+                  "bounds": "24 8 134 548"
                 }
               },
               {
@@ -38742,7 +38842,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "158 86 128 470"
+                  "bounds": "160 8 134 548"
                 }
               },
               {
@@ -38771,7 +38871,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "694 86 128 470"
+                  "bounds": "704 8 134 548"
                 }
               },
               {
@@ -38800,7 +38900,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "1096 86 128 470"
+                  "bounds": "1112 8 134 548"
                 }
               }
             ]
@@ -38815,144 +38915,18 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
             "ignoreMousePresses": false,
             "disableCoarseDataWheel": false,
             "componentsData": [
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "ENVELOPE",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 30.0
-                      },
-                      "colour": "fff7f2ed",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[ENVELOPE]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 8 296 38"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "AURALIS 0.0.25",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 17.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.25]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 46 150 24"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Selected module",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 20.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "Parameter 909"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "190 46 130 24"
-                }
-              },
               {
                 "version": 2,
                 "componentData": {
@@ -38987,7 +38961,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "292 86 128 470"
+                  "bounds": "296 8 134 548"
                 }
               },
               {
@@ -39024,7 +38998,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "426 86 128 470"
+                  "bounds": "432 8 134 548"
                 }
               },
               {
@@ -39061,7 +39035,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "560 86 128 470"
+                  "bounds": "568 8 134 548"
                 }
               },
               {
@@ -39098,7 +39072,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "828 86 128 470"
+                  "bounds": "840 8 134 548"
                 }
               },
               {
@@ -39135,7 +39109,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "962 86 128 470"
+                  "bounds": "976 8 134 548"
                 }
               },
               {
@@ -39164,7 +39138,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "24 86 128 470"
+                  "bounds": "24 8 134 548"
                 }
               },
               {
@@ -39193,7 +39167,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "158 86 128 470"
+                  "bounds": "160 8 134 548"
                 }
               },
               {
@@ -39222,7 +39196,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "694 86 128 470"
+                  "bounds": "704 8 134 548"
                 }
               },
               {
@@ -39251,7 +39225,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "1096 86 128 470"
+                  "bounds": "1112 8 134 548"
                 }
               }
             ]
@@ -39266,144 +39240,18 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
             "ignoreMousePresses": false,
             "disableCoarseDataWheel": false,
             "componentsData": [
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "ENVELOPE",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 30.0
-                      },
-                      "colour": "fff7f2ed",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[ENVELOPE]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 8 296 38"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "AURALIS 0.0.25",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 17.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.25]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 46 150 24"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Selected module",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 20.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "Parameter 909"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "190 46 130 24"
-                }
-              },
               {
                 "version": 2,
                 "componentData": {
@@ -39438,7 +39286,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "292 86 128 470"
+                  "bounds": "296 8 134 548"
                 }
               },
               {
@@ -39475,7 +39323,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "426 86 128 470"
+                  "bounds": "432 8 134 548"
                 }
               },
               {
@@ -39512,7 +39360,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "560 86 128 470"
+                  "bounds": "568 8 134 548"
                 }
               },
               {
@@ -39549,7 +39397,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "828 86 128 470"
+                  "bounds": "840 8 134 548"
                 }
               },
               {
@@ -39586,7 +39434,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "962 86 128 470"
+                  "bounds": "976 8 134 548"
                 }
               },
               {
@@ -39615,7 +39463,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "24 86 128 470"
+                  "bounds": "24 8 134 548"
                 }
               },
               {
@@ -39644,7 +39492,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "158 86 128 470"
+                  "bounds": "160 8 134 548"
                 }
               },
               {
@@ -39673,7 +39521,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "694 86 128 470"
+                  "bounds": "704 8 134 548"
                 }
               },
               {
@@ -39702,7 +39550,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "1096 86 128 470"
+                  "bounds": "1112 8 134 548"
                 }
               }
             ]
@@ -39717,144 +39565,18 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
             "ignoreMousePresses": false,
             "disableCoarseDataWheel": false,
             "componentsData": [
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "ENVELOPE",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 30.0
-                      },
-                      "colour": "fff7f2ed",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[ENVELOPE]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 8 296 38"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "AURALIS 0.0.25",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 17.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.25]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 46 150 24"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Selected module",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 20.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "Parameter 909"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "190 46 130 24"
-                }
-              },
               {
                 "version": 2,
                 "componentData": {
@@ -39889,7 +39611,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "292 86 128 470"
+                  "bounds": "296 8 134 548"
                 }
               },
               {
@@ -39926,7 +39648,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "426 86 128 470"
+                  "bounds": "432 8 134 548"
                 }
               },
               {
@@ -39963,7 +39685,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "560 86 128 470"
+                  "bounds": "568 8 134 548"
                 }
               },
               {
@@ -40000,7 +39722,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "828 86 128 470"
+                  "bounds": "840 8 134 548"
                 }
               },
               {
@@ -40037,7 +39759,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "962 86 128 470"
+                  "bounds": "976 8 134 548"
                 }
               },
               {
@@ -40066,7 +39788,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "24 86 128 470"
+                  "bounds": "24 8 134 548"
                 }
               },
               {
@@ -40095,7 +39817,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "158 86 128 470"
+                  "bounds": "160 8 134 548"
                 }
               },
               {
@@ -40124,7 +39846,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "694 86 128 470"
+                  "bounds": "704 8 134 548"
                 }
               },
               {
@@ -40153,7 +39875,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "1096 86 128 470"
+                  "bounds": "1112 8 134 548"
                 }
               }
             ]
@@ -40168,144 +39890,18 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
             "ignoreMousePresses": false,
             "disableCoarseDataWheel": false,
             "componentsData": [
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "ENVELOPE",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 30.0
-                      },
-                      "colour": "fff7f2ed",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[ENVELOPE]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 8 296 38"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "AURALIS 0.0.25",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 17.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.25]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 46 150 24"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Selected module",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 20.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "Parameter 909"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "190 46 130 24"
-                }
-              },
               {
                 "version": 2,
                 "componentData": {
@@ -40340,7 +39936,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "292 86 128 470"
+                  "bounds": "296 8 134 548"
                 }
               },
               {
@@ -40377,7 +39973,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "426 86 128 470"
+                  "bounds": "432 8 134 548"
                 }
               },
               {
@@ -40414,7 +40010,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "560 86 128 470"
+                  "bounds": "568 8 134 548"
                 }
               },
               {
@@ -40451,7 +40047,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "828 86 128 470"
+                  "bounds": "840 8 134 548"
                 }
               },
               {
@@ -40488,7 +40084,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "962 86 128 470"
+                  "bounds": "976 8 134 548"
                 }
               },
               {
@@ -40517,7 +40113,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "24 86 128 470"
+                  "bounds": "24 8 134 548"
                 }
               },
               {
@@ -40546,7 +40142,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "158 86 128 470"
+                  "bounds": "160 8 134 548"
                 }
               },
               {
@@ -40575,7 +40171,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "694 86 128 470"
+                  "bounds": "704 8 134 548"
                 }
               },
               {
@@ -40604,7 +40200,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "1096 86 128 470"
+                  "bounds": "1112 8 134 548"
                 }
               }
             ]
@@ -40619,144 +40215,18 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
             "ignoreMousePresses": false,
             "disableCoarseDataWheel": false,
             "componentsData": [
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "ENVELOPE",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 30.0
-                      },
-                      "colour": "fff7f2ed",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[ENVELOPE]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 8 296 38"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "AURALIS 0.0.25",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 17.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Name",
-                    "handleName": "BoundhandleName"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "BoundhandleName",
-                      "value": "WithName[AURALIS 0.0.25]/Parameter 0"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "24 46 150 24"
-                }
-              },
-              {
-                "version": 2,
-                "componentData": {
-                  "version": 1,
-                  "name": "Selected module",
-                  "type": "Label",
-                  "data": {
-                    "version": 1,
-                    "textStyle": {
-                      "version": 1,
-                      "font": {
-                        "version": 1,
-                        "name": "Roboto",
-                        "style": "Regular",
-                        "height": 20.0
-                      },
-                      "colour": "ffb7aca0",
-                      "justification": "left verticallyCentred",
-                      "case": "Original"
-                    },
-                    "type": "Value",
-                    "handleName": "Data"
-                  }
-                },
-                "handle remapping": {
-                  "version": 1,
-                  "map": [
-                    {
-                      "key": "Data",
-                      "value": "Parameter 909"
-                    }
-                  ]
-                },
-                "bounds": {
-                  "version": 1,
-                  "acceptsHWFocus": "No",
-                  "showWhenDataModelInvalid": "Show",
-                  "whenVisible": "Always",
-                  "boundsType": "Absolute",
-                  "bounds": "190 46 130 24"
-                }
-              },
               {
                 "version": 2,
                 "componentData": {
@@ -40791,7 +40261,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "292 86 128 470"
+                  "bounds": "296 8 134 548"
                 }
               },
               {
@@ -40828,7 +40298,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "426 86 128 470"
+                  "bounds": "432 8 134 548"
                 }
               },
               {
@@ -40865,7 +40335,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "560 86 128 470"
+                  "bounds": "568 8 134 548"
                 }
               },
               {
@@ -40902,7 +40372,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "828 86 128 470"
+                  "bounds": "840 8 134 548"
                 }
               },
               {
@@ -40939,7 +40409,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "962 86 128 470"
+                  "bounds": "976 8 134 548"
                 }
               },
               {
@@ -40968,7 +40438,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "24 86 128 470"
+                  "bounds": "24 8 134 548"
                 }
               },
               {
@@ -40997,7 +40467,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "158 86 128 470"
+                  "bounds": "160 8 134 548"
                 }
               },
               {
@@ -41026,7 +40496,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "694 86 128 470"
+                  "bounds": "704 8 134 548"
                 }
               },
               {
@@ -41055,7 +40525,7 @@
                   "showWhenDataModelInvalid": "Show",
                   "whenVisible": "Always",
                   "boundsType": "Absolute",
-                  "bounds": "1096 86 128 470"
+                  "bounds": "1112 8 134 548"
                 }
               }
             ]
@@ -41070,12 +40540,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -41454,7 +40924,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -48836,12 +48306,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -49220,7 +48690,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -56602,12 +56072,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -56986,7 +56456,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -64368,12 +63838,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -64752,7 +64222,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -72134,12 +71604,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -72518,7 +71988,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -79900,12 +79370,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -80284,7 +79754,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -87666,12 +87136,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -88050,7 +87520,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -95432,12 +94902,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -95816,7 +95286,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -103198,12 +102668,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -103294,7 +102764,7 @@
                         "style": "Regular",
                         "height": 23.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -103404,7 +102874,7 @@
                         "style": "Regular",
                         "height": 23.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -103514,7 +102984,7 @@
                         "style": "Regular",
                         "height": 23.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -103624,7 +103094,7 @@
                         "style": "Regular",
                         "height": 23.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -103734,7 +103204,7 @@
                         "style": "Regular",
                         "height": 23.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -103844,7 +103314,7 @@
                         "style": "Regular",
                         "height": 23.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -103954,7 +103424,7 @@
                         "style": "Regular",
                         "height": 23.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -104064,7 +103534,7 @@
                         "style": "Regular",
                         "height": 23.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -104174,7 +103644,7 @@
                         "style": "Regular",
                         "height": 23.0
                       },
-                      "colour": "ffe8e12d",
+                      "colour": "ffffd556",
                       "justification": "horizontallyCentred verticallyCentred",
                       "case": "Original"
                     },
@@ -104309,7 +103779,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -104463,12 +103933,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -104980,7 +104450,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -105163,12 +104633,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -105840,7 +105310,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -106023,12 +105493,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -106580,7 +106050,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -106763,12 +106233,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -107360,7 +106830,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -107572,7 +107042,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -107784,7 +107254,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -107967,12 +107437,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -108607,12 +108077,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -109362,7 +108832,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -109545,12 +109015,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -110644,7 +110114,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -110798,7 +110268,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -110952,7 +110422,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "ffe8e12d",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -111077,12 +110547,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -111791,12 +111261,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -112597,12 +112067,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -132652,7 +132122,7 @@
                   "data": {
                     "version": 1,
                     "backgroundColour": "19ffffff",
-                    "outlineColour": "fff6e130",
+                    "outlineColour": "ffffd556",
                     "backgroundInset": 4.0,
                     "outlineThickness": 1.0
                   }
@@ -132835,12 +132305,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -133359,12 +132829,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -133578,12 +133048,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -133784,7 +133254,7 @@
                   "type": "Image",
                   "data": {
                     "version": 1,
-                    "colour": "ff29231c",
+                    "colour": "ff36280a",
                     "image": ""
                   }
                 },
@@ -140694,12 +140164,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -140848,7 +140318,7 @@
                         "style": "Regular",
                         "height": 30.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -141872,12 +141342,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -142052,7 +141522,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -142652,7 +142122,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -143400,7 +142870,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -144148,7 +143618,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -144896,7 +144366,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -145089,7 +144559,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -145578,7 +145048,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -146067,7 +145537,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -146556,7 +146026,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -147267,7 +146737,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -147978,7 +147448,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -148689,7 +148159,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -149400,7 +148870,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -150111,7 +149581,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -150822,7 +150292,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -151459,7 +150929,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -151837,7 +151307,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -152104,7 +151574,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -152445,7 +151915,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -152675,7 +152145,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -153053,7 +152523,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -153357,7 +152827,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -153698,7 +153168,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -154187,7 +153657,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -155416,7 +154886,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -156645,7 +156115,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -157874,7 +157344,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "fff6e130",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -159099,12 +158569,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -160105,12 +159575,12 @@
               "version": 1,
               "focussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               },
               "unfocussed": {
                 "version": 1,
-                "colour": "ff231e18",
+                "colour": "ff302408",
                 "image": ""
               }
             },
@@ -160392,7 +159862,7 @@
                         "style": "Regular",
                         "height": 24.0
                       },
-                      "colour": "ffd9d32b",
+                      "colour": "ffffd556",
                       "justification": "left verticallyCentred",
                       "case": "Original"
                     },
@@ -163475,10 +162945,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -163947,10 +163417,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -164419,10 +163889,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -164891,10 +164361,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -165363,10 +164833,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -165835,10 +165305,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -166307,10 +165777,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -166779,10 +166249,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -167251,10 +166721,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -167723,10 +167193,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -168195,10 +167665,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -168667,10 +168137,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -169139,10 +168609,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -169611,10 +169081,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -170083,10 +169553,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -170555,10 +170025,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -171027,10 +170497,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -171499,10 +170969,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -171971,10 +171441,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -172443,10 +171913,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -172915,10 +172385,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -173387,10 +172857,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -173859,10 +173329,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -174331,10 +173801,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -174803,10 +174273,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -175275,10 +174745,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -175747,10 +175217,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -176219,10 +175689,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -176691,10 +176161,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -177163,10 +176633,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -177635,10 +177105,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -178107,10 +177577,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -178579,10 +178049,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -179051,10 +178521,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -179523,10 +178993,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -179995,10 +179465,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -180467,10 +179937,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -180939,10 +180409,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -181411,10 +180881,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -181883,10 +181353,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -182355,10 +181825,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -182827,10 +182297,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -183299,10 +182769,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -183771,10 +183241,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -184243,10 +183713,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -184715,10 +184185,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -185187,10 +184657,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -185659,10 +185129,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -186131,10 +185601,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -186603,10 +186073,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -187075,10 +186545,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -187547,10 +187017,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -188019,10 +187489,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -188491,10 +187961,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -188963,10 +188433,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -189435,10 +188905,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -189907,10 +189377,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -190379,10 +189849,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -190851,10 +190321,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -191323,10 +190793,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -191795,10 +191265,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -192267,10 +191737,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -192739,10 +192209,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -193211,10 +192681,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -193788,10 +193258,10 @@
           "LFO 7",
           "LFO 8",
           "Lift",
-          "Macro control 1",
-          "Macro control 2",
-          "Macro control 3",
-          "Macro control 4",
+          "Macro 1",
+          "Macro 2",
+          "Macro 3",
+          "Macro 4",
           "Mod wheel",
           "Note",
           "Note In Octave",
@@ -196840,12 +196310,12 @@
             "version": 1,
             "focussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             },
             "unfocussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             }
           },
@@ -197132,12 +196602,12 @@
             "version": 1,
             "focussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             },
             "unfocussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             }
           },
@@ -197424,12 +196894,12 @@
             "version": 1,
             "focussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             },
             "unfocussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             }
           },
@@ -197650,12 +197120,12 @@
             "version": 1,
             "focussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             },
             "unfocussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             }
           },
@@ -198074,12 +197544,12 @@
             "version": 1,
             "focussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             },
             "unfocussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             }
           },
@@ -198958,12 +198428,12 @@
             "version": 1,
             "focussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             },
             "unfocussed": {
               "version": 1,
-              "colour": "ff231e18",
+              "colour": "ff302408",
               "image": ""
             }
           },

@@ -112,9 +112,22 @@ TABLE_BOTTOM=622 if FORCE else 628
 PAGE_HEIGHT=558 if FORCE else 500
 SLOT=f'0 0 {SLOT_W} {SLOT_H}'
 SCREEN_RIGHT=1256 if FORCE else 1000
+# 0.3.55 (user request): four HOME macro cells share the width with 12 px gaps.
+# Their knobs, names and values are centred in the cell instead of using the
+# wider standard slot component, whose children would run into the neighbour.
+HOME_MACRO_W=(SCREEN_RIGHT-48-36)//4
 KNOB=120 if FORCE else 112
 FADER_W,FADER_H=(372,64) if FORCE else (300,56)
 KNOB_SMALL=64 if FORCE else 56
+# 0.3.54 (user request): the Force ENV tab bar already names the module, so its
+# ENVELOPE heading and the AURALIS/selected-module line are gone. The nine
+# controls use the freed height; the four primary faders get a longer track and
+# every caption grows from 18/21 to 20/24 px.
+ENV_ENTRY_W,ENV_ENTRY_H=134,548
+ENV_STEP=136
+ENV_LABEL_SIZE,ENV_VALUE_SIZE=20,24
+ENV_TRACK_H=430
+ENV_KNOB=96
 # 0.3.34 (user request): the oscillator's SOUND row splits beside the wave frame
 # cell, which keeps its dial and readout. 0.3.42: the table list starts in the band
 # the old cursor tile used, so this is the gap between the frame and the list.
@@ -338,33 +351,75 @@ for color in COLORS:
         actions=g.control_actions('bipolar overlay' if role=='bipolar' else 'value overlay') if role!='toggle' else [g.action('Mouse Down','Q-Link','Data','')]
         definitions.append(g.obj(('key','home-'+role+'-'+color),('value',g.component_definition(actions,children,'00000000'))))
 
+# 0.3.55 (user request): HOME has its own centred macro stack. The four macro
+# cells are narrower than a normal slot, so name, dial and value are centred in
+# the cell instead of using the standard slot's left dial and right-hand readout.
+def home_macro_children():
+    knob_x=(HOME_MACRO_W-KNOB)//2
+    return [g.entry('focus','Focus',g.focus_data(COLORS['mod']),f'{knob_x} 30 {KNOB} {KNOB}','No','Show','WhenFocussed'),
+        ent('name','Label',g.label_data('Name',TEXT,SLOT_FONT,'horizontallyCentred verticallyCentred'),(0,0,HOME_MACRO_W,30)),
+        ent('knob','Knob',g.knob_filmstrip_data(f'large-mod-knob{DEF_SUFFIX}.png',127,'Vertical'),(knob_x,30,KNOB,KNOB)),
+        ent('value','Label',g.label_data('Value',COLORS['mod'],SLOT_FONT,'horizontallyCentred verticallyCentred'),(0,30+KNOB,HOME_MACRO_W,178-30-KNOB))]
+definitions.append(g.obj(('key','home-macro-knob'),('value',g.component_definition(g.control_actions('value overlay'),home_macro_children(),'00000000'))))
+# The Master slider keeps its full width; only its caption is centred, which
+# is what the standard slot's left-aligned name could not do.
+definitions.append(g.obj(('key','home-master-fader'),('value',g.component_definition(g.control_actions('value overlay'),[
+    g.entry('focus','Focus',g.focus_data(COLORS['osc']),f'0 0 {SLOT_W} {SLOT_H}','No','Show','WhenFocussed'),
+    ent('name','Label',g.label_data('Name',TEXT,SLOT_FONT,'horizontallyCentred verticallyCentred'),(0,0,SLOT_W,30)),
+    ent('value','Label',g.label_data('Value',COLORS['osc'],SLOT_FONT),(0,24,SLOT_W,40)),
+    ent('fader','Knob',g.knob_filmstrip_data(f'compact-osc-fader{DEF_SUFFIX}.png',127,'Horizontal'),((SLOT_W-FADER_W)//2,78,FADER_W,FADER_H))],'00000000'))))
+
 # The second ENV row uses smaller touch-only rotary controls. Their Data handle
 # stays on the underlying parameter rather than consuming an AHDSR Q-Link slot.
-mini_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 128 470','No','Show','WhenFocussed'),
-    ent('name','Label',g.label_data('Name',TEXT,18,'horizontallyCentred verticallyCentred'),(0,0,128,30)),
-    ent('knob','Knob',g.knob_filmstrip_data(f'compact-env-knob{DEF_SUFFIX}.png',127,'Vertical'),(32,200,64,64)),
-    ent('value','Label',g.label_data('Value',COLORS['env'],21,'horizontallyCentred verticallyCentred'),(0,420,128,40))]
-definitions.append(g.obj(('key','env-mini-knob'),('value',g.component_definition(g.control_actions('value overlay'),mini_children,'00000000'))))
-
-# The standard Force fader frames are horizontal and 64 px tall. Rotate each
-# frame so the primary AHDSR sliders use the full 372 px track vertically.
-def make_env_long_fader():
-    name=f'env-long-fader{DEF_SUFFIX}.png';path=skin/name
-    if path.exists():return name
-    source=Image.open(skin/f'compact-env-fader{DEF_SUFFIX}.png').convert('RGBA')
+# The derived strips are generated after the base filmstrips at the end of the
+# script, so a clean run does not depend on a previous run's output.
+def make_env_knob():
+    name='env-knob-f.png';path=skin/name
+    source=Image.open(skin/'large-env-knob-f.png').convert('RGBA')
     frames=127;frame_h=source.height//frames;frame_w=source.width
-    out=Image.new('RGBA',(frame_h,frame_w*frames),(0,0,0,0))
+    out=Image.new('RGBA',(ENV_KNOB,ENV_KNOB*frames),(0,0,0,0))
     for i in range(frames):
-        frame=source.crop((0,i*frame_h,frame_w,(i+1)*frame_h)).transpose(Image.Transpose.ROTATE_90)
-        out.paste(frame,(0,i*frame_w))
+        frame=source.crop((0,i*frame_h,frame_w,(i+1)*frame_h)).resize((ENV_KNOB,ENV_KNOB),Image.Resampling.LANCZOS)
+        out.paste(frame,(0,i*ENV_KNOB))
     out.save(path)
     return name
-if FORCE:ENV_LONG_FADER=make_env_long_fader()
-else:ENV_LONG_FADER=''
-tall_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 128 470','No','Show','WhenFocussed'),
-    ent('name','Label',g.label_data('Name',TEXT,18,'horizontallyCentred verticallyCentred'),(0,0,128,30)),
-    ent('fader','Knob',g.knob_filmstrip_data(ENV_LONG_FADER or 'home-fader-env.png',127,'Vertical'),(32,34,64,372)),
-    ent('value','Label',g.label_data('Value',COLORS['env'],21,'horizontallyCentred verticallyCentred'),(0,420,128,40))]
+def make_env_long_fader():
+    name='env-long-fader-f.png';path=skin/name
+    source=Image.open(skin/'compact-env-fader-f.png').convert('RGBA')
+    frames=127;frame_h=source.height//frames;frame_w=source.width
+    out=Image.new('RGBA',(frame_h,ENV_TRACK_H*frames),(0,0,0,0))
+    for i in range(frames):
+        frame=source.crop((0,i*frame_h,frame_w,(i+1)*frame_h)).transpose(Image.Transpose.ROTATE_90)
+        frame=frame.resize((frame_h,ENV_TRACK_H),Image.Resampling.LANCZOS)
+        out.paste(frame,(0,i*ENV_TRACK_H))
+    out.save(path)
+    return name
+
+if FORCE:
+    ENV_KNOB_IMAGE='env-knob-f.png'
+    ENV_LONG_FADER='env-long-fader-f.png'
+    mini_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),f'0 0 {ENV_ENTRY_W} {ENV_ENTRY_H}','No','Show','WhenFocussed'),
+        ent('name','Label',g.label_data('Name',TEXT,ENV_LABEL_SIZE,'horizontallyCentred verticallyCentred'),(0,0,ENV_ENTRY_W,40)),
+        ent('knob','Knob',g.knob_filmstrip_data(ENV_KNOB_IMAGE,127,'Vertical'),((ENV_ENTRY_W-ENV_KNOB)//2,222,ENV_KNOB,ENV_KNOB)),
+        ent('value','Label',g.label_data('Value',COLORS['env'],ENV_VALUE_SIZE,'horizontallyCentred verticallyCentred'),(0,500,ENV_ENTRY_W,44))]
+    tall_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),f'0 0 {ENV_ENTRY_W} {ENV_ENTRY_H}','No','Show','WhenFocussed'),
+        ent('name','Label',g.label_data('Name',TEXT,ENV_LABEL_SIZE,'horizontallyCentred verticallyCentred'),(0,0,ENV_ENTRY_W,40)),
+        ent('fader','Knob',g.knob_filmstrip_data(ENV_LONG_FADER,127,'Vertical'),((ENV_ENTRY_W-64)//2,60,64,ENV_TRACK_H)),
+        ent('value','Label',g.label_data('Value',COLORS['env'],ENV_VALUE_SIZE,'horizontallyCentred verticallyCentred'),(0,500,ENV_ENTRY_W,44))]
+else:
+    # The MPC keeps the old, unused component definitions. Only the Force pages
+    # carry these controls, so nothing on the MPC should point at the new sizes.
+    ENV_KNOB_IMAGE=f'compact-env-knob{DEF_SUFFIX}.png'
+    ENV_LONG_FADER=''
+    mini_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 128 470','No','Show','WhenFocussed'),
+        ent('name','Label',g.label_data('Name',TEXT,18,'horizontallyCentred verticallyCentred'),(0,0,128,30)),
+        ent('knob','Knob',g.knob_filmstrip_data(ENV_KNOB_IMAGE,127,'Vertical'),(32,200,64,64)),
+        ent('value','Label',g.label_data('Value',COLORS['env'],21,'horizontallyCentred verticallyCentred'),(0,420,128,40))]
+    tall_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),'0 0 128 470','No','Show','WhenFocussed'),
+        ent('name','Label',g.label_data('Name',TEXT,18,'horizontallyCentred verticallyCentred'),(0,0,128,30)),
+        ent('fader','Knob',g.knob_filmstrip_data(ENV_LONG_FADER or 'home-fader-env.png',127,'Vertical'),(32,34,64,372)),
+        ent('value','Label',g.label_data('Value',COLORS['env'],21,'horizontallyCentred verticallyCentred'),(0,420,128,40))]
+definitions.append(g.obj(('key','env-mini-knob'),('value',g.component_definition(g.control_actions('value overlay'),mini_children,'00000000'))))
 definitions.append(g.obj(('key','env-long-fader'),('value',g.component_definition(g.control_actions('value overlay'),tall_children,'00000000'))))
 
 def parameter(name):return params[index(name)]
@@ -436,7 +491,7 @@ def caption_handle(title,name):
 def slot_data(title,name,slot):
     text=handle((f'Group {GROUP_SLOT} Slot' if GROUP_SLOT is not None else 'UI Control')+f' {slot+1}')
     return [('Data',text if name in MACRO_IDS else 'WithName['+title+']/'+text),('Target',handle(name))]
-def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,width=None,narrow=False,small=False,mini=False,tall=False):
+def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,width=None,narrow=False,small=False,mini=False,tall=False,home=False):
     p=parameter(name);choices=p.get('choices',[])
     # 0.3.48 (user request): the COMP page is laid out like Vital's multiband panel,
     # where mix, attack and release are dials. The heuristic below reads their last
@@ -463,6 +518,14 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
         if key not in segment_keys:
             definitions.append(g.obj(('key',key),('value',g.component_definition([g.action('Mouse Down','Q-Link','Data','')],children,'00000000'))));segment_keys.add(key)
     else:key=role+'-'+color
+    if home and slot is not None and slot<4:
+        # The macro cells are narrower than a standard slot: use the centred
+        # HOME stack rather than letting the slot's right-hand readout overflow.
+        assert role=='knob' and color=='mod',(name,role,color)
+        key='home-macro-knob'
+    if home and slot==4:
+        assert role=='fader',(name,role)
+        key='home-master-fader'
     if compact:
         assert role in ['knob','bipolar','fader','toggle'],(name,role)
         if name.startswith('Env ') or name in ['Voices','Home Attack','Home Release']:color='env'
@@ -482,7 +545,7 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
         assert color=='osc',(name,role)
         key='knob-osc-small-bipolar' if role=='bipolar' else 'knob-osc-small'
     data=slot_data(title,name,slot) if slot is not None and role in ['knob','bipolar','fader'] else [('Data',caption_handle(title,name))]
-    entry_size='128 470' if tall or mini else ('184 188' if compact else f'{width or SLOT_W} {SLOT_H}')
+    entry_size=(f'{width or HOME_MACRO_W} 178' if home and slot is not None and slot<4 else (f'{ENV_ENTRY_W} {ENV_ENTRY_H}' if FORCE else '128 470') if tall or mini else ('184 188' if compact else f'{width or SLOT_W} {SLOT_H}'))
     return g.entry(title,key,{'version':1,'handleName':'Data'},f'{x} {y} {entry_size}','Yes','Hide' if visible else 'Show','Always',data+([('Menu',handle(name))] if role=='menu' else []),invalidating=visible)
 
 def home_browser(children):
@@ -1137,9 +1200,7 @@ def pick_targets(children):
 # sound section shows its 16:9 graph in the first cell row and four controls.
 def cell_position(chart,section,slot,cols=3):
     if chart=='home':
-        if slot<4:
-            macro_w=(SCREEN_RIGHT-48-36)//4
-            return 24+slot*(macro_w+12),166
+        if slot<4:return 24+slot*(HOME_MACRO_W+12),166
         return (SCREEN_RIGHT-SLOT_W)//2,ROW2
     if chart=='sample' and section==0:
         # 0.3.44: the sample picker owns the right column. The four remaining PLAY
@@ -1161,7 +1222,7 @@ def cell_position(chart,section,slot,cols=3):
             # remains AHDSR, independent of these visual positions.
             visual_order={5:0,6:1,0:2,1:3,2:4,7:5,3:6,4:7,8:8}
             col=visual_order[slot]
-            return 24+col*((SCREEN_RIGHT-48)//9),150
+            return 24+col*ENV_STEP,72
         assert slot<3,(chart,slot)
         return col_x(slot),ROW2 if FORCE else 364
     if isinstance(chart,int) and section==0:
@@ -1211,6 +1272,7 @@ else:
 for i,view in enumerate(VIEWS):
     GROUP_SLOT=view['group'] if FORCE else None
     title=view['title'];chart=view['chart'];color=view['color'];sections=view['sections'];children=[]
+    force_env_page=FORCE and view['group']==3
     SECTION_BASE=view['group'] if chart not in ('mxtable','pickgroup','picktarget') else None
     SECTION_COUNT=len(sections)
     pages.append(dict(family=view['group'],sub=view['member'],title=title,items=[x for sec in sections for x in sec['items']],chart=chart,color=color,subtitle='',sections=sections))
@@ -1240,15 +1302,15 @@ for i,view in enumerate(VIEWS):
         # 0.3.34 (user request): the oscillator pages drop the page title and the
         # version line; the tab bar and the module row already name them, and the
         # line only pushed the graph down.
-        if view['group'] in [3,4]:
+        if view['group'] in [3,4] and not force_env_page:
             children.append(label('ENVELOPE' if view['group']==3 else 'LFO',(24,72,296,38),TEXT,30))
         elif view['group']==2:
             children.append(label(title.upper(),(160,72,title_room,38),TEXT,30))
-        elif view['group']!=1 and chart not in ['effects','home'] and chart!='appearance':
+        elif view['group']!=1 and chart not in ['effects','home'] and chart!='appearance' and not force_env_page:
             # 0.0.16 (user request): APPEARANCE draws no title, neither word nor icon in the
             # content; the cog sits on its tab button and the version line owns the corner.
             children.append(label(title.upper() if chart not in ['pickgroup','picktarget'] else 'CHOOSE TARGET',(24,72,title_room,38),TEXT,30))
-        if view['group']!=1 and chart!='effects':
+        if view['group']!=1 and chart!='effects' and not force_env_page:
             if chart=='home':
                 children.append(label('AURALIS '+version,(SCREEN_RIGHT-204,72,180,24),MUTED,17,justification='right verticallyCentred'))
             elif view['group']==2:
@@ -1258,7 +1320,7 @@ for i,view in enumerate(VIEWS):
                 children.append(label('AURALIS '+version,(SCREEN_RIGHT-24-300,72,300,24),MUTED,17,justification='right verticallyCentred'))
             else:
                 children.append(label('AURALIS '+version,(24,110,150 if view['group'] in [3,4] else (min(260,section_buttons[0][1]-32) if section_buttons else 260),24),MUTED,17))
-        if view['group'] in [3,4]:
+        if view['group'] in [3,4] and not force_env_page:
             children.append(label('Selected module',(190,110,130,24),MUTED,20,value='Env Select' if view['group']==3 else 'LFO Select'))
         if chart=='home':
             for part in range(4):children.append(label('Import status',(24+part*244,134,236,26),COLORS['mod'],18,value=f'display_load_text_{part}'))
@@ -1370,7 +1432,7 @@ for i,view in enumerate(VIEWS):
                     control_color=color
                     if chart=='home':
                         if name.startswith('macro_'):control_color='mod'
-                    cell=control(name,caption,x,y,control_color,visible=None if chart=='appearance' else sec_show(section),slot=qlink_slot,width=home_width if home_width else (WAVE_SLOT_W if narrow else (SMALL_W if small else None)),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8),tall=envelope_force and slot in (0,2,3,4))
+                    cell=control(name,caption,x,y,control_color,visible=None if chart=='appearance' else sec_show(section),slot=qlink_slot,width=home_width if home_width else (WAVE_SLOT_W if narrow else (SMALL_W if small else None)),narrow=narrow,small=small,compact=envelope_force and slot in (0,2,3,4),mini=envelope_force and slot in (1,5,6,7,8),tall=envelope_force and slot in (0,2,3,4),home=chart=='home')
                 if qlink_slot is not None:
                     dict(dict(cell)['handle remapping'])['map'].append(g.obj(('key','QTarget'),('value',handle(f'Group {GROUP_SLOT} Slot {qlink_slot+1}' if GROUP_SLOT is not None else f'UI Control {qlink_slot+1}'))))
                 cells.append(cell)
@@ -1422,9 +1484,6 @@ for i,view in enumerate(VIEWS):
             # Below the second control row (ends at y = 512), like every page.
             # On the Force the second row owns the bottom band, so the bank line
             # reads between the two rows; the MPC keeps it under the grid.
-            bank_y=360 if FORCE else 520
-            children.append(label('Active bank',(24,bank_y,140,24),MUTED,18))
-            for part in range(2):children.append(label('Bank',(168+part*330,bank_y,320,24),COLORS['env'],18,value=f'active_bank_{part}'))
             # The Force already carries the LIBRARY page in the HOME tab's strip,
             # so its HOME page needs no second button. The MPC skin has no strip:
             # there this button is the only way to the library.
@@ -1611,6 +1670,9 @@ if FORCE:
             variant(f'segment-choice-{color}-{state}.png',(SEG_W,SEG_H))
             variant(f'large-fx-{state}.png',(TOGGLE_W,TOGGLE_H))
             if color in ['osc','fx']:variant(f'small-{color}-{state}.png',(SWITCH_W,SWITCH_H))
+    # Derived from the base strips above, so a clean generation works in one run.
+    make_env_knob()
+    make_env_long_fader()
 (root/'surface-pages.json').write_text(json.dumps([{k:p[k] for k in ['family','sub','title','items','chart','color','subtitle','sections']} for p in pages],indent=2))
 strip=Image.new('RGBA',(1216,4*512))
 for frame in range(512):
