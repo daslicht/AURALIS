@@ -1,20 +1,18 @@
 # Building Auralis
 
-Auralis is built with Akai's MPC Plugin Builder SDK. The SDK compiles the 32-bit and 64-bit ARM libraries for the MPC and a native library for tests on the build computer.
+Auralis is built with Akai's MPC Plugin Builder SDK. The SDK compiles the 32-bit and 64-bit ARM libraries for the MPC, a native library for tests on the build computer, and with `--desktop` the libraries for the MPC software.
 
-## 1. Get the SDK at the right commit and patch it
+## 1. Get the SDK snapshot and patch it
 
-```
-git clone https://github.com/inmusic-software/mpc-plugin-builder-sdk.git
-cd mpc-plugin-builder-sdk
-git checkout febd2ca5bd9eb16c4a412837196e145566bc981b
-```
+Auralis needs the desktop/VST2 snapshot of the SDK (`docs/changelog.md` there: *Unreleased, will become 1.1*), the one that brings `build.py --desktop`, `tools/mpc_local.py`, `tools/presets.py` and `tools/signing.py`. That snapshot has no release tag and is not on the public SDK repository: https://github.com/inmusic-software/mpc-plugin-builder-sdk is at 1.1, which has only the older `--target desktop` (a generic, UI-less VST2 for the build computer) and none of `--desktop`, `mpc_local.py`, `presets.py` or `signing.py`. Get the snapshot tree from the project author.
 
-Put this repository at `plugins/Vitaleon` inside the SDK folder, then apply the patch:
+`.sdk/` holds that snapshot as a local, git-ignored copy, and the commands below use it. It is not part of this repository, so a fresh clone has no SDK; copy `.sdk/` from a machine that has it. Do not run `git checkout` or `git reset` inside `.sdk/`: its git history still ends at the old public base `febd2ca`, and a checkout would undo the update.
+
+To work inside an SDK checkout instead, put this repository at `plugins/Auralis` in the SDK folder and apply the patch:
 
 ```
-git clone https://github.com/Andersson-Audio/vitaleon.git plugins/Vitaleon
-git apply plugins/Vitaleon/sdk-patches/sdk-local-changes.patch
+git clone https://github.com/daslicht/AURALIS.git plugins/Auralis
+git apply plugins/Auralis/sdk-patches/sdk-local-changes.patch
 ```
 
 The patch adds hooks to the SDK framework that Auralis needs (state restore as one transaction, a program list that can change, parameter writes without callbacks). [sdk-patches/README.md](sdk-patches/README.md) explains each change. Without it Auralis does not compile.
@@ -23,23 +21,31 @@ Follow the SDK's own `GETTING_STARTED.md` to install its toolchain.
 
 ## 2. Build
 
-From the SDK folder:
+From this repository, with `.sdk/` as the SDK:
 
 ```
-python tools/build.py plugins/Vitaleon
+python3 .sdk/tools/build.py . --desktop
 ```
 
-The result is `plugins/Vitaleon/build/AnSolas - VST - Auralis/`, ready to copy into `VST2 Plugins` on a drive. The build takes about five minutes on a current machine.
+That writes `build/AnSolas - VST - Auralis/` with the two ARM libraries for the MPC — and with `--desktop` also the four desktop libraries (macOS arm64 and Intel, Windows Intel and ARM), which the output `plugin.json` lists as `macOS-arm64`, `macOS-intel64`, `windows-intel64` and `windows-arm64`. A build without `--desktop` removes those libraries and their keys again. The native test library is separate, at `build/native/auralis.dylib`. A full `--desktop` build takes about 80 seconds on Apple silicon (measured).
+
+The desktop libraries need MPC software 3.10.2 or later. Built on a Mac, the macOS bundles are ad-hoc signed; the Windows DLLs and the ARM libraries are unsigned, which is how the MPC and the MPC software load them. Off a Mac the build summary says which of the four are signed and which are not. The desktop builds have not been tested in the MPC software yet; the ARM libraries are the tested target.
+
+Inside an SDK checkout the same command is `python tools/build.py plugins/Auralis --desktop`.
+
+The result is ready to copy into `VST2 Plugins` on a drive, or to install into the MPC software with `python3 .sdk/tools/mpc_local.py install .` (MPC 3.10.2 or later), then *Tools > Rescan 'External' Plugins*.
 
 ## 3. Tests
 
-All from `plugins/Vitaleon`. They need a C++17 `clang++` or `g++` and Python 3 with Pillow.
+All from the project folder. They need a C++17 `clang++` or `g++` and Python 3 with Pillow. `tests/run_full_checks.py` looks for the SDK two levels above the project, which is the layout inside an SDK checkout; from this repository point `MPC_SDK` at `.sdk`, as the first row below does.
 
 | Command | What it checks |
 |---|---|
-| `python tests/run_full_checks.py` | The plugin through its exported entry point: import, banks, library, state save and restore, graphs, matrix, CPU guard |
+| `MPC_SDK=$PWD/.sdk python3 tests/run_full_checks.py` | The plugin through its exported entry point: import, banks, library, state save and restore, graphs, matrix, CPU guard |
 | `python tools/check_surface.py` and the other `tools/check_*.py` | The generated skin: bindings, step counts, touch targets, duplicates, no baked run-time lists |
 | `python tools/check_skin_refs.py` | Every image the six shipped skins name exists, for both layouts and both themes, not only the active one |
+
+The SDK's `host_sim <plugin> test` exercises the native library. It plays with every parameter, including `library_save`, and can rewrite `Content/Presets/User/Init.vital` in the folder it runs against; set `MPC_PLUGIN_FOLDER` to a copy if the tree has to stay clean. With a real `Content/` installed it can also report an extra failure on a status proxy (for example `display_load_text_0`); that is a timing artefact, not a state loss.
 
 ## Content
 
@@ -50,7 +56,7 @@ A build made from this repository has an empty `Content` folder apart from short
 `skins/TUI.json` (MPC) and `skins/TUI - Force.json` (Force) are generated by `tools/generate_surface.py`, with their images and the Q-Link maps `skins/Q-Links.json` and `skins/Q-Links - Force.json`. The generator reads `build/params.json`, which a build writes. So: build once, run the generator, run the `check_*.py` tools, build again. Do not run the generator while a build is compiling; it also writes `src/SurfaceMap.h`, which the plugin compiles in, so a changed slot list needs the second build.
 
 ```
-export PYTHONPATH=tools:<sdk>/tools
+export PYTHONPATH=tools:.sdk/tools
 python tools/generate_surface.py                                           # MPC, 1000 px safe area
 VITALEON_VARIANT=force VITALEON_SAFE_RIGHT=1256 python tools/generate_surface.py
 ```

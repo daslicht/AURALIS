@@ -1,5 +1,5 @@
 diff --git a/framework/mpc_plugin.h b/framework/mpc_plugin.h
-index dbf239b..854f8cb 100644
+index 1f96b6a..fbd60b6 100644
 --- a/framework/mpc_plugin.h
 +++ b/framework/mpc_plugin.h
 @@ -338,6 +338,12 @@ struct Program
@@ -22,7 +22,7 @@ index dbf239b..854f8cb 100644
 +    // Optional notification after a complete chunk/program restore. Parameter
 +    // stores only here; expensive work must be staged away from the audio thread.
 +    virtual void stateRestored(uint32_t savedParameterCount, bool hasExtra) { (void)savedParameterCount; (void)hasExtra; }
-+    virtual void restoreParameter(int index,float normalized){setNormalised(index,normalized);}
++    virtual void restoreParameter(int index, float normalized) { setNormalised(index, normalized); }
 +    virtual void beginStateTransaction(bool writing) { (void)writing; }
 +    virtual void endStateTransaction(bool writing) { (void)writing; }
 +    virtual void programSelected(int index) { (void)index; }
@@ -58,7 +58,7 @@ index dbf239b..854f8cb 100644
          for (uint32_t k = 0; k < n; ++k)
          {
              if (pos >= size) return false;
-@@ -526,37 +545,44 @@ public:
+@@ -526,19 +545,24 @@ public:
              uint32_t bits; getU32(bits); float plain; std::memcpy(&plain, &bits, 4);
              float norm = -1.0f;
              if (version >= 2) { if (pos + 4 > size) return false; getU32(bits); std::memcpy(&norm, &bits, 4); }
@@ -86,6 +86,9 @@ index dbf239b..854f8cb 100644
          stateLoadPending_.store(true, std::memory_order_release);
          return true;
      }
+@@ -637,20 +661,23 @@ public:
+         return 0;
+     }
  
 -    int numPrograms() const { return programs_.empty() ? 1 : (int)programs_.size(); }
 +    virtual int numPrograms() const { return programs_.empty() ? 1 : (int)programs_.size(); }
@@ -105,12 +108,13 @@ index dbf239b..854f8cb 100644
          currentProgram_ = i;
          const Program& p = programs_[(size_t)i];
 -        for (int k = 0; k < numParams() && k < (int)p.plainValues.size(); ++k) set(k, p.plainValues[(size_t)k]);
-+        for (int k = 0; k < numParams() && k < (int)p.plainValues.size(); ++k) restoreParameter(k,params_[(size_t)k].toNormalised(p.plainValues[(size_t)k]));
++        for (int k = 0; k < numParams() && k < (int)p.plainValues.size(); ++k)
++            restoreParameter(k, params_[(size_t)k].toNormalised(p.plainValues[(size_t)k]));
 +        programSelected(i);
          stateLoadPending_.store(true, std::memory_order_release);
      }
  
-@@ -619,7 +645,7 @@ protected:
+@@ -713,7 +740,7 @@ protected:
      std::vector<Param> params_;
      std::vector<std::atomic<float>*> values_;   // heap-allocated so the vector can grow during construction
      std::vector<Program> programs_;
@@ -120,14 +124,14 @@ index dbf239b..854f8cb 100644
      int blockSize_ = 128;
      bool prepared_ = false;
 diff --git a/tools/build.py b/tools/build.py
-index cdbbe32..3a53490 100644
+index 32083cf..dc29299 100644
 --- a/tools/build.py
 +++ b/tools/build.py
-@@ -375,6 +375,8 @@ class Builder:
+@@ -403,6 +403,8 @@ class Builder:
          flags.append("-I" + os.path.join(self.project, "src"))
          for d in self.args.define or []:
              flags.append("-D" + d)
-+        # Local addition (Vitaleon): extra compiler flags for measured A/B builds.
++        # Local addition (Auralis): extra compiler flags for measured A/B builds.
 +        flags += os.environ.get("MPC_EXTRA_CXXFLAGS", "").split()
          return flags
  
