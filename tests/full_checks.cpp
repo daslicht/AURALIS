@@ -1092,19 +1092,42 @@ int main(int argc,char** argv){
     native->testRefreshNavigation();
     check(std::abs(native->getNormalised(id("ui_g2_slot_0"))-native->getNormalised(c1))<1e-6,
           "the audio refresh repairs a stale group target without a parameter change");}
+   // The echo guard must drop only the host echo of the value the plugin announced.
+   // A Track QControl write arms it; a user turn inside the 500 ms window writes a
+   // different value and must still reach the sound.
+   {const int frame=native->controlIndex("osc_1_wave_frame"),slot=id("ui_g1_slot_0");
+    native->set(id("ui_gpage_1"),0);native->set(id("ui_page"),3);native->set(id("ui_section"),0);waitNative();
+    native->setNormalised(frame,.25f);
+    native->setNormalised(slot,.65f);
+    check(std::abs(native->getNormalised(frame)-.65f)<1e-6,
+          "a real Q-Link turn inside the echo window reaches the sound");
+    // A late echo of the old announced value must not undo the turn.
+    native->setNormalised(slot,.25f);
+    check(std::abs(native->getNormalised(frame)-.65f)<1e-6,
+          "a late host echo does not undo the turn");
+    // The announced value itself stays an echo: move the sound behind the slot's back,
+    // then write the value the host would echo back.
+    native->setNormalised(frame,.3f);
+    native->publishNormalised(frame,.8f);
+    native->setNormalised(slot,.3f);
+    check(std::abs(native->getNormalised(frame)-.8f)<1e-6,
+          "the host echo of the announced value is still ignored");}
    // 0.3.48 (user report): a preset restores ui_page/ui_section without a
-   // callback, so uiTargets_ can still hold HOME/PLAY while the host's section
-   // handle already shows HOME/MACROS. The group Q-Link must use the group's
-   // targets; before this fix it wrote Home Master and the macro slot snapped
-   // back to 0.
+   // callback, so uiTargets_ can still hold the page it had before while the
+   // host's section handle already names the restored section. The group Q-Link
+   // must use the group's targets; before this fix it wrote Home Master and the
+   // macro slot snapped back to 0. HOME has one section now, so a restored
+   // section of 2 is exactly the stale handle the group path must ignore.
    {const int macro=native->controlIndex("macro_control_1"),volume=native->controlIndex("volume");
     check(macro>=0&&volume>=0,"the home macro and master controls exist");
     native->set(id("ui_page"),0);native->set(id("ui_section"),0);native->set(id("ui_group"),0);
     native->publishNormalised(id("ui_gpage_0"),0);
     native->publishNormalised(id("ui_gsec_0"),0);waitNative();
-    native->setNormalised(macro,0);native->setNormalised(volume,.25f);waitNative();
+    // The restore writes the parameters, not the host: publishNormalised is the
+    // path restoreParameter takes, so it arms no host-echo guard either.
+    native->publishNormalised(macro,0);native->publishNormalised(volume,.25f);waitNative();
     // The restore writes the section parameters only; the host's own handle
-    // already says MACROS (2).
+    // still holds 2, which HOME's single section clamps to PLAY.
     native->publishNormalised(id("ui_section"),native->param(id("ui_section")).toNormalised(2));
     native->publishNormalised(id("ui_gsec_0"),native->param(id("ui_gsec_0")).toNormalised(2));waitNative();
     const float masterBefore=native->getNormalised(volume);
@@ -1303,11 +1326,14 @@ int main(int argc,char** argv){
   // the control it wrote. 0.3.23: while a control moves, the plugin calls the host not
   // once (0.3.21 redrew the page on every change and all controls stuttered; 0.3.22 sent
   // audioMasterAutomate on every change and the controls felt sluggish on the device).
-  {native->set(id("visuals"),0);native->set(id("ui_page"),0);native->set(id("ui_section"),0);
+  {native->set(id("visuals"),0);native->set(id("ui_page"),3);native->set(id("ui_section"),0);
    auto idle=[&](int blocks){for(int i=0;i<blocks;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}};
    auto rest=[&]{for(int i=0;i<1000&&!native->testSlotsAtRest();++i)idle(1);idle(20);};
    auto named=[&](const std::string& name){for(int p=0;p<native->numParams();++p)if(native->param(p).name==name)return p;return -1;};
-   int knob=id("ui_knob_0"),sound=id("home_0"),volume=native->controlIndex("volume");effect->setParameter(effect,knob,.5f);rest();
+   // OSC 1 > SOUND: slot 1 turns the wave frame, slot 6 the phase (the second knob group).
+   int knob=id("ui_knob_0"),sound=native->controlIndex("osc_1_wave_frame");
+   check(native->displayText(knob)==native->displayText(sound),"the first Q-Link on the OSC 1 SOUND page mirrors the wave frame");
+   effect->setParameter(effect,knob,.5f);rest();
    unsigned shown=displayUpdates.load(),calls=automateCalls.load();float turned=.8f;automatedTarget.store(-1);
    for(int step=1;step<=20;++step){effect->setParameter(effect,knob,.5f+step*.015f);idle(2);}
    std::this_thread::sleep_for(std::chrono::milliseconds(60));
@@ -1315,16 +1341,21 @@ int main(int argc,char** argv){
    check(automateCalls.load()>calls,"a moving control follows on the host while it turns");
    check(std::abs(native->getNormalised(sound)-turned)<1e-5&&std::abs(effect->getParameter(effect,knob)-turned)<1e-5,"a Q-Link turn reaches the sound and the slot keeps the value the host wrote");
    rest();
-   check(automateCalls.load()>=calls+1&&automatedTarget.load()==volume&&displayUpdates.load()==shown,"a rested control announces its sound parameter and keeps the page unredrawn");
+   check(automateCalls.load()>=calls+1&&automatedTarget.load()==sound&&displayUpdates.load()==shown,"a rested control announces its sound parameter and keeps the page unredrawn");
    check(native->getInt(id("ui_bank"))==0,"the first four Q-Links are group 1");
    // Another knob group: the frame parameter is announced at once, the page redrawn at rest.
    unsigned framed=readoutUpdates.load();shown=displayUpdates.load();
+   check(native->displayText(id("ui_knob_5"))==native->displayText(native->controlIndex("osc_1_phase")),"the sixth Q-Link on the OSC 1 SOUND page mirrors the phase");
    for(int step=0;step<10;++step){effect->setParameter(effect,id("ui_knob_5"),.3f+step*.01f);idle(2);}
    check(native->getInt(id("ui_bank"))==1&&readoutUpdates.load()==framed+1&&displayUpdates.load()==shown,"a knob of the second group moves the Q-Link frame without a page redraw while it turns");
    rest();check(displayUpdates.load()==shown+1,"the page is redrawn once after the knob group changed and the control rests");
    effect->setParameter(effect,knob,turned);rest();check(native->getInt(id("ui_bank"))==0,"a knob of the first group moves the frame back");
    // Small Q-Link increments on a stepped control add up instead of snapping back to the step.
-   {int voices=named("Voices"),slot=id("ui_knob_1");native->set(voices,4);idle(10);float start=effect->getParameter(effect,slot);int count=native->getInt(voices);
+   // The VOICES page's first slot turns the Voices list.
+   native->set(id("ui_page"),1);native->set(id("ui_section"),0);idle(10);
+   {int voices=named("Voices"),slot=id("ui_knob_0");native->set(voices,4);idle(10);
+    check(native->displayText(slot)==native->displayText(voices),"the first Q-Link on the VOICES page mirrors the voice list");
+    float start=effect->getParameter(effect,slot);int count=native->getInt(voices);
     for(int step=1;step<=24;++step){effect->setParameter(effect,slot,effect->getParameter(effect,slot)+.004f);idle(3);}
     check(std::abs(effect->getParameter(effect,slot)-(start+.096f))<1e-4&&native->getInt(voices)==count+1,"small Q-Link increments on a stepped control add up");rest();
     // 0.3.24: the voice control ends at eight, also for a project saved with more.

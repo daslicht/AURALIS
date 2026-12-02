@@ -322,8 +322,12 @@ inline void Vitaleon::parameterChanged(int index,float plain){
     if(!ready_)return;
     const long long echoUntil=trackEchoUntilMs_.load(std::memory_order_relaxed);
     if(index==trackEchoSlot_.load(std::memory_order_relaxed)&&nowMs()<=echoUntil){
-        publishNormalised(index,trackEchoValue_.load(std::memory_order_relaxed));
-        return;
+        const float echo=trackEchoValue_.load(std::memory_order_relaxed);
+        // Only the host echoing the value this plugin announced is dropped. A real
+        // turn writes a different value and falls through to its target; the guard
+        // stays armed for the announced value until its window ends, so a late echo
+        // cannot undo that turn.
+        if(std::fabs(plain-echo)<=kTrackEchoTolerance){publishNormalised(index,echo);return;}
     }
     listStep(index,plain);
     if(index==themeBlue_||index==themeGold_){skinThemeChanged(index,plain);return;}
@@ -481,7 +485,7 @@ inline void Vitaleon::parameterChanged(int index,float plain){
             const int slot=slots[0];
             trackEchoSlot_.store(slot,std::memory_order_relaxed);
             trackEchoValue_.store(getNormalised(slot),std::memory_order_relaxed);
-            trackEchoUntilMs_.store(nowMs()+500,std::memory_order_relaxed);
+            trackEchoUntilMs_.store(nowMs()+kTrackEchoMs,std::memory_order_relaxed);
             trackDisplaySlot_.store(slot,std::memory_order_relaxed);
             trackEditMs_.store(nowMs(),std::memory_order_relaxed);
         }

@@ -400,7 +400,7 @@ inline void Vitaleon::flushSlotNotifications(){
         if(trackSlot>=0){
             trackEchoSlot_.store(trackSlot,std::memory_order_relaxed);
             trackEchoValue_.store(getNormalised(trackSlot),std::memory_order_relaxed);
-            trackEchoUntilMs_.store(trackNow+500,std::memory_order_relaxed);
+            trackEchoUntilMs_.store(trackNow+kTrackEchoMs,std::memory_order_relaxed);
             notifyHostParameterChanged(trackSlot);
             trackDisplaySentMs_.store(trackNow,std::memory_order_relaxed);
         }

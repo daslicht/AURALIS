@@ -168,6 +168,10 @@ private:
     // redraw only once the control has rested for kSlotRestMs.
     static constexpr int kSlotRestMs=300;
     static constexpr int kSlotLiveMs=40;
+    // How long a value the plugin announced stays an echo the host may write back.
+    // The tolerance covers host float rounding; a real turn is one wheel step away.
+    static constexpr long long kTrackEchoMs=500;
+    static constexpr float kTrackEchoTolerance=1e-3f;
     std::array<std::atomic<int>,16> slotAutomated_{}; // sound parameter of a moved slot, -1 none
     std::atomic<int> slotStepped_{-1};                // switch or list that stepped: redraw it now
     std::atomic<bool> bankChanged_{false},bankRedraw_{false};
