@@ -300,7 +300,7 @@ inline void Vitaleon::serviceRandomMidi(){
     flashRandomPress();
     const int file=drawRandomFile();
     if(!file){
-        {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=favouritesFiltered()?"No favourites yet.":"No presets installed.";}
+        {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=randomEmptyMessage();}
         setLoadStatus(2);return;
     }
     loadFileIndex(file);
@@ -448,6 +448,18 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=(wanted?"Favourite: ":"Favourite removed: ")+name;}
         setLoadStatus(0);refresh();return true;
     }
+    if(index==libraryCategory_){
+        // A view of the dice, not a bank (0.0.26, user request): every further deal
+        // only uses sounds whose name carries the chosen category in front of its first
+        // '_'. The next deal clears the deck, because the category changed -- even
+        // when the filtered pool is the same list. The status line says which
+        // category the dice is on.
+        const int category=presetCategory();
+        {std::lock_guard<std::mutex> lock(stateMutex_);
+         loadMessage_=category==0?"Random preset: every category.":std::string("Random preset: ")+kPresetCategories[category]+" only.";}
+        setLoadStatus(0);
+        return true;
+    }
     if(index==libraryRandom_){
         // One tap is one write with the value 1; the handle goes straight back to 0.
         // Acting only on 1 means a host that also reports the release cannot start a
@@ -457,7 +469,7 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         flashRandomPress();
         const int file=drawRandomFile();
         if(!file){
-            {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=favouritesFiltered()?"No favourites yet.":"No presets installed.";}
+            {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=randomEmptyMessage();}
             setLoadStatus(2);return true;
         }
         loadFileIndex(file);return true;
@@ -512,6 +524,36 @@ inline bool Vitaleon::formatLibrary(int index,std::string& out){
     }
     return false;
 }
+// One clamp for the choice parameter (0.0.26, user request): the value the host wrote,
+// kept inside the five categories even if an old project or a stray write sends more.
+inline int Vitaleon::presetCategory()const{
+    return libraryCategory_>=0?mpc::clamp(getInt(libraryCategory_),0,4):0;
+}
+// One category per prefix (0.0.26, user request): the text in front of the first '_'
+// of the sound's name (BA_PsyBass1 is BA, PAD_Paradise is PAD), compared without
+// case. A name without a prefix belongs to no category, so only "All" deals it.
+inline bool Vitaleon::categoryMatches(int file)const{
+    const int category=presetCategory();
+    if(category<=0)return true;
+    if(file<=0||file>=int(assets_[0].size()))return false;
+    const std::string& name=assets_[0][size_t(file)].name;
+    const size_t cut=name.find('_');
+    if(cut==std::string::npos)return false;
+    std::string prefix=name.substr(0,cut);
+    for(auto& c:prefix)c=char(std::toupper((unsigned char)c));
+    return prefix==kPresetCategories[category];
+}
+inline std::string Vitaleon::randomEmptyMessage()const{
+    // The reason the dice found nothing, so the status line never says "no presets"
+    // while the plugin has sounds (or hearts) the chosen category does not hold. An
+    // empty heart set stays "No favourites yet." whatever the category: no heart is
+    // missing from the category, there are none at all.
+    const int category=presetCategory();
+    if(favouritesFiltered())
+        return category>0&&favouriteCount()>0?"No favourites in this category.":"No favourites yet.";
+    if(category>0)return "No presets in this category.";
+    return "No presets installed.";
+}
 inline int Vitaleon::drawRandomFile(){
     // The deck always covers every installed sound and not the bank that happens to be
     // open: the bank selector follows browsing, so a bank-scoped deck would quietly
@@ -527,6 +569,17 @@ inline int Vitaleon::drawRandomFile(){
         std::lock_guard<std::mutex> favouritesLock(favouritesMutex_);
         files=favouritesFiles_;
     }else if(!libraryBanks_.empty())files=libraryBanks_[0].files;
+    // The category is part of the pool, so switching it starts a new cycle and every
+    // sound of the category plays once before any of them can repeat. The category
+    // the deck was built for clears it even when the filtered list equals the old
+    // pool (All to BA while every installed sound is BA), which the pool comparison
+    // below alone would not see.
+    const int category=presetCategory();
+    if(category!=randomDeckCategory_){
+        randomDeckCategory_=category;
+        randomDeck_.clear();randomDeckPool_.clear();randomDrawn_=0;
+    }
+    if(!files.empty())files.erase(std::remove_if(files.begin(),files.end(),[this](int file){return !categoryMatches(file);}),files.end());
     if(files.empty()){randomDeck_.clear();randomDeckPool_.clear();randomDrawn_=0;return 0;}
     if(randomDeckPool_!=files){
         randomDeckPool_=files;

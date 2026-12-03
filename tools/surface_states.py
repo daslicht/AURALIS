@@ -124,6 +124,26 @@ def audit():
                 if label['kind']!='Label':continue
                 a,c,d,f=label['box']
                 if min(r,d)>max(x,a) and min(b,f)>max(y,c):errors.append((page,section,'label intercepts control',control['name'],label['name']))
+        if page==2:
+            # 0.0.26: the LIBRARY command row is one strip. The category cell scales with
+            # the row on the Force; a scaled position with an unscaled cell left a 41 px
+            # hole before INIT. Tie the strip together so no width edit can open one.
+            # The row is read from the page's own view component: the cell is a component
+            # instance, so expand() replaces it with its children and the row would show
+            # its box as a hole.
+            row=[]
+            for entry in tab_entries(page):
+                if entry['componentData']['type']!=f'view-{page}':continue
+                offset=int(entry['bounds']['bounds'].split()[1])
+                for child in DEFS.get(f'view-{page}',{}).get('componentsData',[]):
+                    b=child['bounds']['bounds']
+                    if not isinstance(b,str):continue
+                    x,y,w,h=map(int,b.split())
+                    if y+offset==76 and h==52:row.append((x,y+offset,x+w,y+offset+h))
+            row=sorted(set(row))
+            if len(row)>3:
+                gaps=[b[0]-a[2] for a,b in zip(row,row[1:])]
+                if max(gaps)>12 or row[-1][2]>SAFE_RIGHT:errors.append((page,section,'command row leaves a hole',row,gaps))
         if not GROUP_MODEL:
             foot=[e for e in leaves if e['kind']=='Button' and e['box'][1]==568]
             if len(foot)!=7:errors.append((page,section,'footer groups',len(foot)))

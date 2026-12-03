@@ -186,6 +186,11 @@ inline void Vitaleon::createControls(){
     // display-only readout appended last, so no index moves: the host picks the pressed
     // frame of the button filmstrip from its value, and the command handle stays 0.
     librarySaveFlash_=addReadout("library_save_flash");
+    // 0.0.26 (user request): the random preset deals only sounds of one category.
+    // Appended after every other parameter, as always, so no existing index moves. The
+    // skin gives it five replacementStrings; the data wheel steps through them, which
+    // is what the MPC's ComboBox cannot do for a VST parameter (ui-reference 6.8).
+    {auto p=mpc::choiceParam("library_category","Preset Category",std::vector<std::string>(std::begin(kPresetCategories),std::end(kPresetCategories)),0);p.automatable=false;libraryCategory_=addParam(p);}
     publishSkinThemes();
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every

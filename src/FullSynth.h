@@ -87,7 +87,7 @@ public:
     // Held-key bookkeeping, for the tests: a stray entry becomes a sustained voice the
     // next time a rebuild replays the held keys.
     int testHeld(int channel,int note)const{return held_[channel*128+note].load();}
-    void testSeedRandom(uint32_t seed){std::lock_guard<std::mutex> lock(randomDeckMutex_);randomRng_.seed(seed);randomDeck_.clear();randomDeckPool_.clear();randomDrawn_=0;}
+    void testSeedRandom(uint32_t seed){std::lock_guard<std::mutex> lock(randomDeckMutex_);randomRng_.seed(seed);randomDeck_.clear();randomDeckPool_.clear();randomDrawn_=0;randomDeckCategory_=-1;}
     // Re-read the favourites file, for the checks: same path as a fresh instance.
     void testReloadFavourites(){loadFavourites();refreshLibrary();}
     int testFocusedFile(){
@@ -107,6 +107,8 @@ public:
             if(assets_[0][i].path==selectedAsset_.path&&assets_[0][i].entry==selectedAsset_.entry)return int(i);
         return -1;
     }
+    // The name a deck card stands for, so a check can prove which sound was dealt.
+    std::string testPresetName(int file)const{return file>0&&file<int(assets_[0].size())?assets_[0][size_t(file)].name:std::string();}
     std::string testFavouritesPath()const{return favouritesPath();}
     // A fresh instance starts with the parameters at their default and fills the learned
     // keys from MidiLearn.json, exactly like the constructor does.
@@ -375,6 +377,13 @@ private:
     // service thread, so the lit look comes from this display readout, like the dice.
     int librarySaveFlash_=-1;
     std::atomic<bool> presetSavePending_{false};
+    // The random preset deals only sounds of one category (0.0.26, user request): the
+    // text in front of the first '_' of a sound's name (BA_PsyBass1 is BA, PAD_Paradise
+    // is PAD). The skin gives this parameter kPresetCategories replacementStrings, so
+    // the MPC treats it as a discrete choice: the value cell shows one category (one
+    // line) and the data wheel steps it, as it steps the LIBRARY rows' list.
+    static constexpr const char* kPresetCategories[5]={"All","BA","PA","PAD","LD"};
+    int libraryCategory_=-1;
     // A host that dumps or restores parameters writes values before it ever prepares
     // audio; SAVE must not put files on disk from such a write.
     std::atomic<bool> prepared_{false};
@@ -403,6 +412,10 @@ private:
     bool favouritesFiltered()const;
     std::mutex randomDeckMutex_;
     std::vector<int> randomDeck_,randomDeckPool_;size_t randomDrawn_=0;
+    // The category the deck was built for (0.0.26): a new category clears the deck
+    // even when the filtered pool it deals is the same list, so every switch starts
+    // a fresh cycle.
+    int randomDeckCategory_=-1;
     std::mt19937 randomRng_{std::random_device{}()};
     // Deadline that ends the press flash of the dice, in the same style as
     // browserLoadDue_: written by the tap, extended while a load runs, cleared by the
@@ -638,6 +651,9 @@ private:
     void focusLibraryOnFile(int file);
     void pointProgramAtFile(int file);
     int drawRandomFile();
+    int presetCategory()const;
+    bool categoryMatches(int file)const;
+    std::string randomEmptyMessage()const;
     void flashRandomPress();
     void flashSavePress();
     // The press flash both LIBRARY one-shots share: publish 0.5, tell the host, end it on time.

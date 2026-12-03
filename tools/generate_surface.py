@@ -118,6 +118,12 @@ SCREEN_RIGHT=1256 if FORCE else 1000
 HOME_MACRO_W=(SCREEN_RIGHT-48-36)//4
 KNOB=120 if FORCE else 112
 FADER_W,FADER_H=(372,64) if FORCE else (300,56)
+# 0.0.26 (user request): the random preset deals only sounds of one category. A step
+# cell between FAVS and INIT shows one line and the data wheel steps it -- the same
+# discrete-step control the LIBRARY rows use for their table list (ui-reference 3.3 and
+# 6.3). The MPC opens no ComboBox for a VST parameter, and a MenuOverlay list came
+# up empty on the Live II, so the cell is no list overlay either.
+CATEGORY_W,CATEGORY_H=120,52
 KNOB_SMALL=64 if FORCE else 56
 # 0.3.54 (user request): the Force ENV tab bar already names the module, so its
 # ENVELOPE heading and the AURALIS/selected-module line are gone. The nine
@@ -901,7 +907,7 @@ def add_table(c):
             # The wheel handle is invisible, like the LIBRARY one: it sits at the right
             # edge, where no text covers it, and the row frame shows where the list
             # stands. The instance remaps its Data handle onto Table Step.
-            ent('Wheel handle','Knob',{'version':4,'knobType':'ValueSlider','textStyle':dict(sdk_label_data('Text',TEXT,20,'horizontallyCentred verticallyCentred'))['textStyle'],'dragOrientation':'Vertical','handleName':'Data'},(w-8,1,8,8)),
+            ent('Wheel handle','Knob',wheel_handle_data(),(w-8,1,8,8)),
         ]
         # The tap is the load: the handler is the same row command the old transparent
         # button wrote, so the plugin loads the entry without a second press.
@@ -940,7 +946,7 @@ def add_sample_list(c):
             label('Sample row name',(6,38,text_w,26),TEXT,20,value=f'sample_row_{row}_name'),
             # Invisible, like the table rows: it carries the wheel, the frame shows the
             # loaded entry.
-            ent('Wheel handle','Knob',{'version':4,'knobType':'ValueSlider','textStyle':dict(sdk_label_data('Text',TEXT,20,'horizontallyCentred verticallyCentred'))['textStyle'],'dragOrientation':'Vertical','handleName':'Data'},(w-8,1,8,8)),
+            ent('Wheel handle','Knob',wheel_handle_data(),(w-8,1,8,8)),
         ]
         actions=[g.action('Mouse Down','Toggle Switch',handle(f'Select Sample Row {row+1}'),'')]
         key=f'sample-row-{row+1}'
@@ -1010,6 +1016,26 @@ def add_appearance(c):
     c.append(label('BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+126,col,22),MUTED,16))
     c.append(label('RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.',(24,top+150,col,22),MUTED,16))
     c.append(label('PARAMETERS',(24,ROW2-34,full(200),24),MUTED,18))
+def wheel_handle_data(justification='horizontallyCentred verticallyCentred'):
+    # The invisible ValueSlider every list row carries as its value widget: a tap on the
+    # row reaches a Knob and the data wheel steps the list (ui-reference 3.3, 5.2, 6.3).
+    return {'version':4,'knobType':'ValueSlider','textStyle':dict(sdk_label_data('Text',TEXT,20,justification))['textStyle'],'dragOrientation':'Vertical','handleName':'Data'}
+def category_cell(c,x,y,w):
+    # One focus stop per slot, like every other cell (ui-reference 5.2): the entry of the
+    # whole cell takes the hardware focus and its children do not. The value label inside
+    # is bound through the component's own Data handle, so a tap anywhere steps nothing
+    # and the data wheel walks the five categories. A double tap and Enter open the
+    # standard value overlay, like any knob; no second list overlay is defined.
+    h,title=CATEGORY_H,'Preset Category'
+    # The invisible wheel handle is the value widget every interactive slot needs (the
+    # LIBRARY rows carry the same 8x8 ValueSlider on Table Step), so the tap reaches a
+    # Knob and the data wheel has something to turn; the label above it reads the choice.
+    children=[g.entry('focus','Focus',g.focus_data(COLORS['osc']),(0,0,w,h),'No','Show','WhenFocussed'),
+        label('CATEGORY',(0,4,w,18),MUTED,16,justification='horizontallyCentred'),
+        ent('value','Label',g.label_data('Value',COLORS['osc'],22,'horizontallyCentred'),(0,24,w,24)),
+        g.entry('Wheel handle','Knob',wheel_handle_data('horizontallyCentred'),f'{w-8} 0 8 8','No','Show','Always')]
+    definitions.append(g.obj(('key','library-category'),('value',g.component_definition(g.control_actions('value overlay'),children,'00000000'))))
+    c.append(g.entry(title,'library-category',{'version':1,'handleName':'Data'},f'{x} {y} {w} {h}','Yes','Show','Always',[('Data',caption_handle(title,title))]))
 def add_library(c):
     # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | action.
     # Rows offer OPEN for folders and banks. Sounds load when the wheel rests on them,
@@ -1059,7 +1085,7 @@ def add_library(c):
             label('File name',(100,by+4,action_x-124,44),TEXT,24,value=f'storage_row_{row*2+1}'),
             # The wheel handle is invisible: it sits at the right edge, where no label
             # covers it, and is never drawn -- the row frame shows where the list stands.
-            ent('Wheel handle','Knob',{'version':4,'knobType':'ValueSlider','textStyle':dict(sdk_label_data('Text',TEXT,20,'horizontallyCentred verticallyCentred'))['textStyle'],'dragOrientation':'Vertical','handleName':'Data'},(row_w-8,1,8,8)),
+            ent('Wheel handle','Knob',wheel_handle_data(),(row_w-8,1,8,8)),
             # The heart sits between the name and OPEN: 64 px wide is the touch minimum,
             # and OPEN keeps its full 156 px on both screens.
             *heart_button(f'Favourite row {row+1}',heart_x,by,heart_w,52,f'Favourite Row {row+1}',f'library_favourite_state_{row}',focus=False),
@@ -1081,8 +1107,14 @@ def add_library(c):
     # it left, so the row still ends at 992 and no hole appears where it stood.
     # 0.0.24 (user request): UP shows a folder instead of the word; a folder already says
     # what the button opens, so it needs no arrow.
-    c.append(nav_button('DRIVES',sx(24),76,full(176),52,'Drives'))
-    c.append(nav_button('UP',sx(208),76,full(160),52,'Up Folder',icon='folder'))
+    # 0.0.26 (user request): the category step cell sits between FAVS and INIT, and the
+    # four commands left of it take the width it needs: 140 + 124 + 68 + 68 + 88 + 88 +
+    # 120 + 96 + 96 = 888, plus 8 gaps of 8, ends at 976 <= 992. Every button keeps
+    # the 64 x 52 touch minimum (nav_images shrinks the caption to fit). The cell itself
+    # is 120 x 52 on the MPC and scales with the row on the Force (150 x 52), so no
+    # hole opens where the scaled positions would leave one.
+    c.append(nav_button('DRIVES',sx(24),76,full(140),52,'Drives'))
+    c.append(nav_button('UP',sx(172),76,full(124),52,'Up Folder',icon='folder'))
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
@@ -1091,19 +1123,23 @@ def add_library(c):
     # 0.0.23 (user request): the two browser steps show an arrow instead of a word -- up
     # for the previous bank, down for the next one. The entry keeps its caption, so the
     # skin test can still find and bind it, and the command parameters do not move.
-    c.append(nav_button('PREV',sx(376),76,full(104),52,'Previous Files',icon='up'));c.append(nav_button('NEXT',sx(488),76,full(104),52,'Next Files',icon='down'))
+    c.append(nav_button('PREV',sx(304),76,full(68),52,'Previous Files',icon='up'));c.append(nav_button('NEXT',sx(380),76,full(68),52,'Next Files',icon='down'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
     # installed sound has played once). It sits after the browser commands, where a tap
     # cannot land on a drive or a bank by accident. 88 px wide: check_surface requires
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
-    c.extend(dice_button('Random preset',sx(600),76,full(88),52,'Random Preset'))
+    c.extend(dice_button('Random preset',sx(456),76,full(88),52,'Random Preset'))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
     # 0.0.24 (user request): the favourites filter wears the same heart as the rows.
-    c.append(nav_button('FAVS',sx(696),76,full(88),52,'Favourites Only',icon='heart'))
+    c.append(nav_button('FAVS',sx(552),76,full(88),52,'Favourites Only',icon='heart'))
+    # The dice only deals sounds of the category this cell shows; the cell is a step, so
+    # the value text is one category and the wheel walks the list from whichever row has
+    # the focus (the LIBRARY rows step their table list the same way).
+    category_cell(c,sx(648),76,sx(768)-sx(648))
     # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
     # and curves). Same one-shot write as the dice.
-    c.append(nav_button('INIT',sx(792),76,full(96),52,'Init Sound'))
+    c.append(nav_button('INIT',sx(776),76,full(96),52,'Init Sound'))
     # 0.3.54 (user request): SAVE writes the sound to Content/Presets/User as a .vital
     # file, and has been drawn steady since then ("a momentary write must not look switched
     # on"). 0.0.11 (user request): the tap lights it like INIT, from its own flash readout -
@@ -1111,7 +1147,7 @@ def add_library(c):
     # Open question for the next device session: steady=False is the cheap route (INIT is
     # drawn that way) and has never been tried for SAVE; if it lights without staying lit,
     # it replaces press_button, the flash readout and its tests.
-    c.extend(press_button('SAVE',sx(896),76,full(96),52,'Save Preset','library_save_flash'))
+    c.extend(press_button('SAVE',sx(880),76,full(96),52,'Save Preset','library_save_flash'))
     # 0.0.25 (user request): the bottom line carries the place and the loaded preset, and
     # nothing else -- the browser's own messages ("Choose a drive", page counts) are no longer
     # drawn. The path is the same readout the header line used, so the favourites view still

@@ -14,6 +14,9 @@ fixture=out/'test-content';presets=fixture/'Content/Presets';banks=fixture/'Cont
 def preset(cutoff,**extra):return json.dumps({'synth_version':'1.0.6','settings':{'filter_1_cutoff':cutoff,'volume':3136,**extra}})
 (presets/'01 Import Test.vital').write_text(preset(60))
 for n in range(4,11):(presets/f'{n:02} Browser Fixture.vital').write_text(preset(40+n))
+# 0.0.26: one sound per category prefix, for the random preset's category filter. The
+# BA sound carries a lowercase prefix, so the checks also prove the name is folded up.
+(presets/'ba_Category Bass.vital').write_text(preset(66));(presets/'PAD_Category Pad.vital').write_text(preset(67))
 (presets/'03 Unsupported.vital').write_text(preset(99,filter_1_model=99))
 with zipfile.ZipFile(banks/'Imported Bank.vitalbank','w',compression=zipfile.ZIP_DEFLATED) as z:z.writestr('Presets/02 Bank Test.vital',preset(77))
 with zipfile.ZipFile(banks/'Second Bank.vitalbank','w',compression=zipfile.ZIP_DEFLATED) as z:z.writestr('Presets/02 Bank Test.vital',preset(88))
