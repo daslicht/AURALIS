@@ -113,7 +113,7 @@ public:
             return favouriteCursor_>=0&&favouriteCursor_<int(visibleFiles_.size())?visibleFiles_[size_t(favouriteCursor_)]:-1;
         }
         std::lock_guard<std::mutex> lock(browserMutex_);
-        const std::string label=browserCursor_>=0&&browserCursor_<int(browser_.entries.size())?browserEntryLabel(browserCursor_):std::string();
+        const std::string label=browserEntryLabel(browserCursor_);
         if(label.empty())return -1;
         for(size_t i=1;i<assets_[0].size();++i)if(assets_[0][i].label==label)return int(i);
         return -1;
@@ -163,13 +163,20 @@ private:
     std::shared_ptr<const Catalog> activeCatalog_,initialCatalog_;
     Asset selectedAsset_,pendingAsset_;
     bool externalPresetPending_=false;
-    struct BrowserState {std::string path,root,status="Choose a drive, folder, then a bank.";std::vector<vitaleon_storage::Entry> entries;int page=0;};
+    struct BrowserState {
+        std::string path,root,status="Choose a drive, folder, then a bank.";
+        std::vector<vitaleon_storage::Entry> entries,categoryEntries;
+        int page=0;
+        bool bank=false;
+        bool categoryReady=false;
+        unsigned categoryRevision=0;
+    };
     // keepStatus: a refresh that a save queued must not overwrite the message the save just
     // published on the LIBRARY status line (user report: it read "OPEN a folder, LOAD a
     // sound." right after a SAVE). Every other job leaves the status its own.
     struct BrowserJob {int command;std::string path,root;int program=-1;bool keepStatus=false;};
     BrowserState browser_;
-    std::mutex browserMutex_;
+    mutable std::mutex browserMutex_;
     std::deque<BrowserJob> browserJobs_;
     std::atomic<int> browserPending_{0};
     std::atomic<int> libraryFocusPending_{-1};
@@ -241,6 +248,10 @@ private:
     bool formatStorage(int index,std::string& out);
     bool formatRouting(int index,std::string& out);
     void serviceBrowser();
+    void serviceBrowserCategory();
+    void resetBrowserCategory(); // caller holds browserMutex_
+    const std::vector<vitaleon_storage::Entry>& browserEntries()const; // caller holds browserMutex_
+    std::atomic<bool> browserCategoryPending_{false};
     void publishBrowser();
     void publishBrowserFocus(); // caller holds browserMutex_
     // Hearts of the LIBRARY rows (user report: while navigating they kept the state of
@@ -433,6 +444,8 @@ private:
     mutable std::vector<int> visibleFiles_;
     mutable int visibleBank_=-2,visibleCategory_=-1;
     mutable bool visibleFavourites_=false;
+    mutable std::string visibleFolder_;
+    mutable bool visibleFolderIsBank_=false;
     mutable unsigned visibleRevision_=0,visibleCategoryRevision_=0;
     std::atomic<unsigned> favouritesRevision_{0};
     std::atomic<unsigned> categoryRevision_{0};
@@ -705,6 +718,7 @@ private:
     int libraryFile(int row)const;
     int libraryPageCount()const;
     void ensureVisibleFiles()const;
+    int visibleFileAt(int at)const;
     int visibleCount()const;
     void loadFileIndex(int file);
     void focusLibraryOnFile(int file);

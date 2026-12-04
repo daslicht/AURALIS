@@ -85,6 +85,7 @@ inline void Vitaleon::serviceLoop(){
     while(!quit_.load()){
         if(browserPending_.load())serviceBrowser();
         serviceBrowserLoad();
+        serviceBrowserCategory();
         serviceFavouriteLoad();
         serviceRandomFlash();
         serviceSaveFlash();
@@ -580,6 +581,7 @@ inline void Vitaleon::stateRestored(uint32_t,bool){
     for(const int flash:{libraryRandomFlash_,librarySaveFlash_})
         if(flash>=0){publishNormalised(flash,0.f);notifyHostParameterChanged(flash);}
     randomFlashDue_.store(0,std::memory_order_relaxed);saveFlashDue_.store(0,std::memory_order_relaxed);
+    {std::lock_guard<std::mutex> lock(browserMutex_);resetBrowserCategory();}
     applyMidiLearn();refreshLibrary();requestService();
     {std::lock_guard<std::mutex> nav(navigationMutex_);updateNavigation();}
 }

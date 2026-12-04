@@ -72,8 +72,16 @@ inline void Vitaleon::scanAssets(){
     for(auto& group:assets_)group.push_back({"Built-in / current",""});
     const char* folders[]={"Presets","Wavetables","Samples","LFOs"};
     for(int group=0;group<4;++group){
-        const auto root=std::filesystem::path(mpc::contentPath(folders[group]));std::error_code ec;
+        auto root=std::filesystem::path(mpc::contentPath(folders[group]));
+        std::error_code ec;
         if(!std::filesystem::exists(root,ec))continue;
+        // The browser uses canonical folder paths. Match its preset identity even
+        // when the plugin was opened through an alias such as /var on macOS.
+        if(group==0){
+            const auto folder=std::filesystem::canonical(root,ec);
+            if(ec)continue;
+            root=folder;
+        }
         for(std::filesystem::recursive_directory_iterator it(root,std::filesystem::directory_options::skip_permission_denied,ec),end;it!=end&&assets_[group].size()<4096;it.increment(ec)){
             if(ec){ec.clear();continue;}if(!it->is_regular_file(ec))continue;
             std::string ext=it->path().extension().string();for(auto& c:ext)c=char(std::tolower((unsigned char)c));
@@ -81,8 +89,9 @@ inline void Vitaleon::scanAssets(){
                 assets_[group].push_back({it->path().lexically_relative(root).generic_string(),it->path().string()});
         }
     }
-    std::error_code ec;auto root=std::filesystem::path(mpc::contentPath("Banks"));
-    if(std::filesystem::exists(root,ec))for(std::filesystem::recursive_directory_iterator it(root,std::filesystem::directory_options::skip_permission_denied,ec),end;it!=end;it.increment(ec)){
+    std::error_code ec;
+    const auto root=std::filesystem::canonical(mpc::contentPath("Banks"),ec);
+    if(!ec)for(std::filesystem::recursive_directory_iterator it(root,std::filesystem::directory_options::skip_permission_denied,ec),end;it!=end;it.increment(ec)){
         if(ec){ec.clear();continue;}if(!it->is_regular_file(ec))continue;std::string ext=it->path().extension().string();for(auto& c:ext)c=char(std::tolower((unsigned char)c));if(ext!=".vitalbank"&&ext!=".zip")continue;
         try {BankArchive bank(it->path().string());for(const auto& e:bank.entries()){std::string type=std::filesystem::path(e.name).extension().string();for(auto& c:type)c=char(std::tolower((unsigned char)c));int group=type==".vital"?0:type==".vitaltable"?1:type==".vitallfo"?3:type==".wav"?(e.name.find("Wavetable")!=std::string::npos?1:2):-1;
             if(group>=0&&assets_[group].size()<4096)assets_[group].push_back({it->path().stem().string()+" / "+e.name,it->path().string(),e.name});}}

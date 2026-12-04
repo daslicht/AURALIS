@@ -206,7 +206,7 @@ inline void Vitaleon::refreshLibrary(){
         // acts on from the first repaint on (user report: no focus on start or after a load).
         // Its hearts follow those rows too: a heart tap, a MIDI toggle or a fresh file read
         // repaints them here, not only when the browser is navigated.
-        std::lock_guard<std::mutex> lock(browserMutex_);publishBrowserFocus();publishBrowserHearts();
+        std::lock_guard<std::mutex> lock(browserMutex_);publishBrowser();
     }
     float selected=float(getInt(presetSelect_))/4096,bank=float(getInt(libraryBank_))/4096;
     for(int i=0;i<2;++i){publishNormalised(librarySelectedText_+i,selected);publishNormalised(libraryBankText_+i,bank);}
@@ -244,11 +244,11 @@ inline void Vitaleon::focusLibraryOnFile(int file){
         return;
     }
     std::lock_guard<std::mutex> lock(browserMutex_);
-    for(size_t at=0;at<browser_.entries.size();++at){
+    for(size_t at=0;at<browserEntries().size();++at){
         if(browserEntryLabel(int(at))!=asset.label)continue;
         browserCursor_=int(at);browser_.page=int(at)/6;publishBrowser();return;
     }
-    if(browserJobs_.size()>=16)return;
+    if(presetCategory()>0||browserJobs_.size()>=16)return;
     BrowserJob job{asset.entry.empty()?16:17,asset.path,browser_.root,file};
     browserJobs_.push_back(std::move(job));browserPending_.fetch_add(1);
 }
@@ -371,7 +371,7 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         // the view is off the same cell pages the drive browser, so the control is never
         // a dead knob between the two modes.
         if(favouritesFiltered()){
-            favouriteCursor_=mpc::clamp(getInt(index),0,std::max(0,int(favouriteCount())-1));
+            favouriteCursor_=mpc::clamp(getInt(index),0,std::max(0,visibleCount()-1));
             favouriteLoadAt_.store(favouriteCursor_,std::memory_order_relaxed);
             favouriteLoadDue_.store(nowMs()+kBrowserLoadMs,std::memory_order_relaxed);
             refresh();return true;
@@ -381,14 +381,15 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         // Same wheel, same list: in the drive browser it walks the entries one click at a
         // time and the page follows the focus, exactly like the favourites list. Clamped to
         // the entries, so the wheel can never point past the last one.
-        const int count=int(browser_.entries.size());
+        const auto& entries=browserEntries();
+        const int count=int(entries.size());
         browserCursor_=mpc::clamp(getInt(index),0,std::max(0,count-1));
         browser_.page=browserCursor_/6;
         publish(index,float(browserCursor_));
         publishBrowser();
         // A sound under the resting wheel loads itself, like the table picker; a drive,
         // folder or bank is only focused (OPEN stays a tap, the push opens as well).
-        if(count>0&&browser_.entries[size_t(browserCursor_)].sound){browserLoadRow_.store(browserCursor_,std::memory_order_relaxed);browserLoadDue_.store(nowMs()+kBrowserLoadMs,std::memory_order_relaxed);}
+        if(count>0&&entries[size_t(browserCursor_)].sound){browserLoadRow_.store(browserCursor_,std::memory_order_relaxed);browserLoadDue_.store(nowMs()+kBrowserLoadMs,std::memory_order_relaxed);}
         else browserLoadDue_.store(0,std::memory_order_relaxed);
         return true;
     }
@@ -433,6 +434,8 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
     if(index==libraryFavouritesOnly_){
         // A view, not a bank: the LIST is filtered to hearted presets and returns to its
         // first page, so the first favourite is always the first row.
+        browserLoadDue_.store(0,std::memory_order_relaxed);
+        favouriteLoadDue_.store(0,std::memory_order_relaxed);
         rebuildFavouritesFiles();favouriteCursor_=0;publish(libraryPage_,0);
         {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=plain>0.5f?"Favourites only.":"Back to every preset of this bank.";}
         setLoadStatus(0);refresh();return true;
@@ -459,21 +462,16 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         setLoadStatus(0);refresh();return true;
     }
     if(index==libraryCategory_){
-        // A view of the dice, not a bank (0.0.26, user request): every further deal
-        // only uses sounds whose name starts with the chosen category (0.0.28: a run of
-        // letters, not the text in front of an underscore). The next deal clears the
-        // deck, because the category changed -- even when the filtered pool is the same
-        // list. The status line says which category the dice is on.
-        //
-        // A slot past the end of Content/PresetCategories.json is written back: the
-        // wheel may run to the last fixed slot, but the cell never shows a category
-        // the file does not hold.
         const int category=presetCategory();
         const std::string name=category>0?presetCategoryName(category):std::string();
-        // The list is a category view too: it shows only the sounds whose file carries
-        // the tag, and its pages are the pages of that shorter list. The set also makes
-        // a pending style read happen now, so the list is filtered on this turn, not
-        // after the service thread is done (0.0.40, user request).
+        {
+            std::lock_guard<std::mutex> lock(browserMutex_);
+            browserCursor_=0;
+            browser_.page=0;
+            resetBrowserCategory();
+        }
+        favouriteCursor_=0;
+        publish(libraryPage_,0);
         ensureStylesReady();
         refreshLibrary();
         {std::lock_guard<std::mutex> lock(stateMutex_);
@@ -539,9 +537,9 @@ inline bool Vitaleon::formatLibrary(int index,std::string& out){
     if(libraryFavouriteStep_>=0&&index==libraryFavouriteStep_){
         // The same cell pages the drive browser while the view is off, so it never looks
         // dead; with the view on it is the position in the favourites list.
-        if(filtered){const int count=int(favouriteCount());out=(count?std::to_string(mpc::clamp(favouriteCursor_,0,count-1)+1):std::string("0"))+"/"+std::to_string(count);return true;}
+        if(filtered){const int count=visibleCount();out=(count?std::to_string(mpc::clamp(favouriteCursor_,0,count-1)+1):std::string("0"))+"/"+std::to_string(count);return true;}
         std::lock_guard<std::mutex> lock(browserMutex_);
-        out=std::to_string(browser_.page+1)+"/"+std::to_string(std::max(1,(int(browser_.entries.size())+5)/6));return true;
+        out=std::to_string(browser_.page+1)+"/"+std::to_string(std::max(1,(int(browserEntries().size())+5)/6));return true;
     }
     // 0.0.21 (audit): the readout sits in a 200 px cell under its LEARN button on the
     // APPEARANCE page, so the armed text stays short; the status line spells the command out.
@@ -626,22 +624,46 @@ inline void Vitaleon::ensureVisibleFiles()const{
     const bool filtered=favouritesFiltered();
     const int bank=mpc::clamp(getInt(libraryBank_),0,int(libraryBanks_.size())-1);
     const int category=presetCategory();
+    std::string folder;
+    bool folderIsBank=false;
+    if(filtered&&category>0){
+        std::lock_guard<std::mutex> lock(browserMutex_);
+        folder=browser_.path;
+        folderIsBank=browser_.bank;
+    }
     const unsigned revision=favouritesRevision_.load(std::memory_order_relaxed);
     const unsigned categories=categoryRevision_.load(std::memory_order_relaxed);
     {
         std::lock_guard<std::mutex> lock(visibleMutex_);
         if(filtered==visibleFavourites_&&bank==visibleBank_&&category==visibleCategory_&&
+           folder==visibleFolder_&&folderIsBank==visibleFolderIsBank_&&
            revision==visibleRevision_&&categories==visibleCategoryRevision_)return;
     }
     if(filtered)rebuildFavouritesFiles();
     std::vector<int> files;
     if(filtered){std::lock_guard<std::mutex> lock(favouritesMutex_);files=favouritesFiles_;}
     else files=libraryBanks_[size_t(bank)].files;
-    if(category>0)files.erase(std::remove_if(files.begin(),files.end(),[this](int file){return !categoryMatches(file);}),files.end());
+    if(category>0){
+        const auto scope=std::filesystem::path(folder).lexically_normal();
+        files.erase(std::remove_if(files.begin(),files.end(),[&](int file){
+            if(!categoryMatches(file))return true;
+            if(folder.empty())return false;
+            const auto& asset=assets_[0][size_t(file)];
+            const auto path=std::filesystem::path(asset.path).lexically_normal();
+            if(folderIsBank)return asset.entry.empty()||path!=scope;
+            return !asset.entry.empty()||!vitaleon_storage::inside(path.parent_path(),scope);
+        }),files.end());
+    }
     std::lock_guard<std::mutex> lock(visibleMutex_);
     visibleFiles_=std::move(files);
     visibleFavourites_=filtered;visibleBank_=bank;visibleCategory_=category;
+    visibleFolder_=std::move(folder);visibleFolderIsBank_=folderIsBank;
     visibleRevision_=revision;visibleCategoryRevision_=categories;
+}
+inline int Vitaleon::visibleFileAt(int at)const{
+    ensureVisibleFiles();
+    std::lock_guard<std::mutex> lock(visibleMutex_);
+    return at>=0&&at<int(visibleFiles_.size())?visibleFiles_[size_t(at)]:0;
 }
 inline int Vitaleon::visibleCount()const{
     ensureVisibleFiles();
