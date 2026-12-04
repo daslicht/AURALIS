@@ -16,7 +16,7 @@ bad = []
 for index, name in params.items():
     # 'Table Step' is the one table handle with a fixed list: its strings are the
     # synthetic step numbers 1..kTableSteps, not names read from the Content folder.
-    dynamic = name == 'Preset' or ('Table' in name and name != 'Table Step') or name.startswith('Library ') or name in ('Sample File', 'LFO Shape File', 'UI Group', 'UI Page', 'UI Section', 'UI Pick')
+    dynamic = name in ('Preset', 'Preset Category') or ('Table' in name and name != 'Table Step') or name.startswith('Library ') or name in ('Sample File', 'LFO Shape File', 'UI Group', 'UI Page', 'UI Section', 'UI Pick')
     if dynamic and index in labelled and labelled[index] != '"Off","On"':
         bad.append((index, name, labelled[index][:60]))
 assert not bad, bad

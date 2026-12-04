@@ -73,6 +73,18 @@ VITALEON_SKIN="skins/TUI - Force.json" VITALEON_SAFE_RIGHT=1256 python tools/che
 
 Without `VITALEON_SKIN` they read `skins/TUI.json` and a 1000 px right edge.
 
+## Preset categories
+
+The random preset's categories come from `Content/PresetCategories.json`, which ships with the build and stays on the Force like the presets: the deploy keeps `Content/`. The file lists the categories after `All`, the filter itself, which is always the first slot and is not listed; a category is the run of letters a sound's name starts with, compared without case.
+
+```json
+{"categories": ["BA", "PA", "PAD", "LD"]}
+```
+
+The plugin reads the list when the instance is created, not while it runs, so an edited file needs no build: change it, then remove and re-add the plugin on its track (or restart the MPC) and the category cell shows the new list. The cell is an int whose range is exactly the file's list (read before the cell is created), so the data wheel steps it as it steps the PRESET cell's sounds, and `formatValue()` prints the name. A project saved with a longer list is clamped in `FullLibrary.inc`, and a missing, broken or unusable file keeps the built-in list (`BA`, `PA`, `PAD`, `LD`). An entry that is not a run of letters, `All`, and a duplicate are ignored. The skin does not bake the names: `tools/generate_surface.py` leaves this parameter out of `replacementStrings`, and `tools/check_dynamic_selectors.py` fails if they ever come back.
+
+If the hardware turns out not to print the slot's name (the value cell stays a number), the same parameter can drive a tap-to-cycle readout instead; the list, its parsing and the filter stay as they are.
+
 ## Parameter rules
 
 The plugin has 2080 parameters. Projects store them by ID. Never change the ID, order or meaning of an existing parameter and never change the plugin's unique ID. New parameters are appended at the end.

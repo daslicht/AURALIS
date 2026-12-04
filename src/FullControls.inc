@@ -187,10 +187,12 @@ inline void Vitaleon::createControls(){
     // frame of the button filmstrip from its value, and the command handle stays 0.
     librarySaveFlash_=addReadout("library_save_flash");
     // 0.0.26 (user request): the random preset deals only sounds of one category.
-    // Appended after every other parameter, as always, so no existing index moves. The
-    // skin gives it five replacementStrings; the data wheel steps through them, which
-    // is what the MPC's ComboBox cannot do for a VST parameter (ui-reference 6.8).
-    {auto p=mpc::choiceParam("library_category","Preset Category",std::vector<std::string>(std::begin(kPresetCategories),std::end(kPresetCategories)),0);p.automatable=false;libraryCategory_=addParam(p);}
+    // Appended after every other parameter, as always, so no existing index moves.
+    // 0.0.30 (user request): the cell is an int over Content/PresetCategories.json,
+    // read when the instance is created, so the data wheel steps it like the PRESET
+    // cell steps its sounds and formatValue() prints the name; an edited file needs no
+    // build. (The MPC opens no ComboBox for a VST parameter, ui-reference 6.8.)
+    {auto p=mpc::intParam("library_category","Preset Category",0,presetCategoryCount()-1,0);p.automatable=false;libraryCategory_=addParam(p);}
     publishSkinThemes();
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every
@@ -529,6 +531,11 @@ inline bool Vitaleon::formatValue(int index,float plain,std::string& out){
     if(formatRouting(index,out))return true;
     if(formatSkinTheme(index,out))return true;
     if(formatStorage(index,out))return true;
+    // The category cell (0.0.30, user request): an int over fixed slots whose text is
+    // the category the slot stands for, exactly as the PRESET cell prints its file's
+    // name. The list comes from Content/PresetCategories.json, so the text follows a
+    // file edit without a build.
+    if(index==libraryCategory_){out=presetCategoryName(mpc::clamp(int(plain),0,presetCategoryCount()-1));return true;}
     if(homeControls_>=0&&index>=homeControls_&&index<homeControls_+7){
         int target=homeTarget(index-homeControls_);float value=param(target).toPlain(plain);
         if(formatValue(target,value,out))return true;

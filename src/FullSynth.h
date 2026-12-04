@@ -19,6 +19,7 @@
 #include <map>
 #include <fstream>
 #include <set>
+#include <cctype>
 #include <deque>
 #include <random>
 #include <condition_variable>
@@ -28,6 +29,17 @@
 #endif
 #include "StorageBrowser.h"
 
+// A sound's category is the run of letters its name starts with, compared without
+// case (0.0.28, user report: the Force's names put a space or an underscore after
+// the prefix, "BA Acid Reso" and "BA_PsyBass1"). A name that starts otherwise
+// ("PD ...", "TS ...", "01 Import Test") belongs to no category. The dice and the
+// checks call this one function instead of carrying a copy of the rule.
+inline bool presetHasCategory(const std::string& name,const std::string& category){
+    size_t at=0;
+    for(;category[at];++at)
+        if(at>=name.size()||std::toupper((unsigned char)name[at])!=category[at])return false;
+    return at==name.size()||!std::isalpha((unsigned char)name[at]);
+}
 class Vitaleon : public VitaleonLegacy {
 public:
     // 0.4.0: the full graph is the only engine. Voices and Bench are the two legacy
@@ -90,6 +102,9 @@ public:
     void testSeedRandom(uint32_t seed){std::lock_guard<std::mutex> lock(randomDeckMutex_);randomRng_.seed(seed);randomDeck_.clear();randomDeckPool_.clear();randomDrawn_=0;randomDeckCategory_=-1;}
     // Re-read the favourites file, for the checks: same path as a fresh instance.
     void testReloadFavourites(){loadFavourites();refreshLibrary();}
+    // Re-read the category file, for the checks: same path as a fresh instance.
+    void testReloadCategories(){loadPresetCategories();refreshLibrary();}
+    std::string testCategoriesPath()const{return presetCategoriesPath();}
     int testFocusedFile(){
         if(favouritesFiltered()){
             std::lock_guard<std::mutex> lock(favouritesMutex_);
@@ -297,6 +312,7 @@ private:
     void applyMidiLearn();
     void saveMidiLearn();
     static std::string favouritesPath();
+    static std::string presetCategoriesPath();
     void loadFavourites();
     void saveFavourites();
     bool isFavourite(const std::string& label)const;
@@ -377,13 +393,18 @@ private:
     // service thread, so the lit look comes from this display readout, like the dice.
     int librarySaveFlash_=-1;
     std::atomic<bool> presetSavePending_{false};
-    // The random preset deals only sounds of one category (0.0.26, user request): the
-    // text in front of the first '_' of a sound's name (BA_PsyBass1 is BA, PAD_Paradise
-    // is PAD). The skin gives this parameter kPresetCategories replacementStrings, so
-    // the MPC treats it as a discrete choice: the value cell shows one category (one
-    // line) and the data wheel steps it, as it steps the LIBRARY rows' list.
-    static constexpr const char* kPresetCategories[5]={"All","BA","PA","PAD","LD"};
+    // The random preset deals only sounds of one category (0.0.28, user request): the
+    // run of letters a sound's name starts with (BA_PsyBass1 and BA Acid Reso are BA,
+    // PAD Paradise is PAD). 0.0.30 (user request): the cell is an int whose range is
+    // the list in Content/PresetCategories.json, exactly like the PRESET cell's range is
+    // the installed sounds, and formatValue() prints the name the slot stands for. The
+    // list is read when the instance is created, before this parameter exists, so
+    // editing that file needs no build; a file the read finds unusable keeps the
+    // built-in list here.
+    static constexpr int kPresetCategoryLimit=32;
     int libraryCategory_=-1;
+    mutable std::mutex categoryMutex_;
+    std::vector<std::string> presetCategories_{"All","BA","PA","PAD","LD"};
     // A host that dumps or restores parameters writes values before it ever prepares
     // audio; SAVE must not put files on disk from such a write.
     std::atomic<bool> prepared_{false};
@@ -652,6 +673,9 @@ private:
     void pointProgramAtFile(int file);
     int drawRandomFile();
     int presetCategory()const;
+    int presetCategoryCount()const;
+    std::string presetCategoryName(int category)const;
+    void loadPresetCategories();
     bool categoryMatches(int file)const;
     std::string randomEmptyMessage()const;
     void flashRandomPress();

@@ -1027,10 +1027,14 @@ def category_cell(c,x,y,w):
     # and the data wheel walks the five categories. A double tap and Enter open the
     # standard value overlay, like any knob; no second list overlay is defined.
     h,title=CATEGORY_H,'Preset Category'
+    # 0.0.27 (user report: the Force drew no UI): the focus frame's rectangle is a
+    # string, as it is in every other component. A tuple went into the file as an
+    # array ("bounds": [0, 0, 120, 52]), and one value of the wrong shape made the
+    # host refuse the whole skin it read, not just this cell.
     # The invisible wheel handle is the value widget every interactive slot needs (the
     # LIBRARY rows carry the same 8x8 ValueSlider on Table Step), so the tap reaches a
     # Knob and the data wheel has something to turn; the label above it reads the choice.
-    children=[g.entry('focus','Focus',g.focus_data(COLORS['osc']),(0,0,w,h),'No','Show','WhenFocussed'),
+    children=[g.entry('focus','Focus',g.focus_data(COLORS['osc']),f'0 0 {w} {h}','No','Show','WhenFocussed'),
         label('CATEGORY',(0,4,w,18),MUTED,16,justification='horizontallyCentred'),
         ent('value','Label',g.label_data('Value',COLORS['osc'],22,'horizontallyCentred'),(0,24,w,24)),
         g.entry('Wheel handle','Knob',wheel_handle_data('horizontallyCentred'),f'{w-8} 0 8 8','No','Show','Always')]
@@ -1593,7 +1597,11 @@ else:maps=[{'Tab':1,'SubTab':1,'Bank Direction':'RowTopDown','Q-Links':q}]
 # high gain instead of its dB. The slots therefore carry no label list at all.
 SLOT_PROXY=re.compile(r'(UI Control \d+|Group \d+ Slot \d+)$')
 slot_indices={v['index'] for v in init_values if SLOT_PROXY.match(v['name'])}
-replacements=[{'key':'Parameter '+str(p['index']),'value':p['choices']} for p in params if p['name']!='Full Engine' and p['index'] not in slot_indices and len(p.get('choices',[]))>1]
+# The category cell's list is a file on the Force (Content/PresetCategories.json),
+# so a dump made on this computer must not bake its names into the skin: the
+# plugin prints the name of the slot with formatValue(), as the PRESET cell prints
+# its sounds' names (0.0.30, user request).
+replacements=[{'key':'Parameter '+str(p['index']),'value':p['choices']} for p in params if p['name'] not in ('Full Engine','Preset Category') and p['index'] not in slot_indices and len(p.get('choices',[]))>1]
 # The table cursor's steps: synthetic numbers, not content names. They make the host
 # treat the handle as kTableSteps discrete choices instead of a 0..1 float.
 replacements.append({'key':'Parameter '+str(index('Table Step')),'value':[str(n) for n in range(1,TABLE_STEPS+1)]})

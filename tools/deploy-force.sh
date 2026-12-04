@@ -58,6 +58,46 @@ if [ "$verify_only" = no ]; then
         echo "FAIL: $stale is newer than the generated skins - regenerate before deploying" >&2
         exit 1
     fi
+    # Two more of the same trap, which no file time can tell apart: a manifest
+    # edited in the repository without a rebuild would deploy the previous version,
+    # name or description under the new one, and a repainted surface or a theme
+    # chosen with select_skin.py leaves every skin JSON identical while the shipped
+    # pixels are the previous ones. The build's own copies are compared here,
+    # content against content, not their age.
+    manifest_skew=$(python3 - "$SRC" <<'PY'
+import json, pathlib, sys
+
+build = pathlib.Path(sys.argv[1])
+# The four keys that only a --desktop build appends; build.py writes every other
+# key and value verbatim, so any other difference means the build predates the
+# repository.
+desktop = {"macOS-arm64", "macOS-intel64", "windows-intel64", "windows-arm64"}
+
+try:
+    repo = json.loads(pathlib.Path("plugin.json").read_text(encoding="utf-8"))
+    built = json.loads((build / "plugin.json").read_text(encoding="utf-8"))
+except (OSError, ValueError) as e:
+    print("cannot read plugin.json: %s" % e)
+    sys.exit(0)
+if {key: value for key, value in built.items() if key not in desktop} != repo:
+    print("the build's plugin.json is not the repository's")
+PY
+)
+    if [ -n "$manifest_skew" ]; then
+        echo "FAIL: the build does not carry the repository manifest - run the SDK build first" >&2
+        echo "      $manifest_skew" >&2
+        exit 1
+    fi
+    # The shipped skin is the folder, not its JSONs: the 0.0.24 row markers were a
+    # repaint alone, so a surface regenerated without the second build kept every
+    # JSON identical and shipped the previous pixels. Finder metadata is skipped, as
+    # the upload skips it.
+    skins_skew=$(diff -rq -x .DS_Store -x '._*' -x Thumbs.db skins "$SRC/Plugin Skins" 2>&1 | head -n 5)
+    if [ -n "$skins_skew" ]; then
+        echo "FAIL: the skins in the build do not match skins/ - run the SDK build first" >&2
+        printf '%s\n' "$skins_skew" | sed 's/^/      /' >&2
+        exit 1
+    fi
 fi
 
 SSH="ssh -i $KEY -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -o PasswordAuthentication=no -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=10 root@$HOST"

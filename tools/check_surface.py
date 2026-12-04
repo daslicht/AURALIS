@@ -11,6 +11,21 @@ assert len(replacement['Parameter '+str(NAMES['Target'])])==429
 assert len(replacement['Parameter '+str(NAMES['Parameter'])])==770
 assert 'Parameter '+str(NAMES['Value']) not in replacement
 assert replacement['Parameter '+str(NAMES['voice override'])]==['Kill','Steal']
+# 0.0.27 (user report: the Force drew no UI): every bounds object in the shipped
+# skin names its rectangle as an "x y w h" string, the shape the SDK documents. A
+# tuple written straight into the file became an array, and the host dropped the
+# whole document instead of drawing the one cell.
+def bounds_shapes(node):
+    if isinstance(node,dict):
+        if 'acceptsHWFocus' in node:
+            if node.get('boundsType')=='Relative':
+                assert isinstance(node.get('relativeBounds'),str),node
+            else:
+                assert isinstance(node.get('bounds'),str) and len(node['bounds'].split())==4,node
+        for value in node.values():bounds_shapes(value)
+    elif isinstance(node,list):
+        for item in node:bounds_shapes(item)
+bounds_shapes(UI)
 assert len(replacement['Parameter '+str(NAMES['Table Step'])])==512
 assert len(replacement['Parameter '+str(NAMES['Favourite Step'])])==512
 # 0.0.11 (user request): the SAVE tap lights the button like INIT. The lit frame comes from the

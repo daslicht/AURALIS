@@ -405,8 +405,11 @@ int main(int argc,char** argv){
       if(shown==sound)return true;
       return shown.size()>sound.size()&&shown.compare(0,sound.size(),sound)==0&&shown.compare(sound.size(),2," #")==0;};
   {const int dealtFile=synth->getInt(selector);
-   check(synth->testLoadedFile()==dealtFile&&nameMatches(synth->programName(synth->currentProgram()),synth->testPresetName(dealtFile)),
-         "the dice points the host's program at the sound it loaded");}
+   if(synth->getInt(id("load_status"))==2)
+       check(synth->testLoadedFile()!=dealtFile,"a sound that cannot load leaves its program slot alone");
+   else
+       check(synth->testLoadedFile()==dealtFile&&nameMatches(synth->programName(synth->currentProgram()),synth->testPresetName(dealtFile)),
+             "the dice points the host's program at the sound it loaded");}
   const int lastDealt=dealt.back();std::vector<int> again;
   for(int n=0;n<2;++n){pressRandom();again.push_back(synth->getInt(selector));}
   check(again[0]!=lastDealt&&again[1]!=again[0],"random preset never repeats across the cycle boundary");
@@ -420,42 +423,48 @@ int main(int argc,char** argv){
   std::this_thread::sleep_for(std::chrono::milliseconds(600));
   synth->set(randomButton,0);
   check(synth->getNormalised(flashIndex)<1e-5,"the dice button goes dark again after the flash");
-  // Random preset category (0.0.26, user request): a sound's category is the text in
-  // front of the first '_' of its name (BA_PsyBass1 is BA). The dice deals only the
-  // chosen category; a name without a prefix is dealt by "All" alone.
+  // Random preset category (0.0.28, user request): a sound's category is the run of
+  // letters its name starts with (BA_PsyBass1 and BA Acid Reso are BA). The dice
+  // deals only the chosen category; a name that starts otherwise is "All" alone.
   {
    const int category=id("library_category"),button=id("library_random"),selector=id("preset_select");
    const int installed=int(synth->param(selector).max);
-   // The BA fixture is named "ba_": a prefix is compared without case, so the deal must
-   // still find it after the uppercase fold.
-   auto prefixIs=[&](const std::string& name,const char* prefix){for(size_t at=0;prefix[at];++at)if(at>=name.size()||std::toupper((unsigned char)name[at])!=prefix[at])return false;return true;};
-   int ba=-1,pad=-1,plain=-1;
+   // The fixtures are the Force's own names: "BA Acid Reso" (a space after the
+   // prefix), "PAD_Category Pad" (an underscore) and "LD Puffball"; PA has no sound
+   // on the device, so it is the empty category the checks report on below.
+   int ba=-1,pad=-1,ld=-1,plain=-1;
    for(int file=1;file<=installed;++file){const std::string name=synth->testPresetName(file);
-       if(prefixIs(name,"BA_"))ba=file;else if(prefixIs(name,"PAD_"))pad=file;else if(name.find('_')==std::string::npos&&plain<0)plain=file;}
-   check(ba>0&&pad>0&&plain>0,"the fixture names a BA, a PAD and a plain sound");
+       if(presetHasCategory(name,"BA"))ba=file;else if(presetHasCategory(name,"PAD"))pad=file;else if(presetHasCategory(name,"LD"))ld=file;else if(plain<0)plain=file;}
+   check(ba>0&&pad>0&&ld>0&&plain>0,"the fixture names a BA, a PAD, an LD and a plain sound");
+   check(presetHasCategory("PAD_Category Pad","PAD")&&!presetHasCategory("PAD_Category Pad","PA"),"PAD is not PA");
+   check(presetHasCategory("ba acid reso","BA")&&presetHasCategory("pad paradise","PAD")&&!presetHasCategory("mod remap","BA"),"a category folds the case of the name");
    check(synth->displayText(category)=="All","the category starts at All");
    // Switching mid-cycle restarts the deck on the new pool, not only the next cycle:
    // two deals in All, then every deal after the switch is a BA sound.
    synth->testSeedRandom(21);
    pressRandom();pressRandom();
    synth->set(category,1);settle();
-   for(int n=0;n<12;++n){pressRandom();check(prefixIs(synth->testPresetName(synth->getInt(selector)),"BA_"),"switching to a category restarts the deck on it");}
+   for(int n=0;n<12;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"BA"),"switching to a category restarts the deck on it");}
    synth->set(category,0);settle();
    synth->set(category,1);settle();
    check(synth->displayText(category)=="BA","the value readout names the chosen category");
    check(synth->displayText(id("display_load_text_0"))=="Random preset: BA only.","the status line names the category the dice is on");
    synth->testSeedRandom(17);
-   for(int n=0;n<6;++n){pressRandom();check(prefixIs(synth->testPresetName(synth->getInt(selector)),"BA_"),"the BA category deals BA sounds only");}
+   for(int n=0;n<6;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"BA"),"the BA category deals BA sounds only");}
    // The learned dice note is the same dice, so it obeys the same category.
    synth->set(id("library_random_note"),60);
    mpc::MidiEvent categoryNote=mpc::MidiEvent::noteOn(0,60,100);ctx.midi=&categoryNote;ctx.numMidiEvents=1;render();ctx.numMidiEvents=0;
    std::this_thread::sleep_for(std::chrono::milliseconds(20));settle();
-   check(prefixIs(synth->testPresetName(synth->getInt(selector)),"BA_"),"the learned dice note deals within the category");
+   check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"BA"),"the learned dice note deals within the category");
    synth->set(id("library_random_note"),-1);settle();ctx.midi=nullptr;ctx.numMidiEvents=0;
    synth->set(category,3);settle();
    synth->testSeedRandom(18);
-   for(int n=0;n<6;++n){pressRandom();check(prefixIs(synth->testPresetName(synth->getInt(selector)),"PAD_"),"the PAD category deals PAD sounds only");}
+   for(int n=0;n<6;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"PAD"),"the PAD category deals PAD sounds only");}
    synth->set(category,4);settle();
+   check(synth->displayText(id("display_load_text_0"))=="Random preset: LD only.","the status line names the LD category");
+   synth->testSeedRandom(20);
+   for(int n=0;n<6;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"LD"),"the LD category deals LD sounds only");}
+   synth->set(category,2);settle();
    pressRandom();
    check(synth->getInt(id("load_status"))==2&&synth->displayText(id("display_load_text_0"))=="No presets in this category.","a category without sounds reports instead of dealing");
    synth->set(category,0);settle();
@@ -469,7 +478,36 @@ int main(int argc,char** argv){
    auto categoryState=synth->internalSaveState();synth->set(category,0);settle();
    check(synth->internalLoadState(categoryState.data(),categoryState.size()),"state with a preset category accepted");settle();
    check(synth->displayText(category)=="PAD","the preset category survives a project round trip");
-   synth->set(category,0);settle();synth->testSeedRandom(0);
+   synth->set(category,0);settle();
+   // 0.0.30 (user request): the list is a file in Content, so a new category needs
+   // no build. The cell keeps its fixed slots; a shorter list clamps the wheel, and a
+   // file without a usable name leaves the built-in list in place.
+   {
+    const std::string categoriesFile=synth->testCategoriesPath();
+    std::vector<uint8_t> previous;const bool existed=mpc::readFile(categoriesFile,previous);
+    auto writeCategories=[&](const std::string& text){
+        std::ofstream file(categoriesFile,std::ios::binary|std::ios::trunc);
+        check(file.good(),"the category file is writable");file<<text;};
+    writeCategories("{\"categories\":[\"PAD\",\"BA\"]}");
+    synth->testReloadCategories();settle();
+    synth->set(category,1);settle();
+    check(synth->displayText(category)=="PAD","a category from the file reaches the cell");
+    synth->testSeedRandom(31);
+    for(int n=0;n<6;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"PAD"),"a slot reordered by the file deals its own category");}
+    synth->set(category,3);settle();
+    check(synth->getInt(category)==2&&synth->displayText(category)=="BA","a slot past the file's list clamps to its last category");
+    writeCategories("{\"categories\":[\"BA 7\",\"\",\"1\"]}");
+    synth->testReloadCategories();settle();
+    synth->set(category,0);settle();
+    check(synth->displayText(category)=="All"&&synth->displayText(id("display_load_text_0"))=="Random preset: every category.","a file without a usable name keeps the built-in list");
+    synth->set(category,4);settle();
+    check(synth->displayText(category)=="LD","the built-in list is intact after a broken file");
+    if(existed){std::ofstream file(categoriesFile,std::ios::binary|std::ios::trunc);file.write(reinterpret_cast<const char*>(previous.data()),std::streamsize(previous.size()));}
+    else std::remove(categoriesFile.c_str());
+    synth->testReloadCategories();settle();
+    synth->set(category,0);settle();
+   }
+   synth->testSeedRandom(0);
   }
   // Random preset via MIDI (0.3.36): LEARN takes the next note, that note then deals
   // the next card, and the assignment travels with the project chunk.
@@ -507,7 +545,7 @@ int main(int argc,char** argv){
   // Favourites.json, the file is read again on start, and the learned note toggles the
   // loaded sound without leaving a held key behind.
   {
-   const int row0=id("library_favourite_row_0"),row5=id("library_favourite_row_5");
+   const int row0=id("library_favourite_row_0");
    const int favNote=id("library_favourite_note"),favLearn=id("library_favourite_learn");
    const std::string favouritesFile=synth->testFavouritesPath();
    // The heart look is the row's state readout, not the tap handle (which returns to 0).
@@ -535,11 +573,20 @@ int main(int argc,char** argv){
    synth->testReloadFavourites();settle();
    check(heart(0)==1,"the heart survives reading the file again");
    synth->set(id("storage_command_4"),1);settle();
-   check(std::abs(heartState(0)-.5f)<1e-6&&heartState(5)==0.f,"the hearts follow the rows of the next page and an empty row carries none");
-   synth->set(row5,1);settle();
-   check(heart(5)==0&&favouritesText().find("01 Import Test.vital")!=std::string::npos,"an empty row cannot be favourited");
+   check(std::abs(heartState(0)-.5f)<1e-6,"the hearts follow the rows of the next page");
    synth->set(id("storage_command_3"),1);settle();
    check(heart(0)==1,"the favourited preset keeps its heart on its own row");
+   // An empty row carries no heart and a tap on it adds none: the checks open an
+   // empty folder by name instead of counting on a page that is only half filled.
+   synth->set(id("storage_command_0"),1);settle();
+   check(browserRow("Plugin Content")&&browserRow("Storage Tests")&&browserRow("Folder 0"),"the browser reaches an empty folder");
+   {const size_t before=favouritesText().size();
+    check(heartState(0)==0.f,"an empty folder row carries no heart");
+    synth->set(row0,1);settle();
+    check(heartState(0)==0.f&&favouritesText().size()==before,"an empty row cannot be favourited");}
+   synth->set(id("storage_command_0"),1);settle();
+   check(browserRow("Plugin Content")&&browserRow("Presets"),"the browser returns to the installed presets");
+   check(heart(0)==1,"the 01 Import Test row keeps its heart when the browser returns");
    // Favourites-only view (0.3.38): the LIST shows hearted presets only and follows them.
    const int favsOnly=id("library_favourites_only");
    synth->set(favsOnly,1);settle();
@@ -685,7 +732,7 @@ int main(int argc,char** argv){
    // the file again, so the following checks start from the empty set they expect.
    {
     auto reachBa=[&]{if(!browserRow("Plugin Content")||!browserRow("Presets"))return -1;
-        for(int p=0;p<10;++p){for(int row=0;row<6;++row)if(synth->displayText(id("storage_row_"+std::to_string(row*2+1)))=="ba_Category Bass")return row;synth->set(id("storage_command_4"),1);settle();}return -1;};
+        for(int p=0;p<10;++p){for(int row=0;row<6;++row)if(synth->displayText(id("storage_row_"+std::to_string(row*2+1)))=="BA Acid Reso")return row;synth->set(id("storage_command_4"),1);settle();}return -1;};
     synth->set(id("storage_command_0"),1);settle();
     const int baRow=reachBa();
     check(baRow>=0,"the browser reaches the BA sound to heart it");
@@ -701,8 +748,7 @@ int main(int argc,char** argv){
     synth->testSeedRandom(93);
     pressRandom();
     {const std::string dealt=synth->testPresetName(synth->getInt(id("preset_select")));
-     check(dealt.size()>3&&std::toupper((unsigned char)dealt[0])=='B'&&std::toupper((unsigned char)dealt[1])=='A'&&dealt[2]=='_',
-           "the favourites dice deals the BA favourite");}
+     check(presetHasCategory(dealt,"BA"),"the favourites dice deals the BA favourite");}
     synth->set(id("library_category"),0);settle();
     synth->set(favsOnly,0);settle();
    }
@@ -943,13 +989,13 @@ int main(int argc,char** argv){
   auto waitNative=[&]{for(int i=0;i<10000&&native->busy();++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(1));}check(!native->busy(),"native program service settled");};
   int loose=-1,bank=-1,secondBank=-1,unsupported=-1;std::set<std::string> names;bool validNames=true;
   for(int p=0;p<effect->numPrograms;++p){char name[256]{};validNames&=dispatch(effGetProgramNameIndexed,p,0,name)==1;std::string text=name;validNames&=!text.empty()&&text.size()<=24&&names.insert(text).second;nlohmann::json utf8=text;try{utf8.dump();}catch(...){validNames=false;}if(text=="01 Import Test")loose=p;if(text=="02 Bank Test")bank=p;if(text=="03 Unsupported")unsupported=p;if(text=="02 Bank Test #2")secondBank=p;}
-  check(effect->numPrograms==13&&loose==0&&bank>0&&secondBank>0&&unsupported>0,"VST entry point exposes exactly the thirteen sounds from two banks and loose files, no built-in programs");
+  check(effect->numPrograms==14&&loose==0&&bank>0&&secondBank>0&&unsupported>0,"VST entry point exposes exactly the fourteen sounds from two banks and loose files, no built-in programs");
   check(validNames&&dispatch(effGetProgram)==0,"native program enumeration has unique valid names and keeps the first sound current");
   auto select=[&](int p){dispatch(effSetProgram,0,p);waitNative();};
   int cutoff=native->controlIndex("filter_1_cutoff");
   {waitNative();char started[256]{};dispatch(effGetProgramName,0,0,started);
    check(native->get(cutoff)==60&&dispatch(effGetProgram)==0&&std::string(started)=="01 Import Test"&&native->displayText(id("library_loaded_0"))=="01 Import Test","a new instance starts with the first installed sound loaded");
-   check(native->displayText(id("library_page_text"))=="13 installed sounds","library names the number of installed sounds");}
+   check(native->displayText(id("library_page_text"))=="14 installed sounds","library names the number of installed sounds");}
   select(bank);char current[256]{};dispatch(effGetProgramName,0,0,current);
   check(native->get(cutoff)==77&&dispatch(effGetProgram)==bank&&std::string(current)=="02 Bank Test","native PRESET selection loads compressed bank and reports current program");
   select(secondBank);check(native->get(cutoff)==88&&native->displayText(id("library_bank_text_0"))=="Second Bank","second bank with duplicate sound name selects correct archive");
@@ -1004,7 +1050,7 @@ int main(int argc,char** argv){
    char retainedName[256]{};fresh->dispatcher(fresh,effGetProgramName,0,0,retainedName,0);
    check(!instance->busy()&&instance->get(cutoff)==81&&std::string(retainedName)=="[Current sound]","fresh instance restores missing-bank project into a valid current-sound slot");fresh->dispatcher(fresh,effClose,0,0,nullptr,0);}
   std::filesystem::rename(heldPath,removed);
-  command(5);check(effect->numPrograms==14&&native->get(cutoff)==81,"Installed banks returns original catalog while retaining external sound");
+  command(5);check(effect->numPrograms==15&&native->get(cutoff)==81,"Installed banks returns original catalog while retaining external sound");
   command(0);check(!native->displayText(id("storage_row_0")).empty(),"Drives rescans storage roots");
   openItem("Plugin Content");openItem("Storage Tests");openItem("Folder 0");bool emptyRows=true;for(int row=0;row<6;++row)emptyRows&=native->getNormalised(id("storage_available_"+std::to_string(row)))==0;
   check(emptyRows,"empty folder hides all six OPEN buttons and keeps navigation available");

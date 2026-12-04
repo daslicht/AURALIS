@@ -32,6 +32,7 @@ inline std::string Vitaleon::textPart(const std::string& text,int part){
     return text.substr(start,end-start);
 }
 inline void Vitaleon::createLibrary(){
+    loadPresetCategories();
     libraryBanks_.push_back({"All presets",{}});
     std::map<std::string,std::vector<int>> banks;
     for(int i=1;i<int(assets_[0].size());++i){libraryBanks_[0].files.push_back(i);banks[assets_[0][i].bank].push_back(i);}
@@ -450,13 +451,19 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
     }
     if(index==libraryCategory_){
         // A view of the dice, not a bank (0.0.26, user request): every further deal
-        // only uses sounds whose name carries the chosen category in front of its first
-        // '_'. The next deal clears the deck, because the category changed -- even
-        // when the filtered pool is the same list. The status line says which
-        // category the dice is on.
+        // only uses sounds whose name starts with the chosen category (0.0.28: a run of
+        // letters, not the text in front of an underscore). The next deal clears the
+        // deck, because the category changed -- even when the filtered pool is the same
+        // list. The status line says which category the dice is on.
+        //
+        // A slot past the end of Content/PresetCategories.json is written back: the
+        // wheel may run to the last fixed slot, but the cell never shows a category
+        // the file does not hold.
         const int category=presetCategory();
+        const std::string name=category>0?presetCategoryName(category):std::string();
         {std::lock_guard<std::mutex> lock(stateMutex_);
-         loadMessage_=category==0?"Random preset: every category.":std::string("Random preset: ")+kPresetCategories[category]+" only.";}
+         loadMessage_=category==0?"Random preset: every category.":std::string("Random preset: ")+name+" only.";}
+        if(getInt(libraryCategory_)!=category){publish(libraryCategory_,float(category));notifyHostParameterChanged(libraryCategory_);}
         setLoadStatus(0);
         return true;
     }
@@ -524,24 +531,63 @@ inline bool Vitaleon::formatLibrary(int index,std::string& out){
     }
     return false;
 }
-// One clamp for the choice parameter (0.0.26, user request): the value the host wrote,
-// kept inside the five categories even if an old project or a stray write sends more.
-inline int Vitaleon::presetCategory()const{
-    return libraryCategory_>=0?mpc::clamp(getInt(libraryCategory_),0,4):0;
+inline std::string Vitaleon::presetCategoriesPath(){return mpc::contentPath("PresetCategories.json");}
+inline void Vitaleon::loadPresetCategories(){
+    // The list is user data in Content, which the deploy keeps like the presets, so the
+    // dice's categories change with a file edit and a reload of the instance, never
+    // with the build. This runs before the cell is created, so the cell's range is the
+    // list it loads. A missing, broken or unusable file keeps the built-in list: the
+    // plugin must start with a usable dice whatever sits in the folder. An entry is one
+    // run of letters compared without case, "All" is the unfiltered state at slot 0,
+    // and a duplicate or an unusable name would only shift the slots.
+    std::vector<std::string> names{"All"};
+    std::vector<uint8_t> bytes;
+    if(mpc::readFile(presetCategoriesPath(),bytes)){
+        try{
+            const Json state=Json::parse(bytes.begin(),bytes.end());
+            const Json& list=state.is_object()&&state.count("categories")?state.at("categories"):state;
+            for(const auto& entry:list){
+                if(!entry.is_string())continue;
+                std::string folded;
+                for(char c:entry.get<std::string>()){
+                    if(!std::isalpha((unsigned char)c)){folded.clear();break;}
+                    folded+=char(std::toupper((unsigned char)c));
+                }
+                if(folded.empty()||folded=="ALL")continue;
+                if(std::find(names.begin(),names.end(),folded)!=names.end())continue;
+                names.push_back(std::move(folded));
+                if(int(names.size())>=kPresetCategoryLimit)break;
+            }
+        }catch(const std::exception&){/* a broken file means the built-in list */}
+    }
+    if(names.size()<2)names={"All","BA","PA","PAD","LD"};
+    std::lock_guard<std::mutex> lock(categoryMutex_);presetCategories_=std::move(names);
 }
-// One category per prefix (0.0.26, user request): the text in front of the first '_'
-// of the sound's name (BA_PsyBass1 is BA, PAD_Paradise is PAD), compared without
-// case. A name without a prefix belongs to no category, so only "All" deals it.
+inline int Vitaleon::presetCategoryCount()const{
+    std::lock_guard<std::mutex> lock(categoryMutex_);return int(presetCategories_.size());
+}
+inline std::string Vitaleon::presetCategoryName(int category)const{
+    std::lock_guard<std::mutex> lock(categoryMutex_);
+    return presetCategories_[size_t(mpc::clamp(category,0,int(presetCategories_.size())-1))];
+}
+// One clamp for the category cell (0.0.26, user request): the value the host wrote,
+// kept inside the list the file holds even if the wheel ran past it or an old project
+// sent more. libraryChanged() writes the clamped slot back, so the cell never shows a
+// slot no category stands for.
+inline int Vitaleon::presetCategory()const{
+    return libraryCategory_>=0?mpc::clamp(getInt(libraryCategory_),0,presetCategoryCount()-1):0;
+}
+// One category per prefix (0.0.28, user report): the rule itself is presetHasCategory()
+// in FullSynth.h, so the checks prove the same function instead of a copy. This
+// filter tests every candidate on every dice press, so it compares in place and
+// allocates nothing.
 inline bool Vitaleon::categoryMatches(int file)const{
     const int category=presetCategory();
     if(category<=0)return true;
     if(file<=0||file>=int(assets_[0].size()))return false;
-    const std::string& name=assets_[0][size_t(file)].name;
-    const size_t cut=name.find('_');
-    if(cut==std::string::npos)return false;
-    std::string prefix=name.substr(0,cut);
-    for(auto& c:prefix)c=char(std::toupper((unsigned char)c));
-    return prefix==kPresetCategories[category];
+    std::lock_guard<std::mutex> lock(categoryMutex_);
+    const int n=mpc::clamp(category,0,int(presetCategories_.size())-1);
+    return presetHasCategory(assets_[0][size_t(file)].name,presetCategories_[size_t(n)]);
 }
 inline std::string Vitaleon::randomEmptyMessage()const{
     // The reason the dice found nothing, so the status line never says "no presets"
