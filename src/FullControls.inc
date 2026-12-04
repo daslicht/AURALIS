@@ -278,45 +278,56 @@ inline void Vitaleon::refreshRouting(){
     // queue a display update every block.
     if(changed&&routingView_>=0&&uiPage_>=0&&getInt(uiPage_)==routingView_)browserDisplayDirty_.store(true);
 }
+inline int Vitaleon::listSlot(int index)const{
+    // Tables have their own view now, so only the file selectors keep a cache;
+    // the category's list cache takes the free slot 0.
+    return index==libraryCategory_?0:index==presetSelect_?3:index==sampleSelect_?4:index==lfoShapeSelect_?5:-1;
+}
 inline void Vitaleon::publishList(int index,float plain){
     // A selector written by the plugin itself (preset load, library browsing) must
     // move its cache too; publishNormalised alone sends no parameterChanged.
     publishNormalised(index,param(index).toNormalised(plain));
-    // Tables have their own view now, so only the file selectors keep a cache.
-    const int slot=index==presetSelect_?3:index==sampleSelect_?4:index==lfoShapeSelect_?5:-1;
+    const int slot=listSlot(index);
     if(slot<0)return;
     listIndex_[slot]=int(std::lround(plain));listRaw_[slot]=getNormalised(index);listMs_[slot]=0;listTravel_[slot]=0;
 }
 inline void Vitaleon::listStep(int index,float plain){
-    // The lists of the file selectors are filled at run time, so a skin cannot name
-    // their entries and the host turns them as continuous parameters: it moves 1/100
-    // of the range per wheel click and ignores the parameter's own steps (host
-    // contract; discrete steps come only from replacementStrings). With 33 tables a
-    // click therefore moved 0.01 while one table is 1/32 of the range - two clicks
-    // for the first table, three for every later one. A click is one entry now, a
-    // drag or swipe keeps following the position, and a jump stays absolute.
-    const int slot=index==presetSelect_?3:index==sampleSelect_?4:index==lfoShapeSelect_?5:-1;
+    // The file selectors' lists are filled at run time, so the host turns them as
+    // continuous parameters: 1/100 of the range per wheel click. A click is one entry
+    // here, a drag follows the travel, and a jump stays absolute.
+    const int slot=listSlot(index);
     if(slot<0)return;
     const int last=std::max(0,int(param(index).max));
+    if(last==0)return;
     const float raw=getNormalised(index),delta=raw-listRaw_[slot];
     const long long now=nowMs();
     // A wheel click arrives alone; a drag or a swipe reports a stream of changes.
     const bool click=now-listMs_[slot]>=25;
-    listRaw_[slot]=raw;listMs_[slot]=now;
-    if(last==0)return;
+    // The host turns an int like a continuous parameter and writes its own 1/100 step
+    // from the value it holds (0.01, 0.02, ...), not from the value the plugin last
+    // published. Cache that raw write: one click is one entry and a jump stays
+    // absolute. Caching the published category instead made the cell toggle
+    // All -> PAD -> All, because the host's next 1/100 step looked like a step back
+    // from the whole category the plugin had snapped to.
+
     const float step=1.0f/float(last);
-    // The host reports a click twice and its second write had replaced the stored
-    // entry with its own fraction: put the entry back.
+    // The host reports a click twice and its second write repeats the stored value.
     if(std::fabs(delta)<step*.01f){publishNormalised(index,float(listIndex_[slot])*step);listTravel_[slot]=0;return;}
+    // An entry that is a whole slot away is the host putting it in (project restore, a
+    // new list), and stays absolute. A lone small write is one wheel click, 1/100 of
+    // the range whatever the list length, so it moves one entry. Anything between is a
+    // drag or a swipe: it follows the travel, rounded, because the travel of a whole
+    // jump (3 * 1/9) lands a hair under and truncating it stepped one entry short.
+    listRaw_[slot]=raw;listMs_[slot]=now;
     int next=listIndex_[slot];
-    if(click&&std::fabs(delta)>=0.25f){next=int(std::lround(plain));listTravel_[slot]=0;}       // preset load, list change
-    else if(click&&std::fabs(delta)<step*1.5f){next+=(delta>0?1:-1);listTravel_[slot]=0;}       // one click, one entry
+    if(click&&std::fabs(delta)>=step*.5f){next=int(std::lround(plain));listTravel_[slot]=0;}       // preset load, list change
+    else if(click){next+=(delta>0?1:-1);listTravel_[slot]=0;}                                     // one click, one entry
     else{
         // Follow the travel instead of stepping once per report: a drag moves the list
         // with the finger and never one entry per touch event. Reading the direction
         // from the travel also keeps reverse turns from ever running forward.
         listTravel_[slot]+=delta;
-        const int moved=int(listTravel_[slot]/step);
+        const int moved=int(std::lround(listTravel_[slot]/step));
         if(moved){next+=moved;listTravel_[slot]-=float(moved)*step;}
     }
     listIndex_[slot]=next=mpc::clamp(next,0,last);

@@ -22,6 +22,7 @@
 #include <cctype>
 #include <deque>
 #include <random>
+#include <map>
 #include <condition_variable>
 #ifdef __linux__
 #include <semaphore.h>
@@ -29,16 +30,15 @@
 #endif
 #include "StorageBrowser.h"
 
-// A sound's category is the run of letters its name starts with, compared without
-// case (0.0.28, user report: the Force's names put a space or an underscore after
-// the prefix, "BA Acid Reso" and "BA_PsyBass1"). A name that starts otherwise
-// ("PD ...", "TS ...", "01 Import Test") belongs to no category. The dice and the
-// checks call this one function instead of carrying a copy of the rule.
-inline bool presetHasCategory(const std::string& name,const std::string& category){
-    size_t at=0;
-    for(;category[at];++at)
-        if(at>=name.size()||std::toupper((unsigned char)name[at])!=category[at])return false;
-    return at==name.size()||!std::isalpha((unsigned char)name[at]);
+// A sound's category is the style its own file names (0.0.36, user request): Vital
+// writes the tag in `preset_style` next to `preset_name`, and its nine values are the
+// category list. The file decides, not the name: "BA Acid Reso" is a Bass sound, and
+// a preset without the tag belongs to All alone.
+inline bool presetStyleIs(const std::string& style,const std::string& category){
+    if(style.size()!=category.size())return false;
+    for(size_t i=0;i<style.size();++i)
+        if(std::toupper((unsigned char)style[i])!=std::toupper((unsigned char)category[i]))return false;
+    return true;
 }
 class Vitaleon : public VitaleonLegacy {
 public:
@@ -107,8 +107,10 @@ public:
     std::string testCategoriesPath()const{return presetCategoriesPath();}
     int testFocusedFile(){
         if(favouritesFiltered()){
-            std::lock_guard<std::mutex> lock(favouritesMutex_);
-            return favouriteCursor_>=0&&favouriteCursor_<int(favouritesFiles_.size())?favouritesFiles_[size_t(favouriteCursor_)]:-1;
+            // The cursor walks the list the view shows, which the category narrows.
+            ensureVisibleFiles();
+            std::lock_guard<std::mutex> lock(visibleMutex_);
+            return favouriteCursor_>=0&&favouriteCursor_<int(visibleFiles_.size())?visibleFiles_[size_t(favouriteCursor_)]:-1;
         }
         std::lock_guard<std::mutex> lock(browserMutex_);
         const std::string label=browserCursor_>=0&&browserCursor_<int(browser_.entries.size())?browserEntryLabel(browserCursor_):std::string();
@@ -124,6 +126,16 @@ public:
     }
     // The name a deck card stands for, so a check can prove which sound was dealt.
     std::string testPresetName(int file)const{return file>0&&file<int(assets_[0].size())?assets_[0][size_t(file)].name:std::string();}
+    // The style the sound's own file names, so a check can prove which category it is in.
+    std::string testPresetStyle(int file)const{
+        if(file<=0||file>=int(assets_[0].size()))return {};
+        std::lock_guard<std::mutex> lock(categoryMutex_);
+        const auto found=presetStyle_.find(assets_[0][size_t(file)].label);
+        return found==presetStyle_.end()?std::string():found->second;
+    }
+    // Read the styles now, for the checks: the plugin itself leaves the cold read to the
+    // service loop, and the suite cannot wait for a thread it does not drive.
+    void testScanStyles(){stylesPending_.store(false,std::memory_order_relaxed);readPresetStyles(true);refreshLibrary();}
     std::string testFavouritesPath()const{return favouritesPath();}
     // A fresh instance starts with the parameters at their default and fills the learned
     // keys from MidiLearn.json, exactly like the constructor does.
@@ -269,6 +281,7 @@ private:
     float listRaw_[6]{};int listIndex_[6]{};long long listMs_[6]{};float listTravel_[6]{};
     void listStep(int index,float plain);
     void publishList(int index,float plain); // sets a selector and its list cache
+    int listSlot(int index) const; // the list cache slot of a selector, -1 if none
     // Table picker (0.3.35): the wheel moves a cursor, the entry loads at rest.
     // tools/generate_surface.py reads this number to lay out the same page.
     static constexpr int kTableRows=6;
@@ -313,6 +326,13 @@ private:
     void saveMidiLearn();
     static std::string favouritesPath();
     static std::string presetCategoriesPath();
+    static std::string presetStylesPath();
+    std::string assetStyle(const Asset& asset);
+    bool readPresetStyles(bool force);
+    void serviceStyles();
+    // 0.0.40 (user request): a category set has to filter the list at once, so a
+    // pending read happens on that turn instead of waiting for the service thread.
+    void ensureStylesReady();
     void loadFavourites();
     void saveFavourites();
     bool isFavourite(const std::string& label)const;
@@ -393,18 +413,34 @@ private:
     // service thread, so the lit look comes from this display readout, like the dice.
     int librarySaveFlash_=-1;
     std::atomic<bool> presetSavePending_{false};
-    // The random preset deals only sounds of one category (0.0.28, user request): the
-    // run of letters a sound's name starts with (BA_PsyBass1 and BA Acid Reso are BA,
-    // PAD Paradise is PAD). 0.0.30 (user request): the cell is an int whose range is
-    // the list in Content/PresetCategories.json, exactly like the PRESET cell's range is
-    // the installed sounds, and formatValue() prints the name the slot stands for. The
-    // list is read when the instance is created, before this parameter exists, so
-    // editing that file needs no build; a file the read finds unusable keeps the
-    // built-in list here.
+    // The dice and the LIBRARY list show one category at a time, and a sound's category
+    // is the style in its own file (0.0.36, user request: `preset_style`, nine tags).
+    // 0.0.30 (user request): the cell is an int whose range is the list in
+    // Content/PresetCategories.json, exactly like the PRESET cell's range is the
+    // installed sounds, and formatValue() prints the name the slot stands for. The list
+    // is read when the instance is created, before this parameter exists, so editing
+    // that file needs no build; a file the read finds unusable keeps the built-in list
+    // here, the nine Vital styles.
     static constexpr int kPresetCategoryLimit=32;
     int libraryCategory_=-1;
     mutable std::mutex categoryMutex_;
-    std::vector<std::string> presetCategories_{"All","BA","PA","PAD","LD"};
+    std::vector<std::string> presetCategories_{"All","BASS","LEAD","KEYS","PAD","PERCUSSION","SEQUENCE","EXPERIMENT","SFX","TEMPLATE"};
+    // The LIBRARY list holds the sounds of the chosen category only, so its rows are the
+    // n-th match of the bank (or of the heart set) instead of the n-th file. The view is
+    // rebuilt when the bank, the category, the heart set or the category list changes,
+    // never per repaint; the revisions make a heart tap or a re-read of the file count.
+    mutable std::mutex visibleMutex_;
+    mutable std::vector<int> visibleFiles_;
+    mutable int visibleBank_=-2,visibleCategory_=-1;
+    mutable bool visibleFavourites_=false;
+    mutable unsigned visibleRevision_=0,visibleCategoryRevision_=0;
+    std::atomic<unsigned> favouritesRevision_{0};
+    std::atomic<unsigned> categoryRevision_{0};
+    // The style of every preset, keyed by its label, under categoryMutex_: the scan may
+    // fill it on the service thread while the list reads it (0.0.39).
+    mutable std::map<std::string,std::string> presetStyle_;
+    mutable std::mutex stylesMutex_;
+    std::atomic<bool> stylesPending_{false};
     // A host that dumps or restores parameters writes values before it ever prepares
     // audio; SAVE must not put files on disk from such a write.
     std::atomic<bool> prepared_{false};
@@ -428,7 +464,7 @@ private:
     // Browser entry -> favourite key, built once from assets_[0] in createLibrary: a loose
     // preset is its path inside Content/Presets, a bank sound its archive path plus entry.
     std::map<std::string,std::string> presetLabels_;
-    void rebuildFavouritesFiles();
+    void rebuildFavouritesFiles() const;
     size_t favouriteCount()const;
     bool favouritesFiltered()const;
     std::mutex randomDeckMutex_;
@@ -668,6 +704,8 @@ private:
     bool formatLibrary(int index,std::string& out);
     int libraryFile(int row)const;
     int libraryPageCount()const;
+    void ensureVisibleFiles()const;
+    int visibleCount()const;
     void loadFileIndex(int file);
     void focusLibraryOnFile(int file);
     void pointProgramAtFile(int file);

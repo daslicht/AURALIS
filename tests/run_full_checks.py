@@ -11,17 +11,26 @@ with (out/'build.log').open('w') as log:
     result=subprocess.run([compiler,'-std=c++17','-O2','-I'+str(sdk/'framework'),str(project/'tests/full_checks.cpp'),*[str(src/f) for f in ['Engine.cpp','Pffft.cpp','PffftCommon.cpp','WavetableImport.cpp','BankInflate.cpp']],'-o',str(exe)],stdout=log,stderr=subprocess.STDOUT)
 if result.returncode:print((out/'build.log').read_text());raise SystemExit(result.returncode)
 fixture=out/'test-content';presets=fixture/'Content/Presets';banks=fixture/'Content/Banks';presets.mkdir(parents=True,exist_ok=True);banks.mkdir(parents=True,exist_ok=True)
-def preset(cutoff,**extra):return json.dumps({'synth_version':'1.0.6','settings':{'filter_1_cutoff':cutoff,'volume':3136,**extra}})
+def preset(cutoff,style=None,comments=None,**extra):
+    data={}
+    if comments is not None:data['comments']=comments
+    if style is not None:data['preset_style']=style
+    data['synth_version']='1.0.6';data['settings']={'filter_1_cutoff':cutoff,'volume':3136,**extra}
+    return json.dumps(data)
 (presets/'01 Import Test.vital').write_text(preset(60))
 for n in range(4,11):(presets/f'{n:02} Browser Fixture.vital').write_text(preset(40+n))
-# 0.0.28: one sound per category prefix, with names the Force actually carries (a
-# space after "BA Acid Reso"'s prefix, an underscore on "PAD_Category Pad"), plus an
-# LD sound; PA holds none on the device, so it is the empty category the checks report.
-# The heart checks navigate by name, so the folder's size is free to grow.
-(presets/'BA Acid Reso.vital').write_text(preset(66));(presets/'LD Puffball.vital').write_text(preset(68));(presets/'PAD_Category Pad.vital').write_text(preset(67))
+# 0.0.36: one sound per Vital style, with the names the Force actually carries (a
+# space after "BA Acid Reso"'s prefix, an underscore on "PAD_Category Pad"). The file
+# names keep their old prefixes so the checks prove the tag decides, not the name; the
+# other fixtures carry no style, which is the All-only category. Keys has no sound, so
+# it is the empty category the checks report on. The heart checks navigate by name, so
+# the folder's size is free to grow.
+# The comment holds an escaped `"preset_style":"Lead"` on purpose: the reader must
+# skip it and take the real tag after it.
+(presets/'BA Acid Reso.vital').write_text(preset(66,style='Bass',comments='MW: use \"preset_style\":\"Lead\" here'));(presets/'LD Puffball.vital').write_text(preset(68,style='Lead'));(presets/'PAD_Category Pad.vital').write_text(preset(67,style='Pad'))
 (presets/'03 Unsupported.vital').write_text(preset(99,filter_1_model=99))
 with zipfile.ZipFile(banks/'Imported Bank.vitalbank','w',compression=zipfile.ZIP_DEFLATED) as z:z.writestr('Presets/02 Bank Test.vital',preset(77))
-with zipfile.ZipFile(banks/'Second Bank.vitalbank','w',compression=zipfile.ZIP_DEFLATED) as z:z.writestr('Presets/02 Bank Test.vital',preset(88))
+with zipfile.ZipFile(banks/'Second Bank.vitalbank','w',compression=zipfile.ZIP_DEFLATED) as z:z.writestr('Presets/02 Bank Test.vital',preset(88,style='Sequence'))
 external=fixture/'Content/Storage Tests';external.mkdir(exist_ok=True)
 for name,values in [('A small',[31]),('B large',[71,72,73]),('C same size',[81]),('D empty',[])]:
     with zipfile.ZipFile(external/(name+'.vitalbank'),'w',compression=zipfile.ZIP_DEFLATED) as z:

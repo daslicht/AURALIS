@@ -2,9 +2,10 @@
 build/
 dist/
 
-# Files the plugin writes next to itself (favourites, learned MIDI keys)
+# Files the plugin writes next to itself (favourites, learned MIDI keys, style index)
 MidiLearn.json
 Favourites.json
+PresetStyles.json
 
 # Logs, archives and compiled files
 *.log

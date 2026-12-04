@@ -312,6 +312,37 @@ int main(int argc,char** argv){
    check(synth->testParamName("ui_g0_slot_0")=="CUTOFF","a macro caption keeps the letter case Vital Desktop shows");
    synth->testImport(ramps);
    check(synth->testParamName("macro_control_1")==declared,"a preset without names leaves the built-in names as they were");}
+ // Comment and style (0.0.33): a Vital preset carries both beside preset_name (411 of
+ // the 425 installed presets name a style, 177 carry a comment). The file the SAVE builds
+ // keeps them; the save used to write an empty comment and no style at all, so the first
+ // save erased the author's notes and the style the preset was filed under.
+ {nlohmann::json noted={{"synth_version","1.0.6"},{"preset_name","Noted"},{"author","AnSolas"},
+    {"comments","Glass pad.\nMW: Opens the filter."},{"preset_style","Pad"},
+    {"settings",{{"filter_1_cutoff",30}}}};
+  synth->testImport(noted);
+  const auto written=synth->testBuildVitalPreset();
+  check(written["comments"]=="Glass pad.\nMW: Opens the filter.","SAVE keeps the preset's comment");
+  check(written["preset_style"]=="Pad","SAVE keeps the preset's style");
+  check(written["author"]=="AnSolas","the author stays beside the comment");
+  {const auto assets=synth->testAssets();
+   check(assets.count("comments")&&assets["comments"]=="Glass pad.\nMW: Opens the filter."&&
+         assets.count("preset_style")&&assets["preset_style"]=="Pad","the project carries the comment and the style with the sound");}
+  nlohmann::json plain={{"synth_version","1.0.6"},{"settings",{{"filter_1_cutoff",40}}}};
+  // The project reload has to bring them back too: it restores the chunk through the
+  // same metadata copy, which used to carry only preset_name and author.
+  const auto notedState=synth->internalSaveState();
+  synth->testImport(plain);settle();
+  check(synth->testBuildVitalPreset()["comments"]==""&&synth->testBuildVitalPreset()["preset_style"]=="",
+        "a preset without a comment and a style saves empty fields, as Vital writes them");
+  check(synth->internalLoadState(notedState.data(),notedState.size()),"a project with a comment and a style loads");settle();
+  check(synth->testBuildVitalPreset()["comments"]=="Glass pad.\nMW: Opens the filter."&&
+        synth->testBuildVitalPreset()["preset_style"]=="Pad","a project reload keeps the comment and the style");
+  // INIT is a fresh sound, so it must not inherit the last preset's notes.
+  synth->set(id("library_init"),1);settle();
+  check(synth->testBuildVitalPreset()["comments"]==""&&synth->testBuildVitalPreset()["preset_style"]==""&&
+        synth->testBuildVitalPreset()["author"]=="",
+        "INIT starts without the previous preset's comment, style and author");
+  synth->testImport(ramps);}
  // Effects mixed to exactly 0 behind a macro are not processed; anything else keeps running.
  {auto settleFx=[&]{for(int i=0;i<40;++i){render();std::this_thread::sleep_for(std::chrono::milliseconds(2));}};
   nlohmann::json gated={{"synth_version","1.0.6"},{"settings",{{"reverb_on",1},{"reverb_dry_wet",0},{"delay_on",1},{"delay_dry_wet",0},{"chorus_on",1},{"chorus_dry_wet",0.3},{"macro_control_1",0},
@@ -423,48 +454,58 @@ int main(int argc,char** argv){
   std::this_thread::sleep_for(std::chrono::milliseconds(600));
   synth->set(randomButton,0);
   check(synth->getNormalised(flashIndex)<1e-5,"the dice button goes dark again after the flash");
-  // Random preset category (0.0.28, user request): a sound's category is the run of
-  // letters its name starts with (BA_PsyBass1 and BA Acid Reso are BA). The dice
-  // deals only the chosen category; a name that starts otherwise is "All" alone.
+  // Preset category (0.0.36, user request): a sound's category is the style in its own
+  // file (Vital's `preset_style`, the nine tags). The dice deals one style at a time and
+  // the LIBRARY list — hearts view included — shows one style at a time. A file without
+  // the tag belongs to All alone, and the file decides, not the name: the fixtures keep
+  // their old prefixes ("BA Acid Reso") but carry the style.
   {
+   // 0.0.40 (user request): setting a category re-reads the styles and filters the
+   // list at once, even on the first start when the styles are still pending. The check
+   // forces nothing before it: the first set below is the plugin's own path.
+   synth->set(id("library_bank"),0);synth->set(id("library_category"),1);settle();
+   check(synth->displayText(id("library_page_text"))=="1 in category"&&synth->displayText(id("library_name_0"))=="BA Acid Reso",
+         "a category set on a cold start reads the styles and filters the list");
+   synth->set(id("library_category"),0);settle();
+   // The checks drive the same cold read directly for the rest of the block.
+   synth->testScanStyles();settle();
    const int category=id("library_category"),button=id("library_random"),selector=id("preset_select");
    const int installed=int(synth->param(selector).max);
-   // The fixtures are the Force's own names: "BA Acid Reso" (a space after the
-   // prefix), "PAD_Category Pad" (an underscore) and "LD Puffball"; PA has no sound
-   // on the device, so it is the empty category the checks report on below.
-   int ba=-1,pad=-1,ld=-1,plain=-1;
-   for(int file=1;file<=installed;++file){const std::string name=synth->testPresetName(file);
-       if(presetHasCategory(name,"BA"))ba=file;else if(presetHasCategory(name,"PAD"))pad=file;else if(presetHasCategory(name,"LD"))ld=file;else if(plain<0)plain=file;}
-   check(ba>0&&pad>0&&ld>0&&plain>0,"the fixture names a BA, a PAD, an LD and a plain sound");
-   check(presetHasCategory("PAD_Category Pad","PAD")&&!presetHasCategory("PAD_Category Pad","PA"),"PAD is not PA");
-   check(presetHasCategory("ba acid reso","BA")&&presetHasCategory("pad paradise","PAD")&&!presetHasCategory("mod remap","BA"),"a category folds the case of the name");
+   const std::string allCount=synth->displayText(id("library_page_text"));
+   int bass=-1,pad=-1,lead=-1,plain=-1;
+   for(int file=1;file<=installed;++file){
+       const std::string style=synth->testPresetStyle(file);
+       if(style=="Bass")bass=file;else if(style=="Pad")pad=file;else if(style=="Lead")lead=file;else if(style.empty()&&plain<0)plain=file;}
+   check(bass>0&&pad>0&&lead>0&&plain>0,"the fixture names a Bass, a Pad, a Lead and a plain sound");
+   check(presetStyleIs("bass","BASS")&&presetStyleIs("Pad","pad")&&!presetStyleIs("Pads","PAD")&&!presetStyleIs("","PAD"),
+         "a category is the whole style tag, compared without case");
    check(synth->displayText(category)=="All","the category starts at All");
-   // Switching mid-cycle restarts the deck on the new pool, not only the next cycle:
-   // two deals in All, then every deal after the switch is a BA sound.
+   // Two deals in All, then the switch must restart the deck on the new pool.
    synth->testSeedRandom(21);
    pressRandom();pressRandom();
    synth->set(category,1);settle();
-   for(int n=0;n<12;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"BA"),"switching to a category restarts the deck on it");}
+   for(int n=0;n<12;++n){pressRandom();check(synth->testPresetName(synth->getInt(selector))=="BA Acid Reso","switching to a category restarts the deck on it");}
    synth->set(category,0);settle();
    synth->set(category,1);settle();
-   check(synth->displayText(category)=="BA","the value readout names the chosen category");
-   check(synth->displayText(id("display_load_text_0"))=="Random preset: BA only.","the status line names the category the dice is on");
+   check(synth->displayText(category)=="BASS","the value readout names the chosen category");
+   check(synth->displayText(id("display_load_text_0"))=="Random preset: BASS only.","the status line names the category the dice is on");
    synth->testSeedRandom(17);
-   for(int n=0;n<6;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"BA"),"the BA category deals BA sounds only");}
+   for(int n=0;n<6;++n){pressRandom();check(synth->testPresetName(synth->getInt(selector))=="BA Acid Reso","the Bass category deals Bass sounds only");}
    // The learned dice note is the same dice, so it obeys the same category.
    synth->set(id("library_random_note"),60);
    mpc::MidiEvent categoryNote=mpc::MidiEvent::noteOn(0,60,100);ctx.midi=&categoryNote;ctx.numMidiEvents=1;render();ctx.numMidiEvents=0;
    std::this_thread::sleep_for(std::chrono::milliseconds(20));settle();
-   check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"BA"),"the learned dice note deals within the category");
+   check(synth->testPresetName(synth->getInt(selector))=="BA Acid Reso","the learned dice note deals within the category");
    synth->set(id("library_random_note"),-1);settle();ctx.midi=nullptr;ctx.numMidiEvents=0;
-   synth->set(category,3);settle();
-   synth->testSeedRandom(18);
-   for(int n=0;n<6;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"PAD"),"the PAD category deals PAD sounds only");}
    synth->set(category,4);settle();
-   check(synth->displayText(id("display_load_text_0"))=="Random preset: LD only.","the status line names the LD category");
-   synth->testSeedRandom(20);
-   for(int n=0;n<6;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"LD"),"the LD category deals LD sounds only");}
+   check(synth->displayText(category)=="PAD","the built-in list calls the Pad slot Pad");
+   synth->testSeedRandom(18);
+   for(int n=0;n<6;++n){pressRandom();check(synth->testPresetName(synth->getInt(selector))=="PAD_Category Pad","the Pad category deals Pad sounds only");}
    synth->set(category,2);settle();
+   check(synth->displayText(id("display_load_text_0"))=="Random preset: LEAD only.","the status line names the Lead category");
+   synth->testSeedRandom(20);
+   for(int n=0;n<6;++n){pressRandom();check(synth->testPresetName(synth->getInt(selector))=="LD Puffball","the Lead category deals Lead sounds only");}
+   synth->set(category,3);settle();
    pressRandom();
    check(synth->getInt(id("load_status"))==2&&synth->displayText(id("display_load_text_0"))=="No presets in this category.","a category without sounds reports instead of dealing");
    synth->set(category,0);settle();
@@ -473,8 +514,25 @@ int main(int argc,char** argv){
    synth->testSeedRandom(19);
    bool sawPlain=false;
    for(int n=0;n<installed&&!sawPlain;++n){pressRandom();sawPlain=synth->getInt(selector)==plain;}
-   check(sawPlain,"All deals a sound without a category prefix too");
+   check(sawPlain,"All deals a sound without a style tag too");
+   // The LIBRARY list is a category view (0.0.36, user request): its rows and its count
+   // are the sounds whose file carries the tag, in every bank and in the hearts list.
+   synth->set(id("library_bank"),0);synth->set(id("library_page"),0);settle();
+   synth->set(category,1);settle();
+   check(synth->displayText(id("library_name_0"))=="BA Acid Reso","the list shows the sound of the chosen style");
+   check(synth->displayText(id("library_name_2")).empty(),"the list hides every other style");
+   check(synth->displayText(id("library_page_text"))=="1 in category","the list count is the category's count");
+   tap("library_row_0");
+   check(synth->getInt(selector)==bass&&synth->displayText(id("library_selected_0"))=="BA Acid Reso","a category row selects its sound");
    synth->set(category,3);settle();
+   check(synth->displayText(id("library_name_0"))=="No presets in this category","an empty category says so in the list");
+   check(synth->displayText(id("library_page_text"))=="0 in category","an empty category counts zero");
+   synth->set(id("library_page"),5);settle();
+   check(synth->getInt(id("library_page"))==0,"an empty category keeps the list on its first page");
+   synth->set(category,0);settle();
+   check(synth->displayText(id("library_page_text"))==allCount,"All restores the full list count");
+   check(!synth->displayText(id("library_name_0")).empty()&&!synth->displayText(id("library_name_10")).empty(),"All fills the list again");
+   synth->set(category,4);settle();
    auto categoryState=synth->internalSaveState();synth->set(category,0);settle();
    check(synth->internalLoadState(categoryState.data(),categoryState.size()),"state with a preset category accepted");settle();
    check(synth->displayText(category)=="PAD","the preset category survives a project round trip");
@@ -488,20 +546,47 @@ int main(int argc,char** argv){
     auto writeCategories=[&](const std::string& text){
         std::ofstream file(categoriesFile,std::ios::binary|std::ios::trunc);
         check(file.good(),"the category file is writable");file<<text;};
-    writeCategories("{\"categories\":[\"PAD\",\"BA\"]}");
+    writeCategories("{\"categories\":[\"Pad\",\"Bass\"]}");
     synth->testReloadCategories();settle();
     synth->set(category,1);settle();
     check(synth->displayText(category)=="PAD","a category from the file reaches the cell");
+    // 0.0.32 (user report: the cell toggled All -> PAD -> All): the host turns an
+    // int like a continuous parameter and writes its own 1/100 step from the value it
+    // holds, 0.01 then 0.02, so the category caches that raw write like the other
+    // lists and one click is one category.
+    {
+     auto pause=[](){std::this_thread::sleep_for(std::chrono::milliseconds(30));};
+     auto turn=[&](float plain){pause();synth->setNormalised(category,plain);};
+     turn(0.0f);
+     check(synth->getInt(category)==0&&synth->displayText(category)=="All","the wheel starts at All");
+     turn(0.01f);
+     check(synth->getInt(category)==1&&synth->displayText(category)=="PAD","one wheel click is one category");
+     turn(0.02f);
+     check(synth->getInt(category)==2&&synth->displayText(category)=="BASS","the next wheel click is the next category");
+     synth->setNormalised(category,0.02f);
+     check(synth->getInt(category)==2,"a click the host reports twice moves the category once");
+     turn(0.01f);
+     check(synth->getInt(category)==1&&synth->displayText(category)=="PAD","a reverse click moves the category back");
+     turn(0.0f);
+     check(synth->getInt(category)==0&&synth->displayText(category)=="All","the wheel reaches All again");
+     turn(0.01f);turn(0.02f);turn(0.03f);
+     check(synth->getInt(category)==2&&synth->displayText(category)=="BASS","a click past the file's list is the last category");
+     pause();synth->setNormalised(category,0.9f);
+     check(synth->getInt(category)==2,"a jump in the category stays absolute");
+     synth->set(category,1);settle();
+    }
     synth->testSeedRandom(31);
-    for(int n=0;n<6;++n){pressRandom();check(presetHasCategory(synth->testPresetName(synth->getInt(selector)),"PAD"),"a slot reordered by the file deals its own category");}
+    for(int n=0;n<6;++n){pressRandom();check(synth->testPresetName(synth->getInt(selector))=="PAD_Category Pad","a slot reordered by the file deals its own category");}
+    check(synth->displayText(id("library_name_0"))=="PAD_Category Pad"&&synth->displayText(id("library_name_2")).empty(),
+          "the list follows the category file without a build");
     synth->set(category,3);settle();
-    check(synth->getInt(category)==2&&synth->displayText(category)=="BA","a slot past the file's list clamps to its last category");
+    check(synth->getInt(category)==2&&synth->displayText(category)=="BASS","a slot past the file's list clamps to its last category");
     writeCategories("{\"categories\":[\"BA 7\",\"\",\"1\"]}");
     synth->testReloadCategories();settle();
     synth->set(category,0);settle();
     check(synth->displayText(category)=="All"&&synth->displayText(id("display_load_text_0"))=="Random preset: every category.","a file without a usable name keeps the built-in list");
     synth->set(category,4);settle();
-    check(synth->displayText(category)=="LD","the built-in list is intact after a broken file");
+    check(synth->displayText(category)=="PAD","the built-in list is intact after a broken file");
     if(existed){std::ofstream file(categoriesFile,std::ios::binary|std::ios::trunc);file.write(reinterpret_cast<const char*>(previous.data()),std::streamsize(previous.size()));}
     else std::remove(categoriesFile.c_str());
     synth->testReloadCategories();settle();
@@ -509,6 +594,23 @@ int main(int argc,char** argv){
    }
    synth->testSeedRandom(0);
   }
+    // A sound inside a .vitalbank archive names its style in its own file too (0.0.37):
+    // the LIBRARY shows it and the dice deals it like a loose preset.
+    const int styleCategory=id("library_category"),styleSelector=id("preset_select");
+    int second=-1;
+    for(int b=0;b<=int(synth->param(id("library_bank")).max);++b){
+        synth->set(id("library_bank"),b);settle();
+        if(synth->displayText(id("library_bank_text_0"))=="Second Bank"){second=b;break;}}
+    check(second>0,"the Second Bank is in the bank list");
+    synth->set(id("library_page"),0);synth->set(styleCategory,6);settle();
+    check(synth->displayText(id("library_page_text"))=="1 in category"&&synth->displayText(id("library_name_0"))=="02 Bank Test",
+          "the archive sound of the Sequence style is listed");
+    synth->testSeedRandom(41);
+    pressRandom();
+    check(synth->testPresetName(synth->getInt(styleSelector))=="02 Bank Test"&&synth->testPresetStyle(synth->getInt(styleSelector))=="Sequence",
+          "the dice deals the archive sound of its style");
+    synth->set(id("library_bank"),0);synth->set(styleCategory,0);settle();
+  synth->testScanStyles();settle();
   // Random preset via MIDI (0.3.36): LEARN takes the next note, that note then deals
   // the next card, and the assignment travels with the project chunk.
   const int learnButton=id("library_random_learn"),noteParam=id("library_random_note");
@@ -740,15 +842,21 @@ int main(int argc,char** argv){
     synth->set(favsOnly,1);settle();
     check(synth->displayText(id("library_page_text"))=="1 favourites","the BA sound carries a heart");
     synth->set(id("library_category"),3);settle();
+    check(synth->displayText(id("library_page_text"))=="0 favourites"&&
+          synth->displayText(id("library_name_0"))+synth->displayText(id("library_name_1"))=="No favourites in this category",
+          "the hearts list hides favourites of other styles");
     const int kept=synth->getInt(id("preset_select"));
     pressRandom();
     check(synth->getInt(id("load_status"))==2&&synth->displayText(id("load_status"))=="No favourites in this category."&&synth->getInt(id("preset_select"))==kept,
           "a category without a favourite reports instead of dealing");
     synth->set(id("library_category"),1);settle();
+    check(synth->displayText(id("library_page_text"))=="1 favourites"&&
+          synth->displayText(id("library_name_0"))=="BA Acid Reso",
+          "the hearts list shows the favourite of the chosen style");
     synth->testSeedRandom(93);
     pressRandom();
-    {const std::string dealt=synth->testPresetName(synth->getInt(id("preset_select")));
-     check(presetHasCategory(dealt,"BA"),"the favourites dice deals the BA favourite");}
+    check(synth->testPresetName(synth->getInt(id("preset_select")))=="BA Acid Reso"&&
+          synth->testPresetStyle(synth->getInt(id("preset_select")))=="Bass","the favourites dice deals the Bass favourite");
     synth->set(id("library_category"),0);settle();
     synth->set(favsOnly,0);settle();
    }

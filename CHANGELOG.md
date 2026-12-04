@@ -1,8 +1,60 @@
 # Changelog
 
+## 0.0.41
+
+- **The LIBRARY list now re-filters on screen when the category changes**: the rows' texts are readouts, and publishing their values never told the host, so it kept painting the old names until something else asked it to redraw (the bank switch did, the category did not). `refreshLibrary()` now asks for a display update, and the service loop sends it outside the engine park, so a held note keeps playing while the list changes.
+
+## 0.0.40
+
+- **A first start that is left alone also reads the styles**: the scan runs before the service thread exists, so its request was dropped and a plugin nobody touched never read them (found by a cold probe). The constructor asks again once the thread is up.
+- **Setting a category filters the LIBRARY list right away, even on the first start**: when the styles are still being read (0.0.39 left that to the service thread), turning the category cell now reads them on that turn and filters the list at once, instead of showing `All` until the background read is done. A bank switch does the same. The two reads (host and service thread) are serialised, so they cannot write the index at the same time. The checks set a category on a cold instance and prove the list is filtered without forcing a read first.
+
+## 0.0.39
+
+- **The first start no longer waits for the styles**: the Force measured 5.2 s cold for the 425 presets (67–70 ms warm, 4 KB 20 ms), and that read ran inside the plugin's construction. The index is now read on the service thread after the plugin is ready, and the LIBRARY refreshes once when it is done; until then the list shows `All`. A warm index (unchanged size and write time) is still read up front, and the checks drive the read directly (`testScanStyles`).
+- **A long comment inside a `.vitalbank` entry cannot hide its style any more**: the archive reader asked for a fixed 16 KiB while the loose reader stopped at the settings; it now grows 16 KiB → 64 KiB → 256 KiB → 1 MiB until `"settings"` or the end of the entry, so the two paths agree.
+
+## 0.0.38
+
+- **The named banks filter by style too**: a sound inside a `.vitalbank` archive gets its style from its own entry — the first 16 KiB are unpacked without the bank's wavetables — so the LIBRARY's named banks and the dice show only the chosen style like the loose presets. An entry without the tag stays in `All`.
+- **A long comment cannot hide the style**: the reader stops at the settings instead of a fixed size, so a preset whose comment pushes `preset_style` further down is not cached as typeless forever; a comment that names the key with quotes (escaped) no longer fools it, and the last unescaped tag wins. The check covers a comment containing `\"preset_style\":\"Lead\"` in front of the real `Bass`.
+
+## 0.0.37
+
+- **The style index lives beside the plugin, not in Content**: a build that ships a Content folder wrote its own one-preset index over the device's, so the next start read only Init and had to rebuild while the LIBRARY waited. `PresetStyles.json` now sits next to `Favourites.json`, which a deploy keeps like the other runtime files, and it is ignored by git; deleting it is still safe.
+
+## 0.0.36
+
+- **A sound's category is its style, read from its own file**: the dice and the LIBRARY list — the hearts view too — now filter by the `preset_style` tag in the preset (Vital's nine styles) instead of the name prefix, so `BA Acid Reso` is a Bass sound and a preset without the tag belongs to `All` alone. The LIBRARY rows and its page count narrow to the chosen category, the count reads `N in category`, the empty list says `No presets in this category`, and changing the category moves the list to its first page.
+- **The styles are read once, not on every click**: `Content/PresetStyles.json` caches each loose preset's style with its size and write time, so only a new or changed preset is read again; a missing or broken cache is rebuilt, and a `.vitalbank` entry stays in `All` until it is installed loose.
+- **A small list no longer confuses the wheel**: the host writes a category as 1/100 of the range, so a lone small turn moves exactly one entry whatever the list length, a whole slot is the host putting an entry in (a project restore) and stays absolute, and a drag follows the rounded travel — the travel of three slots of 1/9 truncated one entry short before.
+
+## 0.0.35
+
+- **INIT clears the author too**: the reset put the macro names, the sample, the comment and the style back, but kept the last preset's author, so an Init sound saved through AURALIS named another designer. The check now covers the author beside the notes.
+- **The analysis counts a usable style correctly**: 411 of the 425 presets carry `preset_style`, but one is empty, so 410 name a style and 15 need an "Unknown" slot (14 have no key, one is empty).
+
+## 0.0.34
+
+- **The comment and the style survive a project reload and INIT** (fixes in 0.0.33): the chunk restore copied only `preset_name` and `author` from the project, so a reloaded project dropped the two new fields again and the next SAVE wrote them empty; INIT cleared the macro names, the sample and the curves but kept the previous preset's notes. All preset metadata now goes through one copy in `restoreAssets`, and INIT clears the comment and the style with the rest. The checks cover the project round trip and INIT.
+- **A click past the file's list stays on the last category**: the clamp wrote the snapped slot into the list cache while the host counts from its own 1/100 write, so the next click read a jump and fell back to `All`. The cache keeps the host's write.
+
+## 0.0.33
+
+- **A Vital preset keeps its comment and its style when saved** (analysis of the 425 installed presets: 411 name a style, 177 carry a comment, up to 282 characters): loading a `.vital` preset kept only its name and its author, and **LIBRARY > SAVE** wrote `"comments": ""` and no `preset_style`, so the first save erased the author's notes and the style the preset was filed under. Both now travel with the project and are written back beside `preset_name`, where Vital keeps them.
+- **The category section says what the host really sees**: the host turns every parameter as a continuous value (1/100 per wheel click) and `host_sim dump` therefore reports the category as `float`, although the SDK descriptor says `int`; the plugin's list step, not the skin, makes a click one category.
+
+## 0.0.32
+
+- **The category steps one entry per wheel click in both directions** (user report on 0.0.31: the cell toggled `All` -> `PAD` -> `All`): 0.0.31 cached the category the plugin had published, but the host turns an int like a continuous parameter and writes its own 1/100 step from the value it holds (0.01, then 0.02, then 0.03), so every step after the first looked like a step back from the whole category the plugin had snapped to. The category caches the host's raw write again, like the PRESET, SAMPLE, TABLE and LFO selectors, and only the list step turns it into a whole entry. The check presses the wheel like the host does: 0.01, 0.02, 0.03, a repeated report, the reverse turn and a jump.
+
+## 0.0.31
+
+- **One wheel click is one category, also when the host's turn is far smaller than a step** (user report on 0.0.30: the category did not advance per click): the list step compared the host's write with the last *raw* write, but the host moves from the value the plugin last told it, which is snapped to a whole category. On four categories a step is a quarter of the range while the host's turn is a hundredth, so the second click read as a jump and changed nothing, and a reverse click stepped forward. The category now caches the value it published, like the host does, so one click steps one category in both directions, a click past the file's list stays on its last category, and a jump (preset load, list change) stays absolute; the PRESET and SAMPLE selectors keep their own raw cache. The checks cover the click, a host that reports it twice, the reverse click, a drag and a jump.
+
 ## 0.0.30
 
-- **The categories are a file, not a build** (user request): the random preset's categories (`All`, `BA`, `PA`, `PAD`, `LD`) no longer sit in `src/FullSynth.h`. `Content/PresetCategories.json` holds them, ships with the build and stays on the Force like the presets, and the plugin reads it when the instance is created — editing the file needs only removing and re-adding the plugin on its track or restarting the MPC, no build and no deploy. The cell is an int whose range is exactly the file's list, read before the cell is created, so the data wheel still steps it and the plugin prints the name in `formatValue()`, as the PRESET cell prints its sounds' names. The skin no longer bakes the names: the surface generator leaves this parameter out of `replacementStrings`, and the dynamic-selector check fails if they come back. A project saved with a longer list is clamped, so the cell never shows a slot no category stands for; a missing, broken or unusable file keeps the built-in list, and a name that is not a run of letters, `All` and a duplicate are ignored. The checks cover a file that reorders the slots, clamps a longer one and falls back. The shipped list is unchanged, so the dice, the status line and the checks behave exactly as 0.0.29 describes.
+- **The categories are a file, not a build** (user request): the random preset's categories (`All`, `BA`, `PA`, `PAD`, `LD`) no longer sit in `src/FullSynth.h`. `Content/PresetCategories.json` holds them, ships with the build and stays on the Force like the presets, and the plugin reads it when the instance is created — editing the file needs only removing and re-adding the plugin on its track or restarting the MPC, no build and no deploy. The cell is an int whose range is exactly the file's list, read before the cell is created; one data wheel click moves it exactly one category — the same list step the PRESET and SAMPLE selectors use — and the plugin prints the name in `formatValue()`, as the PRESET cell prints its sounds' names. The skin no longer bakes the names: the surface generator leaves this parameter out of `replacementStrings`, and the dynamic-selector check fails if they come back. A project saved with a longer list is clamped, so the cell never shows a slot no category stands for; a missing, broken or unusable file keeps the built-in list, and a name that is not a run of letters, `All` and a duplicate are ignored. The checks cover a file that reorders the slots, clamps a longer one and falls back. The shipped list is unchanged, so the dice, the status line and the checks behave exactly as 0.0.29 describes.
 
 ## 0.0.29
 

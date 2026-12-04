@@ -1,6 +1,72 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "AssetValidation.h"
 #include "BankArchive.h"
+#include <fstream>
+
+namespace {
+// The style tag in the bytes that start at the file's top level. Vital writes
+// `preset_style` beside `preset_name`, in front of the settings. The comment in front
+// of it may hold escaped quotes and even the key itself, so only an unescaped key before
+// `settings` counts, and the last one wins. A file without one has no style.
+inline std::string presetStyleIn(const uint8_t* data,size_t size){
+    const std::string text(reinterpret_cast<const char*>(data),size);
+    const size_t end=text.find("\"settings\"");
+    const size_t stop=end==std::string::npos?text.size():end;
+    const std::string key="\"preset_style\"";
+    size_t at=std::string::npos;
+    for(size_t p=text.find(key);p!=std::string::npos&&p<stop;p=text.find(key,p+1)){
+        size_t backslashes=0;
+        for(size_t q=p;q>0&&text[q-1]=='\\';--q)++backslashes;
+        if(backslashes%2==0)at=p;
+    }
+    if(at==std::string::npos)return {};
+    const size_t colon=text.find(':',at+key.size());
+    if(colon==std::string::npos||colon>=stop)return {};
+    const size_t open=text.find('"',colon);
+    if(open==std::string::npos||open>=stop)return {};
+    std::string value;
+    for(size_t i=open+1;i<stop;++i){
+        const char c=text[i];
+        if(c=='"')break;
+        if(c=='\\'&&i+1<stop){value+=text[++i];continue;}
+        value+=c;
+    }
+    return value;
+}
+// Read up to the settings instead of a fixed prefix: a long comment would push the tag
+// past a fixed size, and the cache (size and write time) would keep that miss forever.
+// A preset is at most a few hundred megabytes; the loop stops at the tag or 1 MiB.
+inline std::string readPresetStyleTag(const std::string& path){
+    std::ifstream in(path,std::ios::binary);
+    if(!in)return {};
+    std::string head;
+    char buffer[65536];
+    while(head.find("\"settings\"")==std::string::npos&&head.size()<1024*1024){
+        in.read(buffer,sizeof(buffer));
+        if(in.gcount()<=0)break;
+        head.append(buffer,size_t(in.gcount()));
+    }
+    return presetStyleIn(reinterpret_cast<const uint8_t*>(head.data()),head.size());
+}
+}
+// The style of one preset: loose files are read from their own top, and an archive
+// entry from its first 16 KiB (0.0.37: the four named banks filter like the loose
+// presets, without unpacking a bank's wavetables). A broken entry has no style.
+inline std::string Vitaleon::assetStyle(const Asset& asset){
+    if(asset.entry.empty())return readPresetStyleTag(asset.path);
+    try{
+        // Stop where the loose reader stops, not at a fixed size: an entry whose comment
+        // pushes the tag past 16 KiB would keep the miss in the index forever.
+        for(size_t limit=16384;limit<=1024*1024;limit*=4){
+            BankArchive bank(asset.path);
+            const auto bytes=bank.extractPrefix(asset.entry,limit);
+            const std::string text(reinterpret_cast<const char*>(bytes.data()),bytes.size());
+            if(text.find("\"settings\"")!=std::string::npos||bytes.size()<limit||limit>=1024*1024)
+                return presetStyleIn(bytes.data(),bytes.size());
+        }
+        return {};
+    }catch(const std::exception&){return {};}
+}
 
 inline void Vitaleon::scanAssets(){
     for(auto& group:assets_)group.push_back({"Built-in / current",""});
@@ -25,6 +91,88 @@ inline void Vitaleon::scanAssets(){
     for(auto& group:assets_){std::sort(group.begin()+1,group.end(),[](const Asset& a,const Asset& b){return a.label<b.label;});
         for(auto& asset:group){asset.name=asset.path.empty()?asset.label:std::filesystem::path(asset.entry.empty()?asset.path:asset.entry).stem().string();
             asset.bank=asset.entry.empty()?"Loose presets":std::filesystem::path(asset.path).stem().string();}}
+    readPresetStyles(false);
+}
+// Beside Favourites.json, not in Content: the index is this device's runtime state,
+// and a build that ships a Content folder must never overwrite it with the styles a
+// developer machine with one preset saw.
+inline std::string Vitaleon::presetStylesPath(){return mpc::pluginFolder()+"/PresetStyles.json";}
+// 0.0.36 (user request): the LIBRARY list and the dice filter by the style in the
+// preset file. Reading every preset at each plugin start would cost seconds on the
+// Force's storage, so the scan keeps an index beside the category list: a file whose
+// size and write time did not move keeps its style, and the index is rewritten only
+// when something moved. Deleting the file simply rebuilds it; a broken one is redone.
+inline bool Vitaleon::readPresetStyles(bool force){
+    // The service thread and a category set on the host thread may both read: one at a
+    // time keeps the two index writes from sharing a temp file (0.0.40).
+    std::lock_guard<std::mutex> guard(stylesMutex_);
+    struct Cached {long long size;long long stamp;std::string style;};
+    std::map<std::string,Cached> cached;
+    std::vector<uint8_t> bytes;
+    if(mpc::readFile(presetStylesPath(),bytes)){
+        try{const Json state=Json::parse(bytes.begin(),bytes.end());
+            if(state.is_object()&&state.value("format",0)==1&&state.count("files"))
+                for(auto it=state.at("files").begin();it!=state.at("files").end();++it){
+                    const Json& entry=it.value();
+                    if(entry.is_array()&&entry.size()==3&&entry[0].is_string()&&entry[1].is_number_integer()&&entry[2].is_number_integer())
+                        cached[it.key()]={entry[1].get<long long>(),entry[2].get<long long>(),entry[0].get<std::string>()};
+                }
+        }catch(const std::exception&){/* a broken index is rebuilt below */}
+    }
+    Json fresh=Json::object();
+    std::map<std::string,std::string> styles;
+    bool changed=false,complete=true;
+    for(auto& asset:assets_[0]){
+        std::error_code ec;
+        const auto size=std::filesystem::file_size(asset.path,ec);
+        const auto stamp=std::filesystem::last_write_time(asset.path,ec);
+        const bool onDisk=!ec;
+        const long long sizeOnDisk=onDisk?static_cast<long long>(size):0,written=onDisk?stamp.time_since_epoch().count():0;
+        const auto found=cached.find(asset.label);
+        if(onDisk&&found!=cached.end()&&found->second.size==sizeOnDisk&&found->second.stamp==written){
+            styles[asset.label]=found->second.style;
+        }else if(force){
+            styles[asset.label]=onDisk?assetStyle(asset):std::string();changed=true;
+        }else{
+            // The first start after a boot must not make the host wait: the read is left to
+            // the service loop, which refreshes the list once it is done (0.0.39).
+            complete=false;continue;
+        }
+        fresh[asset.label]=Json::array({styles[asset.label],sizeOnDisk,written});
+    }
+    {std::lock_guard<std::mutex> lock(categoryMutex_);presetStyle_=std::move(styles);}
+    categoryRevision_.fetch_add(1,std::memory_order_relaxed);
+    if(!complete){
+        // The idle service loop reads them: no request, because its request path parks
+        // the engine, and a read must not silence a held note (0.0.40).
+        stylesPending_.store(true,std::memory_order_relaxed);
+        return false;
+    }
+    if(int(fresh.size())!=int(cached.size()))changed=true;
+    if(!changed||fresh.empty())return true;
+    // Temp file and rename, like Favourites.json: a power cut leaves the old index and
+    // the next start reads the styles again instead of failing.
+    const std::string path=presetStylesPath(),temp=path+".tmp",text=Json{{"format",1},{"files",fresh}}.dump();
+    std::FILE* file=std::fopen(temp.c_str(),"wb");
+    if(file==nullptr)return true;
+    const bool written=std::fwrite(text.data(),1,text.size(),file)==text.size();
+    std::fclose(file);
+    if(written&&std::rename(temp.c_str(),path.c_str())==0)return true;
+    std::remove(temp.c_str());
+    return true;
+}
+// The service thread owns this read (0.0.39): the Force measured 5.2 s cold for the
+// 425 presets, and the host must not wait for it while the plugin opens. Until it is
+// done the LIBRARY shows All; then the list refreshes once, on the service thread.
+inline void Vitaleon::ensureStylesReady(){
+    if(!stylesPending_.exchange(false,std::memory_order_relaxed))return;
+    readPresetStyles(true);
+}
+inline void Vitaleon::serviceStyles(){
+    if(!stylesPending_.exchange(false,std::memory_order_relaxed))return;
+    readPresetStyles(true);
+    refreshLibrary();
+    browserDisplayDirty_.store(true);
 }
 inline std::vector<uint8_t> Vitaleon::readAssetBytes(const Asset& asset){
     if(!asset.entry.empty()){BankArchive bank(asset.path);return bank.extract(asset.entry);}
@@ -74,7 +222,9 @@ inline void Vitaleon::restoreAssets(const Json& state,bool tables,bool samples){
     if(samples&&state.count("sample")&&!state["sample"].is_null())loadSampleState(state["sample"]);
     if(state.count("lfos")){vitaleon_assets::require(state["lfos"].size()<=8,"Too many LFOs");for(size_t i=0;i<state["lfos"].size();++i)loadCurve(engine_->getLfoSource(int(i)),state["lfos"][i]);}
     if(state.count("line_mappings")){vitaleon_assets::require(state["line_mappings"].size()<=64,"Too many mappings");for(size_t i=0;i<state["line_mappings"].size();++i)loadCurve(engine_->getModulationBank().atIndex(int(i))->modulation_processor->lineMapGenerator(),state["line_mappings"][i]);}
-    captureAssets();for(const char* key:{"preset_name","author"}){if(state.count(key))savedAssets_[key]=state[key];else savedAssets_.erase(key);}
+    // One place copies every piece of preset metadata the chunk carries: a key left out
+    // here is dropped on the next project reload (comments and preset_style were).
+    captureAssets();for(const char* key:{"preset_name","author","comments","preset_style"}){if(state.count(key))savedAssets_[key]=state[key];else savedAssets_.erase(key);}
     // The project carries the macro names with the sound; an older project has none and
     // keeps the names the controls were built with. loadPreset() puts a preset's own
     // names on top of this, because Vital keeps them outside the settings block.
@@ -209,6 +359,11 @@ inline void Vitaleon::loadPreset(const Json& preset){
     }
     if(preparedSample)loadSampleState(s["sample"],preparedSample.get());
     restoreAssets(s,false,false);savedAssets_["preset_name"]=preset.value("preset_name",std::string("Imported"));savedAssets_["author"]=preset.value("author",std::string());
+    // Vital keeps a comment and a style beside preset_name (411 of the 425 shipped
+    // presets name a style, 177 carry a comment). Carry both with the project, or
+    // the first save writes the file back without its notes and its style.
+    if(preset.count("comments"))savedAssets_["comments"]=preset.value("comments",std::string());else savedAssets_.erase("comments");
+    if(preset.count("preset_style"))savedAssets_["preset_style"]=preset.value("preset_style",std::string());else savedAssets_.erase("preset_style");
     // Vital writes the renamed macros beside preset_name (macro1..macro4), not into
     // settings: read them here, on top of the defaults restoreAssets() just set.
     macroNamesSet_=false;

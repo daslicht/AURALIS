@@ -39,6 +39,37 @@ public:
   uint32_t crc=0xffffffff;for(uint8_t b:output)crc=(crc>>8)^crcTable[(crc^b)&255];
   check((crc^0xffffffff)==e.crc,"Bank CRC mismatch");return output;
  }
+ // The first `limit` bytes of an entry, without unpacking the rest: a bank holds
+ // megabytes of wavetables, but the style sits at the top of the JSON. The ring
+ // follows miniz's own callback example (the dictionary carries the LZ matches).
+ std::vector<uint8_t> extractPrefix(const std::string& name,size_t limit){
+  const Entry* found=nullptr;for(const auto& e:entries_)if(e.name==name){check(found==nullptr,"Duplicate bank entry");found=&e;}check(found!=nullptr,"Bank entry missing");const auto& e=*found;
+  check((e.flags&1)==0&&(e.method==0||e.method==8),"Encrypted/unsupported bank entry");check(e.compressed<=64*1024*1024&&e.size<=64*1024*1024,"Bank entry too large");
+  auto header=read(e.offset,30);check(u32(header.data())==0x04034b50&&u16(header.data()+8)==e.method,"Invalid bank entry header");
+  const uint64_t start=uint64_t(e.offset)+30+u16(header.data()+26)+u16(header.data()+28);
+  if(e.method==0)return read(start,size_t(std::min<uint64_t>(e.compressed,limit)));
+  std::vector<uint8_t> output;output.reserve(limit);
+  std::vector<uint8_t> dict(32768,0);
+  tinfl_decompressor decomp;tinfl_init(&decomp);
+  size_t dictOfs=0,readAt=0;
+  while(output.size()<limit&&readAt<e.compressed){
+   const size_t chunk=size_t(std::min<uint64_t>(e.compressed-readAt,65536));
+   const auto compressed=read(start+readAt,chunk);
+   readAt+=chunk;size_t in=0;
+   while(in<compressed.size()&&output.size()<limit){
+    size_t inSize=compressed.size()-in,dstSize=32768-dictOfs;
+    const tinfl_status status=tinfl_decompress(&decomp,compressed.data()+in,&inSize,dict.data(),dict.data()+dictOfs,&dstSize,0);
+    in+=inSize;
+    const size_t take=std::min(dstSize,limit-output.size());
+    output.insert(output.end(),dict.begin()+std::ptrdiff_t(dictOfs),dict.begin()+std::ptrdiff_t(dictOfs+take));
+    if(status==TINFL_STATUS_DONE)return output;
+    check(status==TINFL_STATUS_HAS_MORE_OUTPUT||status==TINFL_STATUS_NEEDS_MORE_INPUT,"Bank decompression failed");
+    if(dstSize)dictOfs=(dictOfs+dstSize)&32767;
+    if(status==TINFL_STATUS_NEEDS_MORE_INPUT)break;
+   }
+  }
+  return output;
+ }
 private:
  std::ifstream input_;uint64_t size_=0;std::vector<Entry> entries_;
  std::vector<uint8_t> read(uint64_t offset,size_t count){check(offset<=size_&&count<=size_-offset,"Bank offset outside file");std::vector<uint8_t> b(count);input_.seekg(std::streamoff(offset));if(count)input_.read(reinterpret_cast<char*>(b.data()),std::streamsize(count));check(bool(input_),"Cannot read bank");return b;}

@@ -6,7 +6,8 @@
 # after the swap, so the host cannot list a second, older plugin next to it.
 # The exceptions are the user data
 # next to the plugin: Content/ (banks, presets, samples and wavetables) and the
-# runtime files Favourites.json, MidiLearn.json and Skin.json (the chosen skin
+# runtime files Favourites.json, MidiLearn.json, Skin.json and PresetStyles.json (the
+# style index, the chosen skin
 # theme). They are copied into the new
 # folder before the old one is moved away; everything else is taken from build/,
 # never merged.
@@ -197,7 +198,7 @@ $SSH "if [ -d $(q "$PLUGINS/$NAME/Content") ]; then cp -a $(q "$PLUGINS/$NAME/Co
 echo \"Content files now: \$(find $(q "$STAGE/$NAME/Content") -type f | wc -l)\""
 
 echo "== keep runtime files =="
-$SSH "for f in Favourites.json MidiLearn.json Skin.json; do
+$SSH "for f in Favourites.json MidiLearn.json Skin.json PresetStyles.json; do
     src=$(q "$PLUGINS/$NAME")/\$f; dst=$(q "$STAGE/$NAME")/\$f
     if [ -f \"\$src\" ]; then cp -a \"\$src\" \"\$dst\"; echo \"kept \$f\"; fi
 done"
@@ -220,7 +221,7 @@ echo \"installed: \$(grep -m1 '\"version\"' $(q "$PLUGINS/$NAME/plugin.json"))\"
 echo \"arm32: \$(md5sum $(q "$PLUGINS/$NAME/VST/vitaleon-arm32.so") | cut -d' ' -f1)\"
 echo \"Content files: \$(find $(q "$PLUGINS/$NAME/Content") -type f | wc -l)\"
 echo \"skins: \$(ls $(q "$PLUGINS/$NAME/Plugin Skins") | wc -l)\"
-for f in Favourites.json MidiLearn.json Skin.json; do if [ -f $(q "$PLUGINS/$NAME")/\$f ]; then echo \"runtime: \$f kept\"; fi; done"
+for f in Favourites.json MidiLearn.json Skin.json PresetStyles.json; do if [ -f $(q "$PLUGINS/$NAME")/\$f ]; then echo \"runtime: \$f kept\"; fi; done"
 
 echo "== verify =="
 compare_payload || exit 1

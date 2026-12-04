@@ -51,13 +51,16 @@ inline Vitaleon::Json Vitaleon::buildVitalPreset(const std::string& name){
     settings["modulations"]=std::move(modulations);
     for(const char* key:{"wavetables","lfos","sample"})
         if(savedAssets_.count(key))settings[key]=savedAssets_[key];
-    std::string author;
-    const auto authorEntry=savedAssets_.find("author");
-    if(authorEntry!=savedAssets_.end()&&authorEntry->is_string())author=authorEntry->get<std::string>();
+    auto savedString=[this](const char* key){std::string value;const auto found=savedAssets_.find(key);
+        if(found!=savedAssets_.end()&&found->is_string())value=found->get<std::string>();return value;};
+    const std::string author=savedString("author");
     // 1.0.6 is the version of the engine port and the numbering this project stores:
     // newer unison stack types are translated on import, never written back.
+    // The comment and the style are the preset's own, read on load: writing an empty
+    // comment here erased the author's notes on the first save.
     Json data={{"synth_version",ProjectInfo::versionString},{"preset_name",name},
-        {"author",author},{"comments",std::string()},{"settings",std::move(settings)}};
+        {"author",author},{"comments",savedString("comments")},
+        {"preset_style",savedString("preset_style")},{"settings",std::move(settings)}};
     // Vital keeps the renamed macros beside the preset name, so a file saved here opens
     // in Vital Desktop with the same four names it shows on the Force.
     for(int i=0;i<4;++i)data["macro"+std::to_string(i+1)]=macroNames_[size_t(i)];
