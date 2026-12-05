@@ -285,6 +285,16 @@ inline void Vitaleon::focusLibraryOnFile(int file){
         if(at>=0){favouriteCursor_=at;refreshLibrary();browserDisplayDirty_.store(true);}
         return;
     }
+    // loadFileIndex() returns the browser list to page 0. Put the LIBRARY sound list
+    // on the page that contains the newly loaded file before focusing the PRESETS
+    // browser; otherwise random loads beyond the first six have a correct footer name
+    // but no selected row in the sound list.
+    int listAt=-1;
+    ensureVisibleFiles();
+    {std::lock_guard<std::mutex> lock(visibleMutex_);
+        auto found=std::find(visibleFiles_.begin(),visibleFiles_.end(),file);
+        if(found!=visibleFiles_.end())listAt=int(found-visibleFiles_.begin());}
+    if(listAt>=0){publish(libraryPage_,float(listAt/6));refreshLibrary();}
     std::lock_guard<std::mutex> lock(browserMutex_);
     for(size_t at=0;at<browserEntries().size();++at){
         if(browserEntryLabel(int(at))!=asset.label)continue;
