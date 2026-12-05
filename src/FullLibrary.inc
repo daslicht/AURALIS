@@ -149,7 +149,7 @@ inline void Vitaleon::loadLiveGraphics(){
     if(mpc::readFile(liveGraphicsPath(),bytes)){
         try{
             const Json state=Json::parse(bytes.begin(),bytes.end());
-            if(state.is_object()&&state.value("format",0)==1&&state.contains("enabled")&&state.at("enabled").is_boolean())
+            if(state.is_object()&&state.value("format",0)==1&&state.find("enabled")!=state.end()&&state.at("enabled").is_boolean())
                 preference=state.at("enabled").get<bool>()?1:0;
         }catch(const std::exception&){/* a broken preference falls back to the project/default */}
     }
