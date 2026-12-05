@@ -112,10 +112,12 @@ TABLE_BOTTOM=622 if FORCE else 628
 PAGE_HEIGHT=558 if FORCE else 500
 SLOT=f'0 0 {SLOT_W} {SLOT_H}'
 SCREEN_RIGHT=1256 if FORCE else 1000
+def force_x(x):return round(24+(x-24)*(SCREEN_RIGHT-24)/976) if FORCE else x
+def force_w(w):return round(w*(SCREEN_RIGHT-24)/976) if FORCE else w
 # 0.3.55 (user request): four HOME macro cells share the width with 12 px gaps.
 # Their knobs, names and values are centred in the cell instead of using the
 # wider standard slot component, whose children would run into the neighbour.
-HOME_MACRO_W=(SCREEN_RIGHT-48-36)//4
+HOME_MACRO_W=(SCREEN_RIGHT-(24 if FORCE else 48)-36)//4
 KNOB=120 if FORCE else 112
 FADER_W,FADER_H=(372,64) if FORCE else (300,56)
 # 0.0.26 (user request): the random preset deals only sounds of one category. A step
@@ -556,7 +558,7 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
 
 def home_browser(children):
     # The Force is wider: the browser panel moves left and gains the space.
-    divid=700 if FORCE else 800;rx=divid+28;rw=SCREEN_RIGHT-rx-20
+    divid=700 if FORCE else 800;rx=divid+28;rw=SCREEN_RIGHT-rx-(0 if FORCE else 20)
     half=(divid-48)//2
     children.append(rect('browser divider',(divid,96,1,516),LINE))
     children.append(label('Loaded sound',(24,98,divid-40,24),MUTED,20))
@@ -959,17 +961,19 @@ def add_routing(c):
     # destinations. Every button is bound to its own switch, so the host paints the
     # chosen one; there is no readout that can keep an old value.
     c.append(label('MODE',(24,157,full(96),26),MUTED,18))
-    bx=24+full(112);bw=full(190);bh=52;gap=full(8)
+    bx=24+full(112);bh=52;gap=force_w(8)
+    bw=(SCREEN_RIGHT-bx-2*gap)//3 if FORCE else full(190)
     for n,(caption,param) in enumerate([('F1 > F2','route_mode_f1f2'),
                                         ('F2 > F1','route_mode_f2f1'),
                                         ('PARALLEL','route_mode_parallel')]):
         c.append(nav_button(caption,bx+n*(bw+gap),144,bw,bh,param,color='fx'))
+    row_gap=force_w(8);row_w=(SCREEN_RIGHT-bx-3*row_gap)//4 if FORCE else bw
     for n,(caption,source) in enumerate([('OSC 1','osc_1'),('OSC 2','osc_2'),('OSC 3','osc_3'),('SAMPLE','sample')]):
         y=232+64*n
         c.append(label(caption,(24,y+13,full(100),26),TEXT,22))
         for k,(dest,key) in enumerate([('FILTER 1','filter_1'),('FILTER 2','filter_2'),
                                        ('FILTER 1+2','both'),('FX','fx')]):
-            c.append(nav_button(dest,bx+k*(bw+gap),y,bw,bh,f'route_pick_{source}_{key}',color='mod'))
+            c.append(nav_button(dest,bx+k*(row_w+row_gap),y,row_w,bh,f'route_pick_{source}_{key}',color='mod'))
     c.append(label('CHOOSE A MODE, THEN A DESTINATION FOR EVERY SOURCE.',(24,496,full(620),24),MUTED,16))
 def add_appearance(c):
     # 0.3.55 (user request): the skin switch. A skin is a host document that is read
@@ -986,7 +990,7 @@ def add_appearance(c):
     # the third cell starts, so the cluster lines up with the cells below it — and the
     # learn buttons fill what is left of it. The parameter row keeps the shared slot grid,
     # because those three cells are the component every page uses.
-    col=col_x(2)-24;bw=full(128);bh=52;gap=full(12)
+    col=(SCREEN_RIGHT-24 if FORCE else col_x(2)-24);bw=force_w(128);bh=52;gap=force_w(12)
     # The learn block starts after the theme block and fills the rest of the column, so the
     # two blocks cannot drift apart or leave the column when a button width changes.
     mx=24+2*bw+gap+full(24);lw=(24+col-mx-gap)//2
@@ -1041,20 +1045,22 @@ def add_library(c):
     # 0.0.6 (user request): the LIBRARY page uses the full width of the screen. The rows
     # already reached the right edge, but the header line and the command row were written
     # in MPC pixels and stopped at x = 992, which left a 260 px band empty on the Force.
-    # Every position below is measured from the 24 px left margin and scaled with the
-    # screen; full() is the identity at 1000 px, so the MPC layout does not move.
-    def sx(v):return 24+full(v-24)
+    # The Force spreads the command row across the same 24 px margins as the top tabs;
+    # the MPC keeps its established 1000 px positions.
+    row_scale=(SCREEN_RIGHT-24)/952 if FORCE else 1
+    def sx(v):return round(24+(v-24)*row_scale)
+    def sw(v):return round(v*row_scale)
     # 0.0.25 (user request): the place line above the list is gone -- the path now reads at the
     # bottom, in front of the loaded preset, and the band it stood in is closed by moving the
     # command row and the list up instead of leaving a hole.
     # 0.0.19 (user request): the two learned MIDI notes left this header line for the
     # APPEARANCE page, together with the LEARN buttons that arm them.
-    row_w=full(976)
+    row_w=SCREEN_RIGHT-24 if FORCE else full(976)
     # 0.0.7 (user request): the favourite markers sit at the right edge of the row, so the
     # heart column ends where the list ends instead of floating in the middle of the Force's
     # wider rows. OPEN moves in front of the marker, where it is still the last tap target
     # of a folder row; a sound row shows only the heart there.
-    heart_w=64;action_w=full(156)
+    heart_w=64;action_w=force_w(156)
     heart_x=row_w-heart_w-8;action_x=heart_x-8-action_w
     # The six rows take the whole height of the section (user request: use the full display
     # height). Only the message line keeps its 26 px at the bottom edge, where the empty
@@ -1110,8 +1116,8 @@ def add_library(c):
     # the 64 x 52 touch minimum (nav_images shrinks the caption to fit). The cell itself
     # is 120 x 52 on the MPC and scales with the row on the Force (150 x 52), so no
     # hole opens where the scaled positions would leave one.
-    c.append(nav_button('PRESETS',sx(24),76,full(140),52,'Go to Presets'))
-    c.append(nav_button('UP',sx(172),76,full(124),52,'Up Folder',icon='parent'))
+    c.append(nav_button('PRESETS',sx(24),76,sw(140),52,'Go to Presets'))
+    c.append(nav_button('UP',sx(172),76,sw(124),52,'Up Folder',icon='parent'))
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command
@@ -1120,23 +1126,23 @@ def add_library(c):
     # 0.0.23 (user request): the two browser steps show an arrow instead of a word -- up
     # for the previous bank, down for the next one. The entry keeps its caption, so the
     # skin test can still find and bind it, and the command parameters do not move.
-    c.append(nav_button('PREV',sx(304),76,full(68),52,'Previous Files',icon='up'));c.append(nav_button('NEXT',sx(380),76,full(68),52,'Next Files',icon='down'))
+    c.append(nav_button('PREV',sx(304),76,sw(68),52,'Previous Files',icon='up'));c.append(nav_button('NEXT',sx(380),76,sw(68),52,'Next Files',icon='down'))
     # Random preset: the dice deals the next sound of the deck (no repeats until every
     # installed sound has played once). It sits after the browser commands, where a tap
     # cannot land on a drive or a bank by accident. 88 px wide: check_surface requires
     # at least 64 x 52 for a button. Two entries at the same place: the filmstrip that
     # shows the flash, then the blank button on top that takes the tap.
-    c.extend(dice_button('Random preset',sx(456),76,full(88),52,'Random Preset'))
+    c.extend(dice_button('Random preset',sx(456),76,sw(88),52,'Random Preset'))
     # A view, not a command: lit means the LIST shows nothing but hearted presets.
     # 0.0.24 (user request): the favourites filter wears the same heart as the rows.
-    c.append(nav_button('FAVS',sx(552),76,full(88),52,'Favourites Only',icon='heart'))
+    c.append(nav_button('FAVS',sx(552),76,sw(88),52,'Favourites Only',icon='heart'))
     # The dice only deals sounds of the category this cell shows; the cell is a step, so
     # the value text is one category and the wheel walks the list from whichever row has
     # the focus (the LIBRARY rows step their table list the same way).
     category_cell(c,sx(648),76,sx(768)-sx(648))
     # 0.3.45 (user request): INIT restores the Init sound (every control, tables, sample
     # and curves). Same one-shot write as the dice.
-    c.append(nav_button('INIT',sx(776),76,full(96),52,'Init Sound'))
+    c.append(nav_button('INIT',sx(776),76,sw(96),52,'Init Sound'))
     # 0.3.54 (user request): SAVE writes the sound to Content/Presets/User as a .vital
     # file, and has been drawn steady since then ("a momentary write must not look switched
     # on"). 0.0.11 (user request): the tap lights it like INIT, from its own flash readout -
@@ -1144,7 +1150,7 @@ def add_library(c):
     # Open question for the next device session: steady=False is the cheap route (INIT is
     # drawn that way) and has never been tried for SAVE; if it lights without staying lit,
     # it replaces press_button, the flash readout and its tests.
-    c.extend(press_button('SAVE',sx(880),76,full(96),52,'Save Preset','library_save_flash'))
+    c.extend(press_button('SAVE',sx(880),76,sw(96),52,'Save Preset','library_save_flash'))
     # 0.0.25 (user request): the bottom line carries the place and the loaded preset, and
     # nothing else -- the browser's own messages ("Choose a drive", page counts) are no longer
     # drawn. The path is the same readout the header line used, so the favourites view still
@@ -1152,7 +1158,8 @@ def add_library(c):
     c.append(ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(24,status_y+2,26,22)))
     c.append(label('Library path',(58,status_y,full(300),26),MUTED,18,value='storage_path_0'))
     c.append(label('Loaded preset',(58+full(308),status_y,full(300),26),COLORS['env'],20,value='library_loaded_0'))
-    c.append(label('Loaded preset 2',(58+full(616),status_y,full(300),26),COLORS['env'],20,value='library_loaded_1'))
+    loaded_two_x=58+full(616)
+    c.append(label('Loaded preset 2',(loaded_two_x,status_y,(SCREEN_RIGHT-loaded_two_x) if FORCE else full(300),26),COLORS['env'],20,value='library_loaded_1'))
 
 # ---- Serum-style modulation matrix and its two-step target picker ------------
 LIBRARY_VIEW=next(i for i,v in enumerate(VIEWS) if v['chart']=='library')
@@ -1175,25 +1182,30 @@ def draw_bipolar(d,v):
 strip('mx-fader.png',(120,52),127,draw_fader);strip('mx-bipolar-120.png',(120,52),127,draw_bipolar)
 # Matrix cells: a value widget on every cell, so a tap and the data wheel always
 # reach the row (a label-only cell swallowed every touch, upstream PR #5).
+mx_source_w,mx_amount_w,mx_target_w=force_w(228),force_w(208),force_w(222)
+mx_source_label_w=mx_source_w-136 if FORCE else 92
+mx_source_knob_x=mx_source_w-124 if FORCE else 100
+mx_target_label_w=mx_target_w-130 if FORCE else 92
+mx_target_knob_x=mx_target_w-124 if FORCE else 96
 definitions.append(g.obj(('key','mx-source'),('value',g.component_definition(g.control_actions('value overlay'),[
-    g.entry('focus','Focus',g.focus_data(COLORS['mod']),'0 0 228 52','No','Show','WhenFocussed'),
-    ent('value','Label',g.label_data('Value',TEXT,18),(4,2,92,48)),
-    ent('fader','Knob',g.knob_filmstrip_data('mx-fader.png',127,'Horizontal'),(100,0,120,52))],'00000000'))))
+    g.entry('focus','Focus',g.focus_data(COLORS['mod']),f'0 0 {mx_source_w} 52','No','Show','WhenFocussed'),
+    ent('value','Label',g.label_data('Value',TEXT,18),(4,2,mx_source_label_w,48)),
+    ent('fader','Knob',g.knob_filmstrip_data('mx-fader.png',127,'Horizontal'),(mx_source_knob_x,0,120,52))],'00000000'))))
 definitions.append(g.obj(('key','mx-amount'),('value',g.component_definition(g.control_actions('bipolar overlay'),[
-    g.entry('focus','Focus',g.focus_data(COLORS['mod']),'0 0 208 52','No','Show','WhenFocussed'),
+    g.entry('focus','Focus',g.focus_data(COLORS['mod']),f'0 0 {mx_amount_w} 52','No','Show','WhenFocussed'),
     ent('fader','Knob',g.knob_filmstrip_data('mx-bipolar-120.png',127,'Horizontal'),(0,0,120,52)),
-    ent('value','Label',g.label_data('Value',COLORS['mod'],18),(122,2,82,48))],'00000000'))))
+    ent('value','Label',g.label_data('Value',COLORS['mod'],18),(122,2,mx_amount_w-126,48))],'00000000'))))
 definitions.append(g.obj(('key','mx-target'),('value',g.component_definition(g.control_actions('value overlay'),[
-    g.entry('focus','Focus',g.focus_data(COLORS['mod']),'0 0 222 52','No','Show','WhenFocussed'),
-    ent('value','Label',g.label_data('Value',TEXT,18),(4,2,92,44)),
-    ent('fader','Knob',g.knob_filmstrip_data('mx-fader.png',127,'Horizontal'),(96,0,120,52))],'00000000'))))
+    g.entry('focus','Focus',g.focus_data(COLORS['mod']),f'0 0 {mx_target_w} 52','No','Show','WhenFocussed'),
+    ent('value','Label',g.label_data('Value',TEXT,18),(4,2,mx_target_label_w,44)),
+    ent('fader','Knob',g.knob_filmstrip_data('mx-fader.png',127,'Horizontal'),(mx_target_knob_x,0,120,52))],'00000000'))))
 def matrix_table(children):
     # The Force has no sidebar, so the table spreads over the full width. Its Q-Link
     # frame surrounds the whole four-row block of the bank; around the amount column
     # only, it read like a stray box under the AMOUNT caption.
-    src,amt,tgt=(full(60),full(292),full(504)) if FORCE else (60,292,504)
-    pick,pitch=(full(730),full(68)) if FORCE else (730,68)
-    for x,text in [(src,'SOURCE'),(amt,'AMOUNT'),(tgt,'TARGET')]:children.append(label(text,(x,128,200,20),MUTED,15))
+    src,amt,tgt=(force_x(60),force_x(292),force_x(504)) if FORCE else (60,292,504)
+    pick,pitch=(force_x(730),force_w(68)) if FORCE else (730,68)
+    for x,text in [(src,'SOURCE'),(amt,'AMOUNT'),(tgt,'TARGET')]:children.append(label(text,(x,128,force_w(200),20),MUTED,15))
     for page in range(8):
         show=[f'IndexedEnabling/{page}/32/'+handle('UI Section')]
         for row in range(8):
@@ -1202,24 +1214,26 @@ def matrix_table(children):
             if row%4==0 and not FORCE:
                 children.append(g.entry('Q-Link frame','Image',{'version':1,'colour':'0','image':frame_image(216,216,'mod')},f'288 {y-4} 216 216','No','Hide','Always',invalidating=show+[f'IndexedEnabling/{row//4}/4/'+handle('UI Bank')]))
             children.append(conditional(label(f'{route:02d}',(24,y+4,32,44),MUTED,16),show))
-            children.append(cell('mx-source',f'Route {route} Source',src,228))
-            amount=g.entry(f'route {route}','mx-amount',{'version':1,'handleName':'Data'},f'{amt} {y} 208 52','Yes','Hide','Always',[('Data','WithName[Route '+str(route)+']/'+knob),('Target',handle(f'modulation_{route}_amount')),('QTarget',knob)],invalidating=show)
+            children.append(cell('mx-source',f'Route {route} Source',src,force_w(228)))
+            amount=g.entry(f'route {route}','mx-amount',{'version':1,'handleName':'Data'},f'{amt} {y} {force_w(208)} 52','Yes','Hide','Always',[('Data','WithName[Route '+str(route)+']/'+knob),('Target',handle(f'modulation_{route}_amount')),('QTarget',knob)],invalidating=show)
             children.append(amount)
-            children.append(cell('mx-target',f'Route {route} Target',tgt,222))
-            children.append(conditional(nav_button('PICK',pick,y,64,52,'UI Pick',route,65,'mod'),show))
-            children.append(conditional(nav_button('BIP',pick+pitch,y,64,52,f'modulation_{route}_bipolar',color='mod'),show))
-            children.append(conditional(nav_button('STER',pick+2*pitch,y,64,52,f'modulation_{route}_stereo',color='mod'),show))
-            children.append(conditional(nav_button('MUTE',pick+3*pitch,y,64,52,f'modulation_{route}_bypass',color='fx'),show))
+            children.append(cell('mx-target',f'Route {route} Target',tgt,force_w(222)))
+            children.append(conditional(nav_button('PICK',pick,y,force_w(64),52,'UI Pick',route,65,'mod'),show))
+            children.append(conditional(nav_button('BIP',pick+pitch,y,force_w(64),52,f'modulation_{route}_bipolar',color='mod'),show))
+            children.append(conditional(nav_button('STER',pick+2*pitch,y,force_w(64),52,f'modulation_{route}_stereo',color='mod'),show))
+            children.append(conditional(nav_button('MUTE',pick+3*pitch,y,force_w(64),52,f'modulation_{route}_bypass',color='fx'),show))
 def pick_groups(children):
     children.append(label('for route',(300,72,110,38),MUTED,24));children.append(label('Route',(410,72,100,38),COLORS['mod'],30,value='Route Select'))
-    children.append(nav_button('BACK',886,76,110,52,*page_nav(MATRIX_VIEW),'mod'))
-    children.append(nav_button('NO TARGET',766,76,110,52,'Target',0,len(DESTINATIONS)+1,'fx'))
+    nav_x=SCREEN_RIGHT-228 if FORCE else 886
+    children.append(nav_button('BACK',nav_x,76,110,52,*page_nav(MATRIX_VIEW),'mod'))
+    children.append(nav_button('NO TARGET',nav_x-118,76,110,52,'Target',0,len(DESTINATIONS)+1,'fx'))
     # 26 target groups: six 156 px columns keep five rows inside the content area.
     for k,(name,_) in enumerate(TARGET_GROUPS):
-        row,col=divmod(k,6);children.append(nav_button(name,24+col*164,150+row*68,156,60,'UI Section',k+1,32,'mod'))
+        row,col=divmod(k,6);children.append(nav_button(name,force_x(24+col*164),150+row*68,force_w(156),60,'UI Section',k+1,32,'mod'))
 def pick_targets(children):
-    children.append(nav_button('BACK',886,76,110,52,*page_nav(MATRIX_VIEW),'mod'))
-    children.append(nav_button('GROUPS',766,76,110,52,*page_nav(GROUP_VIEW),'mod'))
+    nav_x=SCREEN_RIGHT-228 if FORCE else 886
+    children.append(nav_button('BACK',nav_x,76,110,52,*page_nav(MATRIX_VIEW),'mod'))
+    children.append(nav_button('GROUPS',nav_x-118,76,110,52,*page_nav(GROUP_VIEW),'mod'))
     for k,(name,items) in enumerate(TARGET_GROUPS):
         show=[f'IndexedEnabling/{k+1}/32/'+handle('UI Section')]
         children.append(conditional(label(name,(300,72,456,36),COLORS['mod'],26),show))
@@ -1227,7 +1241,7 @@ def pick_targets(children):
             # The picker lists destination names, it is not the Q-Link control
             # grid: four 232 px columns keep a 32-entry group on one screen.
             row,col=divmod(n,4);caption=target_name(destination)
-            children.append(conditional(nav_button(caption,24+248*col,140+row*52,232,52,'Target',DESTINATIONS.index(destination)+1,len(DESTINATIONS)+1,'mod'),show))
+            children.append(conditional(nav_button(caption,force_x(24+248*col),140+row*52,force_w(232),52,'Target',DESTINATIONS.index(destination)+1,len(DESTINATIONS)+1,'mod'),show))
 # Three wide columns (308 px at x = 24, 356, 688): two rows of three fill the
 # content area, so a section carries at most six controls. The oscillator's
 # sound section shows its 16:9 graph in the first cell row and four controls.
@@ -1318,24 +1332,39 @@ for i,view in enumerate(VIEWS):
     # is placed, so the two never overlap (the caption is baked into the button).
     section_buttons=[]
     if chart!='library' and len(sections)>1 and chart!='picktarget':
-        end=696 if chart=='home' else SCREEN_RIGHT-4
-        wide=len(sections)<=4;button_w=124 if wide else 88;step=132 if wide else 96
-        # 0.3.53 (user request): a page can ask for a gap before one of its sections,
-        # so a group of them stands apart from the rest. The row stays right-aligned,
-        # the extra width comes off the left instead of the last button.
         gaps=[part.get('gap',0) for part in sections]
-        base=end-len(sections)*step-sum(gaps);seen=0
-        for section,part in enumerate(sections):
-            seen+=gaps[section]
-            section_buttons.append((part['title'],base+section*step+seen,button_w))
-    title_room=min(440,section_buttons[0][1]-32) if section_buttons else (330 if chart=='mxtable' else 440)
+        if FORCE:
+            # The second row is a full-width tab strip, aligned to the page tabs above.
+            # Keep authored gaps between section groups while sharing the remaining
+            # width evenly, so the final tab lands on SCREEN_RIGHT.
+            gap=8
+            button_w=(SCREEN_RIGHT-24-gap*(len(sections)-1)-sum(gaps))//len(sections)
+            x=24
+            for section,part in enumerate(sections):
+                x+=gaps[section]
+                section_buttons.append((part['title'],x,button_w))
+                x+=button_w+gap
+        else:
+            end=696 if chart=='home' else SCREEN_RIGHT-4
+            wide=len(sections)<=4;button_w=124 if wide else 88;step=132 if wide else 96
+            # 0.3.53 (user request): a page can ask for a gap before one of its sections,
+            # so a group of them stands apart from the rest. The row stays right-aligned,
+            # the extra width comes off the left instead of the last button.
+            base=end-len(sections)*step-sum(gaps);seen=0
+            for section,part in enumerate(sections):
+                seen+=gaps[section]
+                section_buttons.append((part['title'],base+section*step+seen,button_w))
+    full_tab_strip=FORCE and bool(section_buttons)
+    title_room=min(440,section_buttons[0][1]-32) if section_buttons and not full_tab_strip else (330 if chart=='mxtable' else 440)
     if chart!='library':
         # Seven LFO sections need the top line for their buttons, so the module
         # selector moves next to the version label on ENV/LFO pages.
         # 0.3.34 (user request): the oscillator pages drop the page title and the
         # version line; the tab bar and the module row already name them, and the
         # line only pushed the graph down.
-        if view['group'] in [3,4] and not force_env_page:
+        if full_tab_strip:
+            pass  # the selected page is already named in the upper tab row
+        elif view['group'] in [3,4] and not force_env_page:
             children.append(label('ENVELOPE' if view['group']==3 else 'LFO',(24,72,296,38),TEXT,30))
         elif view['group']==2:
             children.append(label(title.upper(),(160,72,title_room,38),TEXT,30))
@@ -1343,7 +1372,7 @@ for i,view in enumerate(VIEWS):
             # 0.0.16 (user request): APPEARANCE draws no title, neither word nor icon in the
             # content; the cog sits on its tab button and the version line owns the corner.
             children.append(label(title.upper() if chart not in ['pickgroup','picktarget'] else 'CHOOSE TARGET',(24,72,title_room,38),TEXT,30))
-        if view['group']!=1 and chart!='effects' and not force_env_page:
+        if not full_tab_strip and view['group']!=1 and chart!='effects' and not force_env_page:
             if chart=='home':
                 children.append(label('AURALIS '+version,(SCREEN_RIGHT-204,72,180,24),MUTED,17,justification='right verticallyCentred'))
             elif view['group']==2:
@@ -1353,7 +1382,7 @@ for i,view in enumerate(VIEWS):
                 children.append(label('AURALIS '+version,(SCREEN_RIGHT-24-300,72,300,24),MUTED,17,justification='right verticallyCentred'))
             else:
                 children.append(label('AURALIS '+version,(24,110,150 if view['group'] in [3,4] else (min(260,section_buttons[0][1]-32) if section_buttons else 260),24),MUTED,17))
-        if view['group'] in [3,4] and not force_env_page:
+        if not full_tab_strip and view['group'] in [3,4] and not force_env_page:
             children.append(label('Selected module',(190,110,130,24),MUTED,20,value='Env Select' if view['group']==3 else 'LFO Select'))
         if chart=='home':
             for part in range(4):children.append(label('Import status',(24+part*244,134,236,26),COLORS['mod'],18,value=f'display_load_text_{part}'))
@@ -1390,8 +1419,9 @@ for i,view in enumerate(VIEWS):
                 {'version':2,'imageType':'FilmStrip','colour':'0','image':phase_dot_image(384,16),'numFrames':PHASE_LINE_FRAMES,'handleName':handle(f'osc_{chart+1}_phase'),'animated':False},
                 (24,graph_y+216-16,384,16)),sec_show(0)))
         elif chart in ['lfo','curve']:
-            curve_w=full(960)//GRAPH['kCurveColumns']*GRAPH['kCurveColumns']
-            curve_bars(children,24,140,curve_w,190)
+            curve_w=(SCREEN_RIGHT-24)//GRAPH['kCurveColumns']*GRAPH['kCurveColumns'] if FORCE else full(960)//GRAPH['kCurveColumns']*GRAPH['kCurveColumns']
+            curve_x=SCREEN_RIGHT-curve_w if FORCE else 24
+            curve_bars(children,curve_x,140,curve_w,190)
         elif chart=='mxtable':matrix_table(children)
         elif chart=='pickgroup':pick_groups(children)
         elif chart=='picktarget':pick_targets(children)
@@ -1414,22 +1444,24 @@ for i,view in enumerate(VIEWS):
                     # 0.3.44: the list on the right is the sample picker now.
                     continue
                 if chart=='sample' and section==0 and name=='sample_on':
-                    # The on switch takes the free header band, like the oscillator's.
+                    # The full-width Force section strip owns the header band, so its
+                    # sound switch sits just below it. The MPC keeps the old position.
                     children.append(conditional(ent('Sample on','osc-switch-'+color,{'version':1,'handleName':'Data'},
-                        (24,76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Sample On]/'+handle(name))]),sec_show(0)))
+                        (24,136 if FORCE else 76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Sample On]/'+handle(name))]),sec_show(0)))
                     continue
                 if isinstance(chart,int) and section==0 and name==f'osc_{chart+1}_on':
-                    # The switch is drawn in the header band, not in the SOUND grid.
+                    # The full-width Force section strip owns the header band, so its
+                    # sound switch sits just below it. The MPC keeps the old position.
                     children.append(conditional(ent('Oscillator on','osc-switch-'+color,{'version':1,'handleName':'Data'},
-                        (24,76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Oscillator On]/'+handle(name))]),sec_show(0)))
+                        (24,136 if FORCE else 76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Oscillator On]/'+handle(name))]),sec_show(0)))
                     continue
                 if view['group']==2 and section==0 and name in ['filter_1_on','filter_2_on']:
                     filter_name='Filter 1' if name=='filter_1_on' else 'Filter 2'
                     children.append(conditional(ent(filter_name+' on','osc-switch-fx',{'version':1,'handleName':'Data'},
-                        (24,76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName['+filter_name+' On]/'+handle(name))]),sec_show(0)))
+                        (24,136 if FORCE else 76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName['+filter_name+' On]/'+handle(name))]),sec_show(0)))
                     continue
                 x,y=cell_position(chart,section,slot,part.get('cols',3))
-                home_width=((SCREEN_RIGHT-48-36)//4 if slot<4 else SLOT_W) if chart=='home' else None
+                home_width=(((SCREEN_RIGHT-(24 if FORCE else 48)-36)//4) if slot<4 else SLOT_W) if chart=='home' else None
                 # 0.3.34: the wave frame cell shares its row with the table knob.
                 narrow=isinstance(chart,int) and section==0 and slot==0
                 small=isinstance(chart,int) and section==0 and slot>0
