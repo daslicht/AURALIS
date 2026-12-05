@@ -793,7 +793,7 @@ def dice_pressed(w,h):
     name=f'nav-dice-{w}x{h}-pressed.png'
     if not (skin/name).exists():dice_tile(w,h,True).save(skin/name)
     return name
-def dice_button(text,x,y,w,h,param,value=1,count=1):
+def dice_button(text,x,y,w,h,param,flash_param='library_random_flash',value=1,count=1):
     # The tap must not depend on the button's own on/off image: the command handle
     # returns to 0 within the same write, so a latched press look would make the host
     # report an unchanged value and swallow the next quick tap. The press look is its
@@ -803,7 +803,7 @@ def dice_button(text,x,y,w,h,param,value=1,count=1):
     # press, before the plugin can repaint anything, so the tap never looks dead.
     blank=table_row_blank(w,h)
     data={'version':2,'onImage':dice_pressed(w,h),'offImage':blank,'buttonId':value,'numButtonsInGroup':count,'handleName':handle(param),'gestureBehaviour':'Instant'}
-    return [ent('Random dice','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':dice_frames(w,h),'numFrames':3,'handleName':handle('library_random_flash'),'animated':False},(x,y,w,h)),
+    return [ent('Random dice','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':dice_frames(w,h),'numFrames':3,'handleName':handle(flash_param),'animated':False},(x,y,w,h)),
             ent(text,'Button',data,(x,y,w,h),True)]
 def heart_tile(w,h,filled):
     # Filled means favourite. The button binds the row parameter itself, so the host picks
@@ -887,8 +887,10 @@ def add_table(c):
     # The list starts right of the SOUND knobs: the section's second row of small
     # cells ends at 838 on the Force (754 on the MPC), so a row laid over them would
     # swallow their taps. The band the cursor tile used stays empty.
-    x=424+SLOT_W+24;w=SCREEN_RIGHT-x
-    top=172
+    x=424+SLOT_W+24
+    w=min(320,SCREEN_RIGHT-x) if FORCE else SCREEN_RIGHT-x
+    x=SCREEN_RIGHT-w
+    top=196
     bottom=TABLE_BOTTOM if FORCE else 560  # the MPC keeps its group footer band free
     step=(bottom-top)//rows;row_h=step-4
     text_w=w-12
@@ -911,7 +913,8 @@ def add_table(c):
         key=f'table-row-{row+1}'
         definitions.append(g.obj(('key',key),('value',g.component_definition(actions,children,'00000000'))))
         return key
-    c.append(conditional(label('Table position',(x,136,w,28),TEXT,20,value='table_position'),show))
+    c.append(conditional(label('Table position',(x,136,w-76,28),TEXT,20,value='table_position'),show))
+    c.extend(conditional(item,show) for item in dice_button('Random wavetable',SCREEN_RIGHT-64,136,64,52,'Random Wavetable','table_random_flash'))
     for row in range(rows):
         y=top+row*step
         c.append(conditional(ent(f'Table row {row+1}',row_definition(row),{'version':1,'handleName':'Data'},(x,y-4,w,row_h+4),True,

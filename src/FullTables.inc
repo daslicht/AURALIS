@@ -73,6 +73,21 @@ inline void Vitaleon::createTableStep(){
     // one click is exactly one table and the knob cannot drift against the list.
     auto s=mpc::intParam("table_view_step","Table Step",0,kTableSteps-1,0);s.automatable=false;tableViewStep_=addParam(s);
 }
+inline int Vitaleon::drawRandomTable(){
+    std::lock_guard<std::mutex> tables(tableMutex_);
+    const int count=int(assets_[1].size());
+    if(count<=1)return -1; // index 0 is the built-in/current table
+    std::lock_guard<std::mutex> random(randomDeckMutex_);
+    std::uniform_int_distribution<int> pick(1,count-1);
+    return pick(randomRng_);
+}
+inline void Vitaleon::serviceTableRandomFlash(){
+    if(tableRandomFlash_<0||!tableRandomFlashDue_.load(std::memory_order_relaxed))return;
+    if(requested_.load(std::memory_order_relaxed)!=completed_.load(std::memory_order_relaxed)){
+        tableRandomFlashDue_.store(nowMs()+kRandomFlashMs,std::memory_order_relaxed);return;
+    }
+    servicePressFlash(tableRandomFlash_,tableRandomFlashDue_);
+}
 // Every cursor control — the step knob, a row button, BUILT-IN, a loaded project —
 // lands here: the step handle and the page follow the entry.
 inline void Vitaleon::showTableCursor(int entry){
@@ -131,6 +146,18 @@ inline bool Vitaleon::tableChanged(int index,float plain){
         if(tableCount()>0)publishList(tableSelect_[slot],float(tableCursor_));
         requestService(false);
         publishTables();browserDisplayDirty_.store(true);return true;
+    }
+    if(index==tableRandom_){
+        if(plain<=0)return true;
+        publish(index,0);flashPress(tableRandomFlash_,tableRandomFlashDue_);
+        const int entry=drawRandomTable();
+        if(entry<0){
+            {std::lock_guard<std::mutex> state(stateMutex_);loadMessage_="No external wavetables.";}
+            setLoadStatus(2);return true;
+        }
+        const int slot=mpc::clamp(getInt(tableViewTarget_),0,2);
+        showTableCursor(entry);publishList(tableSelect_[slot],float(entry));
+        requestService(false);publishTables();browserDisplayDirty_.store(true);return true;
     }
     if(index>=tableCommands_&&index<tableCommands_+4){
         publish(index,0);

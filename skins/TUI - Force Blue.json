@@ -18106,7 +18106,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -18127,7 +18127,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -18169,7 +18169,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -18211,7 +18211,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -18249,7 +18249,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -18294,7 +18294,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -18315,7 +18315,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -18357,7 +18357,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -18399,7 +18399,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -18437,7 +18437,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -18482,7 +18482,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -18503,7 +18503,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -18545,7 +18545,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -18587,7 +18587,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -18625,7 +18625,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -18670,7 +18670,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -18691,7 +18691,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -18733,7 +18733,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -18775,7 +18775,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -18813,7 +18813,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -18858,7 +18858,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -18879,7 +18879,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -18921,7 +18921,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -18963,7 +18963,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -19001,7 +19001,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -19046,7 +19046,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -19067,7 +19067,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -19109,7 +19109,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -19151,7 +19151,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -19189,7 +19189,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -20628,7 +20628,81 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 72 414 28",
+                                    "bounds": "936 72 244 28",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/8/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Random dice",
+                                    "type": "Image",
+                                    "data": {
+                                        "version": 2,
+                                        "imageType": "FilmStrip",
+                                        "colour": "0",
+                                        "image": "nav-dice-64x52-frames.png",
+                                        "numFrames": 3,
+                                        "handleName": "BoundhandleName",
+                                        "animated": false
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2081"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "1192 72 64 52",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/8/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Random wavetable",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-dice-64x52-pressed.png",
+                                        "offImage": "table-row-blank-64x52-f.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2080"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "1192 72 64 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -20660,7 +20734,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 104 414 75",
+                                    "bounds": "936 128 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -20692,7 +20766,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 179 414 75",
+                                    "bounds": "936 199 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -20724,7 +20798,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 254 414 75",
+                                    "bounds": "936 270 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -20756,7 +20830,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 329 414 75",
+                                    "bounds": "936 341 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -20788,7 +20862,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 404 414 75",
+                                    "bounds": "936 412 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -20820,7 +20894,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 479 414 75",
+                                    "bounds": "936 483 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -25294,7 +25368,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -25315,7 +25389,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -25357,7 +25431,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -25399,7 +25473,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -25437,7 +25511,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -25482,7 +25556,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -25503,7 +25577,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -25545,7 +25619,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -25587,7 +25661,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -25625,7 +25699,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -25670,7 +25744,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -25691,7 +25765,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -25733,7 +25807,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -25775,7 +25849,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -25813,7 +25887,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -25858,7 +25932,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -25879,7 +25953,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -25921,7 +25995,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -25963,7 +26037,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -26001,7 +26075,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -26046,7 +26120,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -26067,7 +26141,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -26109,7 +26183,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -26151,7 +26225,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -26189,7 +26263,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -26234,7 +26308,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -26255,7 +26329,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -26297,7 +26371,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -26339,7 +26413,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -26377,7 +26451,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -27816,7 +27890,81 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 72 414 28",
+                                    "bounds": "936 72 244 28",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/8/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Random dice",
+                                    "type": "Image",
+                                    "data": {
+                                        "version": 2,
+                                        "imageType": "FilmStrip",
+                                        "colour": "0",
+                                        "image": "nav-dice-64x52-frames.png",
+                                        "numFrames": 3,
+                                        "handleName": "BoundhandleName",
+                                        "animated": false
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2081"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "1192 72 64 52",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/8/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Random wavetable",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-dice-64x52-pressed.png",
+                                        "offImage": "table-row-blank-64x52-f.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2080"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "1192 72 64 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -27848,7 +27996,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 104 414 75",
+                                    "bounds": "936 128 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -27880,7 +28028,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 179 414 75",
+                                    "bounds": "936 199 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -27912,7 +28060,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 254 414 75",
+                                    "bounds": "936 270 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -27944,7 +28092,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 329 414 75",
+                                    "bounds": "936 341 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -27976,7 +28124,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 404 414 75",
+                                    "bounds": "936 412 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -28008,7 +28156,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 479 414 75",
+                                    "bounds": "936 483 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -32482,7 +32630,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -32503,7 +32651,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -32545,7 +32693,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -32587,7 +32735,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -32625,7 +32773,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -32670,7 +32818,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -32691,7 +32839,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -32733,7 +32881,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -32775,7 +32923,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -32813,7 +32961,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -32858,7 +33006,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -32879,7 +33027,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -32921,7 +33069,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -32963,7 +33111,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -33001,7 +33149,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -33046,7 +33194,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -33067,7 +33215,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -33109,7 +33257,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -33151,7 +33299,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -33189,7 +33337,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -33234,7 +33382,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -33255,7 +33403,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -33297,7 +33445,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -33339,7 +33487,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -33377,7 +33525,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -33422,7 +33570,7 @@
                                         "version": 2,
                                         "imageType": "FilmStrip",
                                         "colour": "0",
-                                        "image": "table-tab-env-414x75-f.png",
+                                        "image": "table-tab-env-320x71-f.png",
                                         "numFrames": 3,
                                         "handleName": "BoundhandleName",
                                         "animated": false
@@ -33443,7 +33591,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 414 75"
+                                    "bounds": "0 0 320 71"
                                 }
                             },
                             {
@@ -33485,7 +33633,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 16 402 20"
+                                    "bounds": "6 16 308 20"
                                 }
                             },
                             {
@@ -33527,7 +33675,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "6 38 402 26"
+                                    "bounds": "6 38 308 26"
                                 }
                             },
                             {
@@ -33565,7 +33713,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "406 1 8 8"
+                                    "bounds": "312 1 8 8"
                                 }
                             }
                         ]
@@ -35004,7 +35152,81 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 72 414 28",
+                                    "bounds": "936 72 244 28",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/8/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Random dice",
+                                    "type": "Image",
+                                    "data": {
+                                        "version": 2,
+                                        "imageType": "FilmStrip",
+                                        "colour": "0",
+                                        "image": "nav-dice-64x52-frames.png",
+                                        "numFrames": 3,
+                                        "handleName": "BoundhandleName",
+                                        "animated": false
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2081"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "1192 72 64 52",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/8/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "Random wavetable",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-dice-64x52-pressed.png",
+                                        "offImage": "table-row-blank-64x52-f.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2080"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "1192 72 64 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -35036,7 +35258,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 104 414 75",
+                                    "bounds": "936 128 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -35068,7 +35290,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 179 414 75",
+                                    "bounds": "936 199 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -35100,7 +35322,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 254 414 75",
+                                    "bounds": "936 270 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -35132,7 +35354,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 329 414 75",
+                                    "bounds": "936 341 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -35164,7 +35386,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 404 414 75",
+                                    "bounds": "936 412 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -35196,7 +35418,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "842 479 414 75",
+                                    "bounds": "936 483 320 71",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]

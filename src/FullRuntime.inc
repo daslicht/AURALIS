@@ -88,6 +88,7 @@ inline void Vitaleon::serviceLoop(){
         serviceBrowserCategory();
         serviceFavouriteLoad();
         serviceRandomFlash();
+        serviceTableRandomFlash();
         serviceSaveFlash();
         serviceRandomMidi();
         serviceFavourites();
@@ -579,9 +580,9 @@ inline void Vitaleon::stateRestored(uint32_t,bool){
     // A project stores every parameter by id, so one saved during a press flash comes back
     // with 0.5 and no deadline: the button would stay lit until the next tap. Put both
     // flashes back to their released state (0.0.11: SAVE lights while it writes).
-    for(const int flash:{libraryRandomFlash_,librarySaveFlash_})
+    for(const int flash:{libraryRandomFlash_,tableRandomFlash_,librarySaveFlash_})
         if(flash>=0){publishNormalised(flash,0.f);notifyHostParameterChanged(flash);}
-    randomFlashDue_.store(0,std::memory_order_relaxed);saveFlashDue_.store(0,std::memory_order_relaxed);
+    randomFlashDue_.store(0,std::memory_order_relaxed);tableRandomFlashDue_.store(0,std::memory_order_relaxed);saveFlashDue_.store(0,std::memory_order_relaxed);
     {std::lock_guard<std::mutex> lock(browserMutex_);resetBrowserCategory();}
     applyMidiLearn();applyLiveGraphics(true);refreshLibrary();requestService();
     {std::lock_guard<std::mutex> nav(navigationMutex_);updateNavigation();}

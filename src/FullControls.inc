@@ -200,6 +200,11 @@ inline void Vitaleon::createControls(){
     // instance starts with the same remote controls.
     loadMidiLearn();applyMidiLearn();
     loadLiveGraphics();applyLiveGraphics();
+    // Random wavetable, appended after every existing parameter so saved project
+    // indices and automation remain stable. The separate readout gives the button
+    // the same brief press feedback as the preset dice.
+    {auto p=mpc::boolParam("table_random","Random Wavetable",false);p.automatable=false;tableRandom_=addParam(p);}
+    tableRandomFlash_=addReadout("table_random_flash");
 }
 
 inline int Vitaleon::addProxyBank(const std::string& title,const std::string& prefix,int count,const std::vector<std::string>& suffixes){

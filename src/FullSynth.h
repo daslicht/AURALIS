@@ -303,6 +303,7 @@ private:
     // handle that the skin gave replacementStrings. One click is one table then.
     static constexpr int kTableSteps=512;
     int tableOpen_=-1,tableCommands_=-1,tableRows_=-1,tableRowStates_=-1,tableRowNames_=-1,tableRowFolders_=-1,tablePosition_=-1,tableStatus_=-1,tableNameReadout_=-1;
+    int tableRandom_=-1,tableRandomFlash_=-1;
     int tableViewTarget_=-1,tableViewPage_=-1,tableViewStep_=-1;
     int tableCursor_=0;
     // Sample picker (0.3.44, user request): the SAMPLE page's file fader became the
@@ -328,6 +329,8 @@ private:
     void syncSectionFromStrip();
     void publishTables();
     void showTableCursor(int entry);
+    int drawRandomTable();
+    void serviceTableRandomFlash();
     void serviceRandomFlash();
     void serviceSaveFlash();
     void serviceRandomMidi();
@@ -499,6 +502,7 @@ private:
     // service loop. Long enough to be seen: the first repaint after a tap can only
     // arrive once the loading callback has returned.
     std::atomic<long long> randomFlashDue_{0};
+    std::atomic<long long> tableRandomFlashDue_{0};
     // Same deadline for the SAVE button. It starts after the file is written, so the lit
     // look is not spent on the disk work.
     std::atomic<long long> saveFlashDue_{0};
