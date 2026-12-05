@@ -92,6 +92,7 @@ inline void Vitaleon::serviceLoop(){
         serviceRandomMidi();
         serviceFavourites();
         serviceMidiLearn();
+        serviceLiveGraphics();
         serviceSkinTheme();
         servicePresetSave();
         const bool slotNames=slotNamesDirty_.exchange(false);
@@ -582,7 +583,7 @@ inline void Vitaleon::stateRestored(uint32_t,bool){
         if(flash>=0){publishNormalised(flash,0.f);notifyHostParameterChanged(flash);}
     randomFlashDue_.store(0,std::memory_order_relaxed);saveFlashDue_.store(0,std::memory_order_relaxed);
     {std::lock_guard<std::mutex> lock(browserMutex_);resetBrowserCategory();}
-    applyMidiLearn();refreshLibrary();requestService();
+    applyMidiLearn();applyLiveGraphics(true);refreshLibrary();requestService();
     {std::lock_guard<std::mutex> nav(navigationMutex_);updateNavigation();}
 }
 inline void Vitaleon::programSelected(int index){

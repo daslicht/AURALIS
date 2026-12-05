@@ -50,8 +50,9 @@ inline void Vitaleon::createControls(){
     sampleSelect_=selector("sample_select","Sample File",assets_[2]);
     lfoShapeSelect_=selector("lfo_file","LFO File",assets_[3]);
     loadStatus_=addParam(mpc::intParam("load_status","Load Status",0,2,0));
-    // 0.0.16 (user request): the live graphs start OFF on both devices. The switch on
-    // APPEARANCE turns them on; off saves the engine's status work and the 30 Hz redraws.
+    // 0.0.16 (user request): a fresh install starts with live graphs OFF on both devices.
+    // LiveGraphics.json remembers the APPEARANCE switch across instances and project loads;
+    // off saves the engine's status work and the 30 Hz redraws.
     visualEnabled_=addParam(mpc::boolParam("visuals","Live Graphics",false));
     createBanks();createReadouts();
     advancedTargets_.reserve(bindings_.size());std::vector<std::string> names;
@@ -198,6 +199,7 @@ inline void Vitaleon::createControls(){
     // new instance started with MIDI off). Read them once both parameters exist, so every
     // instance starts with the same remote controls.
     loadMidiLearn();applyMidiLearn();
+    loadLiveGraphics();applyLiveGraphics();
 }
 
 inline int Vitaleon::addProxyBank(const std::string& title,const std::string& prefix,int count,const std::vector<std::string>& suffixes){
@@ -346,6 +348,12 @@ inline void Vitaleon::parameterChanged(int index,float plain){
         // stays armed for the announced value until its window ends, so a late echo
         // cannot undo that turn.
         if(std::fabs(plain-echo)<=kTrackEchoTolerance){publishNormalised(index,echo);return;}
+    }
+    if(index==visualEnabled_){
+        liveGraphicsPreference_.store(plain>0.5f?1:0,std::memory_order_relaxed);
+        liveGraphicsDirty_.store(true,std::memory_order_relaxed);
+        requestService(false);
+        return;
     }
     listStep(index,plain);
     if(index==themeBlue_||index==themeGold_){skinThemeChanged(index,plain);return;}

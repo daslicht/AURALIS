@@ -4,9 +4,9 @@ Auralis is built with Akai's MPC Plugin Builder SDK. The SDK compiles the 32-bit
 
 ## 1. Get the SDK snapshot and patch it
 
-Auralis needs the desktop/VST2 snapshot of the SDK (`docs/changelog.md` there: *Unreleased, will become 1.1*), the one that brings `build.py --desktop`, `tools/mpc_local.py`, `tools/presets.py` and `tools/signing.py`. That snapshot has no release tag and is not on the public SDK repository: https://github.com/inmusic-software/mpc-plugin-builder-sdk is at 1.1, which has only the older `--target desktop` (a generic, UI-less VST2 for the build computer) and none of `--desktop`, `mpc_local.py`, `presets.py` or `signing.py`. Get the snapshot tree from the project author.
+Auralis uses MPC Plugin Builder SDK **1.2-dev** (`.sdk/VERSION`). It includes the desktop/VST2 build, local MPC software installer, preset tools and signing support, along with the newer UI preview and desktop layout tools.
 
-`.sdk/` holds that snapshot as a local, git-ignored copy, and the commands below use it. It is not part of this repository, so a fresh clone has no SDK; copy `.sdk/` from a machine that has it. Do not run `git checkout` or `git reset` inside `.sdk/`: its git history still ends at the old public base `febd2ca`, and a checkout would undo the update.
+`.sdk/` holds the SDK as a local, git-ignored copy. It is not part of this repository, so a fresh clone needs the matching SDK snapshot copied there. Keep the Auralis patch applied; the unmodified SDK does not provide the state-restore and dynamic-program hooks Auralis requires.
 
 To work inside an SDK checkout instead, put this repository at `plugins/Auralis` in the SDK folder and apply the patch:
 
@@ -61,7 +61,7 @@ python tools/generate_surface.py                                           # MPC
 VITALEON_VARIANT=force VITALEON_SAFE_RIGHT=1256 python tools/generate_surface.py
 ```
 
-It also rewrites `tools/surface-pages.json` and `tools/button-captions.json`, both of which are committed. Both layouts are generated in blue; `tools/generate_skin_variants.py` derives `TUI Gold.json` / `TUI - Force Gold.json` and the `gold-*.png` set from them, and `tools/select_skin.py blue|gold` copies the build's default over `TUI.json` / `TUI - Force.json`. All four files ship in `Plugin Skins`, because the plugin's **APPEARANCE** page switches the device between them without a rebuild: it stores the choice in `Skin.json` and copies the chosen variant over the active skin at the next load, which is why `tools/deploy-force.sh` keeps `Skin.json` beside `Content/`, `Favourites.json` and `MidiLearn.json`.
+It also rewrites `tools/surface-pages.json` and `tools/button-captions.json`, both of which are committed. Both layouts are generated in blue; `tools/generate_skin_variants.py` derives `TUI Gold.json` / `TUI - Force Gold.json` and the `gold-*.png` set from them, and `tools/select_skin.py blue|gold` copies the build's default over `TUI.json` / `TUI - Force.json`. All four files ship in `Plugin Skins`, because the plugin's **APPEARANCE** page switches the device between them without a rebuild: it stores the choice in `Skin.json` and copies the chosen variant over the active skin at the next load. `LiveGraphics.json` stores the persistent graph preference; `tools/deploy-force.sh` keeps both settings beside `Content/`, `Favourites.json` and `MidiLearn.json`.
 
 `python tools/check_skin_refs.py --prune` runs after `select_skin.py` and before the second build: it proves all six shipped skins can draw every image they name and deletes the caption images none of them uses. It prunes `nav-*.png` / `gold-nav-*.png` only, because the Force layout reads images the MPC run produced.
 

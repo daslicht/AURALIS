@@ -176,6 +176,7 @@ private:
     // sound." right after a SAVE). Every other job leaves the status its own.
     struct BrowserJob {int command;std::string path,root;int program=-1;bool keepStatus=false;};
     BrowserState browser_;
+    std::filesystem::path pluginPresetsRoot_;
     mutable std::mutex browserMutex_;
     std::deque<BrowserJob> browserJobs_;
     std::atomic<int> browserPending_{0};
@@ -244,6 +245,7 @@ private:
     std::vector<int> rememberedSections_; // the subtab each page was left on
     std::mutex navigationMutex_;
     void createStorage();
+    std::filesystem::path browserRootFor(const std::filesystem::path& path,const std::filesystem::path& root)const;
     bool storageChanged(int index);
     bool formatStorage(int index,std::string& out);
     bool formatRouting(int index,std::string& out);
@@ -390,6 +392,11 @@ private:
     // the file, also after a project restore.
     std::atomic<int> randomNoteStored_{-1},favouriteNoteStored_{-1};
     std::atomic<bool> midiLearnDirty_{false};
+    static std::string liveGraphicsPath();
+    void loadLiveGraphics();
+    void applyLiveGraphics(bool rememberIfMissing=false);
+    void saveLiveGraphics();
+    void serviceLiveGraphics();
     // Favourites-only view (0.3.38): while the toggle is on, the LIST shows nothing but
     // hearted presets. The file list is rebuilt from the label set, so a heart removed
     // inside the filtered view makes its row disappear.
@@ -542,6 +549,8 @@ private:
     int pointSelect_=-1,pointX_=-1,pointY_=-1,pointCurve_=-1,pointCount_=-1;
     int lfoShape_=-1,lfoSmooth_=-1;
     int visualEnabled_=-1;
+    std::atomic<int> liveGraphicsPreference_{-1};
+    std::atomic<bool> liveGraphicsDirty_{false};
     std::array<int,3> waveReadout_{};
     std::array<int,3> waveBankReadout_{};
     int curveBankReadout_=-1;

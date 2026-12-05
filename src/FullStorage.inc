@@ -41,7 +41,7 @@ inline void Vitaleon::createStorage(){
     for(int i=0;i<mpc::Plugin::numPrograms();++i)c->names.push_back(mpc::Plugin::programName(i));
     for(int file:filePrograms_)c->files.push_back(assets_[0][file]);
     initialCatalog_=c;std::atomic_store(&activeCatalog_,std::shared_ptr<const Catalog>(c));
-    const char* commands[]={"Drives","Up Folder","Refresh Drives","Previous Files","Next Files","Installed Banks","Open Row 1","Open Row 2","Open Row 3","Open Row 4","Open Row 5","Open Row 6"};
+    const char* commands[]={"Go to Presets","Up Folder","Refresh Drives","Previous Files","Next Files","Installed Banks","Open Row 1","Open Row 2","Open Row 3","Open Row 4","Open Row 5","Open Row 6"};
     storageCommands_=numParams();for(int i=0;i<12;++i){auto id="storage_command_"+std::to_string(i);auto p=mpc::boolParam(id.c_str(),commands[i],false);p.automatable=false;addParam(p);}
     storageRows_=numParams();for(int i=0;i<12;++i)addReadout("storage_row_"+std::to_string(i));
     storagePath_=numParams();for(int i=0;i<3;++i)addReadout("storage_path_"+std::to_string(i));
@@ -49,17 +49,30 @@ inline void Vitaleon::createStorage(){
     storagePage_=addReadout("storage_page");activeBankText_=numParams();for(int i=0;i<2;++i)addReadout("active_bank_"+std::to_string(i));
     storageAvailable_=numParams();for(int i=0;i<6;++i)addReadout("storage_available_"+std::to_string(i));
     browser_.entries=vitaleon_storage::discover(mpc::pluginFolder());
-    // 0.3.45 (user request): the LIBRARY browser opens in the plugin's Presets folder
-    // instead of the drive list. UP still climbs to Content and then to the drives; when
-    // the folder is missing or unreadable the drive list stays, as before.
-    {namespace fs=std::filesystem;std::error_code ec;const fs::path content=fs::canonical(fs::path(mpc::pluginFolder())/"Content",ec);
-     if(!ec){const fs::path presets=fs::canonical(content/"Presets",ec);
-        if(!ec&&fs::is_directory(presets,ec)&&!ec){
-            try{browser_.entries=vitaleon_storage::list(presets.string(),content.string());
-                browser_.path=presets.string();browser_.root=content.string();
-                browser_.status=browser_.entries.empty()?"Nothing to open here.":"OPEN a folder, LOAD a sound.";}
-            catch(const std::exception&){browser_.path.clear();browser_.root.clear();}}}}
+    // The browser starts at the same preset root that the PRESETS button opens.
+    namespace fs=std::filesystem;
+    std::error_code ec;
+    const auto content=fs::canonical(fs::path(mpc::pluginFolder())/"Content",ec);
+    if(!ec){
+        const auto presets=fs::weakly_canonical(content/"Presets",ec);
+        if(!ec&&vitaleon_storage::inside(presets,content)){
+            pluginPresetsRoot_=presets;
+            if(fs::is_directory(presets,ec)&&!ec){
+                try{
+                    browser_.entries=vitaleon_storage::list(presets.string(),presets.string());
+                    browser_.path=browser_.root=presets.string();
+                    browser_.status=browser_.entries.empty()?"Nothing to open here.":"OPEN a folder or select a sound.";
+                }catch(const std::exception&){
+                    browser_.status="Preset folder unavailable.";
+                }
+            }
+        }
+    }
     publishBrowser();
+}
+inline std::filesystem::path Vitaleon::browserRootFor(const std::filesystem::path& path,const std::filesystem::path& root)const{
+    if(!pluginPresetsRoot_.empty()&&vitaleon_storage::inside(path,pluginPresetsRoot_))return pluginPresetsRoot_;
+    return root;
 }
 inline void Vitaleon::loadFavouriteAt(int at){
     favouriteLoadDue_.store(0,std::memory_order_relaxed);
@@ -123,6 +136,7 @@ inline bool Vitaleon::storageChanged(int index){
     std::lock_guard<std::mutex> lock(browserMutex_);
     // A row tap and the wheel share one path: the row is where the list stands from now on.
     if(cmd>=6){queueBrowserRowLocked(browser_.page*6+cmd-6);return true;}
+    if(cmd==1&&(browser_.path.empty()||browser_.path==browser_.root))return true;
     BrowserJob job{cmd,browser_.path,browser_.root};
     if(browserJobs_.size()>=16)return true;
     browserJobs_.push_back(std::move(job));browserPending_.fetch_add(1);return true;
@@ -221,10 +235,6 @@ inline void Vitaleon::resetBrowserCategory(){
     browser_.categoryEntries.clear();
     browserLoadDue_.store(0,std::memory_order_relaxed);
     favouriteLoadDue_.store(0,std::memory_order_relaxed);
-    if(presetCategory()>0&&!browser_.path.empty()){
-        for(const auto& entry:browser_.entries)
-            if(!entry.sound)browser_.categoryEntries.push_back(entry);
-    }
     browserCategoryPending_.store(true);
 }
 inline void Vitaleon::serviceBrowserCategory(){
@@ -244,8 +254,10 @@ inline void Vitaleon::serviceBrowserCategory(){
         root=browser_.root;
         bank=browser_.bank;
         revision=browser_.categoryRevision;
-        entries=bank?browser_.entries:browser_.categoryEntries;
-        if(bank)catalog=std::atomic_load(&activeCatalog_);
+        if(bank){
+            entries=browser_.entries;
+            catalog=std::atomic_load(&activeCatalog_);
+        }
     }
     auto matches=[&](const Asset& asset){
         const auto label=presetLabels_.find(presetLabelKey(asset.path,asset.entry));
@@ -267,7 +279,6 @@ inline void Vitaleon::serviceBrowserCategory(){
         if(!ec){
             const auto boundary=fs::canonical(root,ec);
             if(!ec&&vitaleon_storage::inside(folder,boundary)){
-                const auto firstSound=entries.size();
                 for(fs::recursive_directory_iterator it(folder,fs::directory_options::skip_permission_denied,ec),end;
                     !ec&&it!=end&&!quit_.load()&&!browserCategoryPending_.load();it.increment(ec)){
                     std::error_code entryError;
@@ -278,7 +289,7 @@ inline void Vitaleon::serviceBrowserCategory(){
                     if(extension==".vital"&&matches(Asset{"",file,"","",""}))
                         entries.push_back({it->path().filename().string(),file,false,true});
                 }
-                std::sort(entries.begin()+firstSound,entries.end(),[](const auto& a,const auto& b){
+                std::sort(entries.begin(),entries.end(),[](const auto& a,const auto& b){
                     return a.name==b.name?a.path<b.path:a.name<b.name;
                 });
             }
@@ -410,11 +421,11 @@ inline void Vitaleon::serviceBrowser(){
             auto active=std::atomic_load(&activeCatalog_);
             for(size_t i=0;i<active->files.size();++i)if(active->files[i].path==job.path){setProgram(factoryProgramCount_+int(i));break;}
         }else if(job.command==16){
-            // Reveal a loose sound without loading it again. Keep the current browser
-            // boundary when it contains the sound; otherwise make its folder the root.
+            // Reveal a loose sound without loading it again. Use the preset root for
+            // installed sounds, or keep the current drive boundary if it contains the sound.
             namespace fs=std::filesystem;
             const fs::path folder=fs::path(job.path).parent_path().lexically_normal();
-            fs::path root=fs::path(job.root).lexically_normal();
+            fs::path root=browserRootFor(folder,fs::path(job.root).lexically_normal());
             const auto relative=folder.lexically_relative(root);
             if(root.empty()||relative.empty()||*relative.begin()=="..")root=folder;
             auto entries=vitaleon_storage::list(folder.string(),root.string());
@@ -450,8 +461,12 @@ inline void Vitaleon::serviceBrowser(){
         }else if(job.command==3||job.command==4){
             std::lock_guard<std::mutex> lock(browserMutex_);int last=std::max(0,(int(browserEntries().size())-1)/6);browser_.page=mpc::clamp(browser_.page+(job.command==4?1:-1),0,last);browserCursor_=browser_.page*6;publishBrowser();
         }else{
-            if(job.command==0||job.command==2){job.path.clear();job.root.clear();}
-            if(job.command==1){if(job.path==job.root){job.path.clear();job.root.clear();}else job.path=std::filesystem::path(job.path).parent_path().string();}
+            if(job.command==0){
+                if(pluginPresetsRoot_.empty())throw std::runtime_error("Plugin presets folder is unavailable.");
+                job.path=job.root=pluginPresetsRoot_.string();
+            }else if(job.command==2){job.path.clear();job.root.clear();}
+            if(job.command==1)job.path=std::filesystem::path(job.path).parent_path().string();
+            if(!job.path.empty())job.root=browserRootFor(job.path,job.root).string();
             auto entries=job.path.empty()?vitaleon_storage::discover(mpc::pluginFolder()):vitaleon_storage::list(job.path,job.root);
             std::lock_guard<std::mutex> lock(browserMutex_);browser_.entries=std::move(entries);browser_.path=job.path;browser_.root=job.root;browser_.page=0;browserCursor_=0;
             browser_.bank=false;
@@ -484,7 +499,35 @@ inline bool Vitaleon::formatRouting(int index,std::string& out){
 inline bool Vitaleon::formatStorage(int index,std::string& out){
     if(index<storageRows_||index>activeBankText_+1)return false;
     if(index>=activeBankText_){auto c=std::atomic_load(&activeCatalog_);out=textPart(c?c->name:"Installed banks",index-activeBankText_);return true;}
-    if(favouritesFiltered()){
+    const bool favourites=favouritesFiltered();
+    const bool category=presetCategory()>0;
+    if(index>=storagePath_&&index<storagePath_+3){
+        out.clear();
+        if(index!=storagePath_)return true;
+        if(favourites&&!category){
+            out=std::to_string(visibleCount())+" favourites";
+            return true;
+        }
+        std::lock_guard<std::mutex> lock(browserMutex_);
+        std::string place=browser_.path.empty()?(favourites?"Installed presets":"Drives"):browser_.path;
+        const auto folder=std::filesystem::path(browser_.path);
+        if(!pluginPresetsRoot_.empty()&&!folder.empty()&&vitaleon_storage::inside(folder,pluginPresetsRoot_)){
+            place="Content/Presets";
+            if(folder!=pluginPresetsRoot_)place+="/"+folder.lexically_relative(pluginPresetsRoot_).generic_string();
+        }
+        // The footer is a single host readout. Keep the end of long paths and
+        // start at a folder boundary when it fits in the same 31-byte limit.
+        if(place.size()>31){
+            size_t cut=place.size()-28;
+            while(cut<place.size()&&(uint8_t(place[cut])&0xc0)==0x80)++cut;
+            const size_t slash=place.find('/',cut);
+            if(slash!=std::string::npos&&slash+1<place.size())cut=slash;
+            place="..."+place.substr(cut);
+        }
+        out=std::move(place);
+        return true;
+    }
+    if(favourites){
         const int count=visibleCount();
         const int pages=std::max(1,(count+5)/6),page=mpc::clamp(getInt(libraryPage_),0,pages-1);
         if(index<storageRows_+12){
@@ -498,10 +541,9 @@ inline bool Vitaleon::formatStorage(int index,std::string& out){
                     while(head>0&&(uint8_t(name[head])&0xc0)==0x80)--head;while(tail<name.size()&&(uint8_t(name[tail])&0xc0)==0x80)++tail;
                     name=name.substr(0,head)+"..."+name.substr(tail);}
                 out=name;
-            }else if(row==0)out=presetCategory()>0?"No matching favourites":"No favourites yet";
+            }else if(row==0)out=category?"No matching favourites":"No favourites yet";
             return true;
         }
-        if(index>=storagePath_&&index<storagePath_+3){out=index==storagePath_?std::to_string(count)+" favourites":std::string();return true;}
         if(index==storagePage_){out=std::to_string(page+1)+" / "+std::to_string(pages);return true;}
         if(index>=storageStatus_&&index<storageStatus_+4){std::lock_guard<std::mutex> lock(browserMutex_);out=textPart(browser_.status,index-storageStatus_);return true;}
         return true;
@@ -519,21 +561,17 @@ inline bool Vitaleon::formatStorage(int index,std::string& out){
                     while(head>0&&(uint8_t(name[head])&0xc0)==0x80)--head;while(tail<name.size()&&(uint8_t(name[tail])&0xc0)==0x80)++tail;
                     name=name.substr(0,head)+"..."+name.substr(tail);}
                 out=name;}
+        }else if(row==0&&part==1&&category&&!browser_.path.empty()){
+            out=browser_.categoryReady?"No matching presets":"Finding presets...";
         }
-    }
-    else if(index>=storagePath_&&index<storagePath_+3){
-        // One label: the last 31 characters of the place, cut at a folder boundary where possible.
-        std::string place=browser_.path.empty()?"Drives":browser_.path;
-        if(place.size()>31){size_t cut=place.size()-28;while(cut<place.size()&&(uint8_t(place[cut])&0xc0)==0x80)++cut;size_t slash=place.find('/',cut);if(slash!=std::string::npos&&slash+1<place.size()&&place.size()-slash<=28)cut=slash;place="..."+place.substr(cut);}
-        out=index==storagePath_?place:std::string();
     }
     else if(index>=storageStatus_&&index<storageStatus_+4){
         // The page cell is the wheel now, so the drive browser's page reads in the status
         // line instead of a label that no longer exists.
         std::string message=browser_.status;
-        if(presetCategory()>0&&!browser_.path.empty()){
+        if(category&&!browser_.path.empty()){
             if(!browser_.categoryReady)message="Finding presets in this category...";
-            else if(std::none_of(entries.begin(),entries.end(),[](const auto& entry){return entry.sound;}))
+            else if(entries.empty())
                 message="No presets in this category.";
         }
         message+=" Page "+std::to_string(browser_.page+1)+"/"+std::to_string(std::max(1,(int(entries.size())+5)/6));

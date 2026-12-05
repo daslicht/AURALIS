@@ -3,8 +3,8 @@
 Auralis does not build against an unmodified SDK. `sdk-local-changes.patch` holds the two local changes.
 
 - SDK: https://github.com/inmusic-software/mpc-plugin-builder-sdk
-- Based on the desktop/VST2 snapshot of the SDK (`docs/changelog.md`: *Unreleased, will become 1.1*), the one with `build.py --desktop`, `tools/mpc_local.py`, `tools/presets.py` and `tools/signing.py`. That snapshot has no release tag and is not on the public SDK repository (`main` is 1.1, with only the older `--target desktop`), so there is no tag to check out: the tree in `.sdk/` is the reference, and against a checkout of `febd2ca` the patch no longer applies. Its unpatched `framework/mpc_plugin.h` has sha256 `2193f1f92dc4707fcf9b82649cb76907c524f92e5242f0ed7d31a3ac7b201e2e`.
-- Previous base, for the record: commit `febd2ca5bd9eb16c4a412837196e145566bc981b` (2026-11-07, "Add plugin format to plugin.json"). The local change is unchanged since then; only the surrounding upstream code moved.
+- Current Auralis SDK snapshot: **1.2-dev**. The project keeps its SDK copy in the ignored `.sdk/` directory; the Auralis patch must be applied to that snapshot before building.
+- The local patch originated against the desktop/VST2 1.1-dev snapshot (base commit `febd2ca5bd9eb16c4a412837196e145566bc981b`, 2026-11-07). It has been checked and applied to the 1.2-dev snapshot as well.
 - SDK licence: MIT, Copyright (c) 2026 inMusic Brands, Inc. The patch contains SDK code; keep the MIT notice with it.
 
 ## Apply

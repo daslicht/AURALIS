@@ -658,16 +658,19 @@ int main(int argc,char** argv){
    // The LIBRARY rows are the drive browser, so a heart belongs to the entry a row shows
    // (user report: the hearts kept the state of the first list while navigating).
    auto browserRow=[&](const std::string& text){for(int p=0;p<10;++p){for(int row=0;row<6;++row)if(synth->displayText(id("storage_row_"+std::to_string(row*2+1)))==text){synth->set(id("storage_command_"+std::to_string(6+row)),1);settle();return true;}synth->set(id("storage_command_4"),1);settle();}return false;};
-   // 0.3.45 (user request): the browser opens in the plugin's Presets folder, and UP
-   // climbs to Content without a detour over the drive list.
+   // The plugin opens at its preset root. UP leaves that view in place and the
+   // PRESETS button jumps back to it from any folder.
    {const std::string place=synth->displayText(id("storage_path_0"));
     check(place.size()>=15&&place.compare(place.size()-15,15,"Content/Presets")==0,"the library browser starts in Content/Presets");}
    synth->set(id("storage_command_1"),1);settle();
    {const std::string place=synth->displayText(id("storage_path_0"));
-    check(place.size()>=7&&place.compare(place.size()-7,7,"Content")==0,"UP from the start folder reaches Content");}
-   synth->set(id("storage_command_0"),1);settle();
+    check(place.size()>=15&&place.compare(place.size()-15,15,"Content/Presets")==0,"UP stops at the installed preset root");}
+   synth->set(id("storage_command_2"),1);settle();
    check(heartState(0)==0.f,"a drive row carries no heart");
-   check(browserRow("Plugin Content")&&browserRow("Presets"),"the drive browser reaches the installed presets");
+   check(browserRow("Plugin Content"),"the drive browser reaches the plugin content");
+   synth->set(id("storage_command_0"),1);settle();
+   {const std::string place=synth->displayText(id("storage_path_0"));
+    check(place.size()>=15&&place.compare(place.size()-15,15,"Content/Presets")==0,"PRESETS jumps directly to the installed preset root");}
    std::remove(favouritesFile.c_str());synth->testReloadFavourites();settle();
    check(std::abs(heartState(0)-.5f)<1e-6&&heart(0)==0&&heart(5)==0,"a missing favourites file leaves every preset unhearted");
    synth->set(row0,1);settle();
@@ -680,13 +683,13 @@ int main(int argc,char** argv){
    check(heart(0)==1,"the favourited preset keeps its heart on its own row");
    // An empty row carries no heart and a tap on it adds none: the checks open an
    // empty folder by name instead of counting on a page that is only half filled.
-   synth->set(id("storage_command_0"),1);settle();
+   synth->set(id("storage_command_2"),1);settle();
    check(browserRow("Plugin Content")&&browserRow("Storage Tests")&&browserRow("Folder 0"),"the browser reaches an empty folder");
    {const size_t before=favouritesText().size();
     check(heartState(0)==0.f,"an empty folder row carries no heart");
     synth->set(row0,1);settle();
     check(heartState(0)==0.f&&favouritesText().size()==before,"an empty row cannot be favourited");}
-   synth->set(id("storage_command_0"),1);settle();
+   synth->set(id("storage_command_2"),1);settle();
    check(browserRow("Plugin Content")&&browserRow("Presets"),"the browser returns to the installed presets");
    check(heart(0)==1,"the 01 Import Test row keeps its heart when the browser returns");
    // Favourites-only view (0.3.38): the LIST shows hearted presets only and follows them.
@@ -772,7 +775,7 @@ int main(int argc,char** argv){
    // Seven hearts in the drive browser, spread over both pages of the preset folder: a
    // heart belongs to the row that is on screen, so it is set through the browser rows.
    auto browserRow=[&](const std::string& text){for(int p=0;p<10;++p){for(int row=0;row<6;++row)if(synth->displayText(id("storage_row_"+std::to_string(row*2+1)))==text){synth->set(id("storage_command_"+std::to_string(6+row)),1);settle();return true;}synth->set(id("storage_command_4"),1);settle();}return false;};
-   synth->set(id("storage_command_0"),1);settle();
+   synth->set(id("storage_command_2"),1);settle();
    check(browserRow("Plugin Content")&&browserRow("Presets"),"the drive browser reaches the installed presets again");
    for(int at=0;at<7;++at){if(at==6){synth->set(id("storage_command_4"),1);settle();}synth->set(id("library_favourite_row_"+std::to_string(at%6)),1);settle();}
    synth->set(favsOnly,1);settle();
@@ -835,7 +838,7 @@ int main(int argc,char** argv){
    {
     auto reachBa=[&]{if(!browserRow("Plugin Content")||!browserRow("Presets"))return -1;
         for(int p=0;p<10;++p){for(int row=0;row<6;++row)if(synth->displayText(id("storage_row_"+std::to_string(row*2+1)))=="BA Acid Reso")return row;synth->set(id("storage_command_4"),1);settle();}return -1;};
-    synth->set(id("storage_command_0"),1);settle();
+    synth->set(id("storage_command_2"),1);settle();
     const int baRow=reachBa();
     check(baRow>=0,"the browser reaches the BA sound to heart it");
     synth->set(id("library_favourite_row_"+std::to_string(baRow)),1);settle();
@@ -863,7 +866,7 @@ int main(int argc,char** argv){
    std::remove(synth->testFavouritesPath().c_str());synth->testReloadFavourites();settle();
    // Back to the drive list before the wheel returns to 0: the wheel resting on a preset
    // row would load that sound and change the state the following checks examine.
-   synth->set(id("storage_command_0"),1);settle();synth->set(favStep,0);settle();
+   synth->set(id("storage_command_2"),1);settle();synth->set(favStep,0);settle();
   }
   ctx.midi=notes.data();ctx.numMidiEvents=0;
  }
@@ -978,6 +981,8 @@ int main(int argc,char** argv){
    check(!bindsParameter(document,command),unbound.c_str());
    // 0.0.23/0.0.24 (user request): PREV, NEXT, UP and FAVS are drawn as icons, so only the
    // entry names are left to prove they are still there and still write their own command.
+   const std::string presets=name+": PRESETS jumps to the installed preset root";
+   check(library!=nullptr&&handleOf(*library,"PRESETS")=="Parameter "+std::to_string(id("storage_command_0")),presets.c_str());
    const std::string steps=name+": the icon buttons still write their commands";
    check(library!=nullptr&&handleOf(*library,"PREV")=="Parameter "+std::to_string(id("storage_command_3"))&&handleOf(*library,"NEXT")=="Parameter "+std::to_string(id("storage_command_4"))&&handleOf(*library,"UP")=="Parameter "+std::to_string(id("storage_command_1"))&&handleOf(*library,"FAVS")=="Parameter "+std::to_string(id("library_favourites_only")),steps.c_str());
    // The image itself proves the glyph: an icon draws an asset with its own prefix, so a
@@ -1128,7 +1133,7 @@ int main(int argc,char** argv){
      if(ends(".vitalbank")||ends(".zip"))command(1);}
     for(int page=0;page<10;++page){for(int row=0;row<6;++row){auto name=native->displayText(id("storage_row_"+std::to_string(row*2)))+native->displayText(id("storage_row_"+std::to_string(row*2+1)));if(name.find(text)!=std::string::npos){command(6+row);return true;}}command(4);}return false;
   };
-  command(0);check(openItem("Plugin Content")&&openItem("Storage Tests"),"storage browser navigates drive and directory through UI command parameters");
+  command(2);check(openItem("Plugin Content")&&openItem("Storage Tests"),"storage browser navigates drive and directory through UI command parameters");
   float unchanged=native->get(cutoff);
   check(openItem("A small"),"browser opens external bank outside Content/Banks");
   check(native->get(cutoff)==unchanged&&effect->numPrograms>=1&&effect->numPrograms<=2,"bank indexing publishes names without changing sounding parameters");
@@ -1159,7 +1164,7 @@ int main(int argc,char** argv){
    check(!instance->busy()&&instance->get(cutoff)==81&&std::string(retainedName)=="[Current sound]","fresh instance restores missing-bank project into a valid current-sound slot");fresh->dispatcher(fresh,effClose,0,0,nullptr,0);}
   std::filesystem::rename(heldPath,removed);
   command(5);check(effect->numPrograms==15&&native->get(cutoff)==81,"Installed banks returns original catalog while retaining external sound");
-  command(0);check(!native->displayText(id("storage_row_0")).empty(),"Drives rescans storage roots");
+  command(2);check(!native->displayText(id("storage_row_0")).empty(),"the refresh command rescans storage roots");
   openItem("Plugin Content");openItem("Storage Tests");openItem("Folder 0");bool emptyRows=true;for(int row=0;row<6;++row)emptyRows&=native->getNormalised(id("storage_available_"+std::to_string(row)))==0;
   check(emptyRows,"empty folder hides all six OPEN buttons and keeps navigation available");
   // Hearts follow the rows the list shows (user report: they kept the first list's state
@@ -1168,11 +1173,11 @@ int main(int argc,char** argv){
   {bool noHearts=true;for(int row=0;row<6;++row)noHearts&=native->getNormalised(id("library_favourite_state_"+std::to_string(row)))==0.f;
    native->set(id("library_favourite_row_0"),1);waitNative();
    check(noHearts&&native->getNormalised(id("library_favourite_state_0"))==0.f,"rows without a preset carry no heart and a tap on one writes nothing");}
-  command(0);
+  command(2);
   // 0.3.19 library: a tapped button goes back to off, a bank opens like a folder,
   // its sounds are LOAD rows, UP leaves the bank, removable drives come first.
   {void* before=nullptr;auto beforeBytes=dispatch(effGetChunk,0,0,&before);std::vector<uint8_t> kept((uint8_t*)before,(uint8_t*)before+beforeBytes);
-   check(native->getNormalised(id("storage_command_0"))==0,"a tapped library button returns to off");
+   check(native->getNormalised(id("storage_command_2"))==0,"a tapped library button returns to off");
    check(native->displayText(id("storage_row_0"))=="DRIVE"&&native->getNormalised(id("storage_available_0"))==0.5f,"the drive list shows kind and an OPEN row");
    // Plugin-list focus (user report): the drive browser frames the row the wheel points
    // at, already on start and after a manual load, not only the favourites view.
@@ -1240,7 +1245,7 @@ int main(int argc,char** argv){
      std::vector<uint8_t> midFlash((uint8_t*)pressed,(uint8_t*)pressed+pressedBytes);
      dispatch(effSetChunk,0,pressedBytes,midFlash.data());waitNative();
      check(native->getNormalised(id("library_save_flash"))==0.f,"a restored project never comes back with SAVE lit");}}
-   command(5);command(0);dispatch(effSetChunk,0,kept.size(),kept.data());waitNative();}
+   command(5);command(2);dispatch(effSetChunk,0,kept.size(),kept.data());waitNative();}
   // Every rendered module/section must remap Q-Links to its actual parameters.
   auto spec=nlohmann::json::parse(surfaceMapJson);bool mapped=true;int sectionCount=0;nlohmann::json snapshots;int expectedSections=0;for(const auto& pageSpec:spec)expectedSections+=int(pageSpec["sections"].size());
   for(int page=0;page<int(spec.size());++page){native->set(id("ui_page"),float(page));
@@ -1620,7 +1625,7 @@ int main(int argc,char** argv){
    check(stepped&&native->getNormalised(list)!=old&&automatedTarget.load()==list,"a list turned by Q-Link is announced to the host for redrawing");
    rest();native->set(id("ui_page"),0);native->set(id("visuals"),1);}
   // Single .vital files on any drive: tap = load, folder becomes the PRESET list.
-  command(0);openItem("Plugin Content");openItem("Storage Tests");openItem("Loose Sounds");
+  command(2);openItem("Plugin Content");openItem("Storage Tests");openItem("Loose Sounds");
   check(openItem("Second loose"),"browser lists single .vital files");
   check(native->get(cutoff)==53&&native->displayText(id("library_loaded_0"))=="Second loose","tapping a single .vital file loads that sound");
   check(native->displayText(id("load_status")).find("Loaded with changes")==0,"status names what a tolerant import left out");

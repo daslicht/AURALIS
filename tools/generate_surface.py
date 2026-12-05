@@ -73,7 +73,7 @@ for p in params:
     # The library command buttons set themselves back after a tap. The parameter dump
     # therefore reads them as switches or as plain values, depending on timing
     # (0.3.20 lost their labels that way). They are switches.
-    if p['name'] in ['Drives','Up Folder','Refresh Drives','Previous Files','Next Files','Installed Banks']+['Open Row %d'%n for n in range(1,7)]:
+    if p['name'] in ['Go to Presets','Up Folder','Refresh Drives','Previous Files','Next Files','Installed Banks']+['Open Row %d'%n for n in range(1,7)]:
         p['kind']='bool';p['choices']=['Off','On']
     if p['name'] in ['UI Group','UI Page','UI Section','UI Pick','UI Bank','Group Section']+[f'Group {g} Section' for g in range(7)]:
         # Navigation state must never get replacementStrings. The parameter
@@ -674,28 +674,22 @@ def heart_points(cx,cy,size,steps=60):
 def draw_heart(draw,cx,cy,size,ink=HEART):
     # 0.0.24 (user request): the favourites filter wears the same pink heart as the rows.
     draw.polygon(heart_points(cx,cy,size),fill=ink)
-def draw_folder(draw,cx,cy,size,ink,background=None):
-    # 0.0.24 (user request): UP steps out of the folder, so the button shows a folder - not
-    # an arrow. Tab on the left shoulder, body below it, one silhouette. With a background
-    # colour two dots are punched into the body: ".." is what the browser already means by
-    # the parent folder, so the button says "one level up" without an arrow.
-    width=size*1.24;height=size*.86
-    left=cx-width/2;top=cy-height/2;tab=height*.3;body=top+tab*.6
-    draw.rounded_rectangle((left,top,left+width*.54,top+tab),radius=2,fill=ink)
-    draw.rounded_rectangle((left,body,left+width,top+height),radius=3,fill=ink)
-    if background:
-        # Two separate dots, not a dash: the gap between them is wider than a dot, measured at 1x
-        # (audit of 0.0.24: a tight pair merged into one 12 px run on the button).
-        radius=max(1.5,size*.05);gap=size*.27;middle=body+(top+height-body)/2
-        for offset in (-gap/2,gap/2):
-            draw.ellipse((cx+offset-radius,middle-radius,cx+offset+radius,middle+radius),fill=background)
+def draw_parent_arrow(draw,cx,cy,size,ink):
+    # Distinguish the parent action from the straight page arrows.
+    shaft_x=cx-size*.19
+    head_y=cy-size*.14
+    bend_y=cy+size*.32
+    draw.line([(cx+size*.44,bend_y),(shaft_x,bend_y),(shaft_x,head_y)],
+              fill=ink,width=round(size*.17),joint='curve')
+    draw.polygon([(shaft_x-size*.24,head_y),(shaft_x+size*.24,head_y),
+                  (shaft_x,cy-size*.43)],fill=ink)
 def nav_images(text,w,h,color='osc',font_size=22,icon=None):
     # Native-sized caption assets; no text widget ever covers a button. Returns the file
     # stem, so a caller can build more looks from the same two state images. icon='gear'
     # draws the cog instead of the caption (the text still names the entry and the tab);
     # icon='up'/'down' draws the arrow that PREV and NEXT stand for, 'heart' the favourites
-    # filter (outline off, filled on) and 'folder' the step out of the current folder.
-    assert icon in (None,'gear','up','down','heart','folder'),icon
+    # filter (outline off, filled on) and 'parent' the step out of the current folder.
+    assert icon in (None,'gear','up','down','heart','parent'),icon
     # 0.0.17 (audit): an icon-less caption keeps the name it had before the icon existed,
     # so adding the cog did not rename every button asset and double the skin folder.
     key=hashlib.sha256((f'{text}:{w}:{h}:{color}'+(f':{icon}' if icon else '')).encode()).hexdigest()[:16]
@@ -719,8 +713,8 @@ def nav_images(text,w,h,color='osc',font_size=22,icon=None):
             points=heart_points(w/2,h/2,min(w,h)-12)
             if state=='on':d.polygon(points,fill=HEART)
             else:d.line(points+[points[0]],fill='#'+MUTED[2:],width=3,joint='curve')
-        elif icon=='folder':
-            draw_folder(d,w/2,h/2,min(w,h)-14,(237,240,247,255),background)
+        elif icon=='parent':
+            draw_parent_arrow(d,w/2,h/2,min(w,h)-14,(237,240,247,255))
         else:
             size=font_size;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
             while d.textlength(caption,font=font)>w-12 and size>13:size-=1;font=ImageFont.truetype(str(root/'fonts/Roboto-Regular.ttf'),size)
@@ -1043,7 +1037,7 @@ def category_cell(c,x,y,w):
 def add_library(c):
     # 0.3.19 layout: place line, three commands, six rows of KIND | NAME | action.
     # Rows offer OPEN for folders and banks. Sounds load when the wheel rests on them,
-    # so they have no separate LOAD button. REFRESH is gone: DRIVES rescans.
+    # so they have no separate LOAD button. PRESETS jumps to the plugin's preset root.
     # 0.0.6 (user request): the LIBRARY page uses the full width of the screen. The rows
     # already reached the right edge, but the header line and the command row were written
     # in MPC pixels and stopped at x = 992, which left a 260 px band empty on the Force.
@@ -1109,16 +1103,15 @@ def add_library(c):
     # minimum and the row ends at 992, inside the 976 px list width.
     # 0.0.22 (user request): INSTALLED is gone, and the remaining buttons take the width
     # it left, so the row still ends at 992 and no hole appears where it stood.
-    # 0.0.24 (user request): UP shows a folder instead of the word; a folder already says
-    # what the button opens, so it needs no arrow.
+    # UP uses the bent arrow to distinguish parent navigation from paging.
     # 0.0.26 (user request): the category step cell sits between FAVS and INIT, and the
     # four commands left of it take the width it needs: 140 + 124 + 68 + 68 + 88 + 88 +
     # 120 + 96 + 96 = 888, plus 8 gaps of 8, ends at 976 <= 992. Every button keeps
     # the 64 x 52 touch minimum (nav_images shrinks the caption to fit). The cell itself
     # is 120 x 52 on the MPC and scales with the row on the Force (150 x 52), so no
     # hole opens where the scaled positions would leave one.
-    c.append(nav_button('DRIVES',sx(24),76,full(140),52,'Drives'))
-    c.append(nav_button('UP',sx(172),76,full(124),52,'Up Folder',icon='folder'))
+    c.append(nav_button('PRESETS',sx(24),76,full(140),52,'Go to Presets'))
+    c.append(nav_button('UP',sx(172),76,full(124),52,'Up Folder',icon='parent'))
     # The wheel lives on the rows now, so the old page tile cell reads the position again.
     # PREV/NEXT stay for the browser and move the cursor with the page.
     # 0.3.54 (user request): SAVE writes the sounding state as a .vital file. The command

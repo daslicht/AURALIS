@@ -142,6 +142,48 @@ inline void Vitaleon::serviceMidiLearn(){
     // The host callback only marks the file dirty; writing stays on the service thread.
     if(midiLearnDirty_.exchange(false,std::memory_order_relaxed))saveMidiLearn();
 }
+inline std::string Vitaleon::liveGraphicsPath(){return mpc::pluginFolder()+"/LiveGraphics.json";}
+inline void Vitaleon::loadLiveGraphics(){
+    int preference=-1;
+    std::vector<uint8_t> bytes;
+    if(mpc::readFile(liveGraphicsPath(),bytes)){
+        try{
+            const Json state=Json::parse(bytes.begin(),bytes.end());
+            if(state.is_object()&&state.value("format",0)==1&&state.contains("enabled")&&state.at("enabled").is_boolean())
+                preference=state.at("enabled").get<bool>()?1:0;
+        }catch(const std::exception&){/* a broken preference falls back to the project/default */}
+    }
+    liveGraphicsPreference_.store(preference,std::memory_order_relaxed);
+}
+inline void Vitaleon::applyLiveGraphics(bool rememberIfMissing){
+    int preference=liveGraphicsPreference_.load(std::memory_order_relaxed);
+    if(preference<0){
+        if(!rememberIfMissing)return;
+        preference=getBool(visualEnabled_)?1:0;
+        liveGraphicsPreference_.store(preference,std::memory_order_relaxed);
+        liveGraphicsDirty_.store(true,std::memory_order_relaxed);
+        requestService(false);
+        return;
+    }
+    if(getBool(visualEnabled_)!=(preference!=0)){
+        publish(visualEnabled_,float(preference));
+        browserDisplayDirty_.store(true,std::memory_order_relaxed);
+    }
+}
+inline void Vitaleon::saveLiveGraphics(){
+    const int preference=liveGraphicsPreference_.load(std::memory_order_relaxed);
+    if(preference<0)return;
+    const Json state={{"format",1},{"enabled",preference!=0}};
+    const std::string path=liveGraphicsPath(),temp=path+".tmp",text=state.dump();
+    std::FILE* file=std::fopen(temp.c_str(),"wb");
+    if(file==nullptr)return;
+    const bool written=std::fwrite(text.data(),1,text.size(),file)==text.size();
+    std::fclose(file);
+    if(!(written&&std::rename(temp.c_str(),path.c_str())==0))std::remove(temp.c_str());
+}
+inline void Vitaleon::serviceLiveGraphics(){
+    if(liveGraphicsDirty_.exchange(false,std::memory_order_relaxed))saveLiveGraphics();
+}
 inline bool Vitaleon::favouritesFiltered()const{return libraryFavouritesOnly_>=0&&getBool(libraryFavouritesOnly_);}
 inline void Vitaleon::rebuildFavouritesFiles()const{
     // Snapshot first: isFavourite takes the same lock, and a view that rebuilt while the
