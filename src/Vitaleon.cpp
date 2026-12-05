@@ -22,7 +22,7 @@ public:
     VitaleonLegacy() : mpc::Plugin(makeInfo()) {
         // At most eight voices (0.3.24, user request): more than that is beyond the MPC's
         // processor with a full sound. A project saved with more is restored at eight.
-        addParam(mpc::intParam("voices", "Voices", 1, 8, 4));
+        addParam(mpc::intParam("voices", "Voices", 1, 8, 3));
         auto bench = mpc::boolParam("bench", "Bench", false);
         bench.automatable = false;
         addParam(bench);

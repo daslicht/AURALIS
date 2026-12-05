@@ -86,7 +86,7 @@ inline void Vitaleon::createControls(){
     // is loaded when the plugin starts (see prepare). Only a plugin without any
     // installed sound gets one "Init" program, so that it can still be played.
     for(int i=0;i<numParams();++i)initValues_.push_back(param(i).def);
-    initValues_[FullMode]=1;initValues_[Voices]=8;
+    initValues_[FullMode]=1;initValues_[Voices]=3;
     initValues_[size_t(controlIndex("voice_override"))]=vital::VoiceHandler::kSteal;
     initValues_[size_t(controlIndex("volume"))]=3136;
     if(assets_[0].size()<=1)addProgram("Init",initValues_);

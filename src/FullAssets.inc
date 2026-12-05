@@ -355,9 +355,9 @@ inline void Vitaleon::loadPreset(const Json& preset){
     for(const auto& b:bindings_)publish(b.index,s.count(b.key)?float(controlValue(b.key,s[b.key].get<double>())):param(b.index).def);
     // MPC budget: imported sounds start at 1x oversampling and at most eight
     // voices. Nearly every Vital preset stores 2x, which roughly doubles the
-    // cost per voice. Both remain adjustable (HOME > VOICES) and are saved
-    // with the MPC project; the preset file itself is never changed.
-    publish(Voices,std::min(8.0f,s.value("polyphony",8.0f)));publish(controlIndex("oversampling"),0);publish(FullMode,1);
+    // cost per voice. Both remain adjustable (HOME > VOICES); polyphony defaults
+    // to three when absent and is written back when Auralis saves a .vital preset.
+    publish(Voices,std::min(8.0f,s.value("polyphony",3.0f)));publish(controlIndex("oversampling"),0);publish(FullMode,1);
     for(int i=0;i<64;++i){publish(routes_[i].source,0);publish(routes_[i].destination,0);auto* mapping=engine_->getModulationBank().atIndex(i)->modulation_processor->lineMapGenerator();mapping->initLinear();
         if(s.count("modulations")&&size_t(i)<s["modulations"].size()){const auto& r=s["modulations"][i];std::string src=r["source"],dst=r["destination"];
             if(!src.empty()&&!dst.empty()&&std::find(sources_.begin(),sources_.end(),src)!=sources_.end()&&std::find(destinations_.begin(),destinations_.end(),dst)!=destinations_.end()){publish(routes_[i].source,float(std::find(sources_.begin(),sources_.end(),src)-sources_.begin()));publish(routes_[i].destination,float(std::find(destinations_.begin(),destinations_.end(),dst)-destinations_.begin()));}

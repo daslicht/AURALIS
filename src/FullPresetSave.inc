@@ -26,6 +26,7 @@ inline Vitaleon::Json Vitaleon::buildVitalPreset(const std::string& name){
     captureAssets();
     Json settings=Json::object();
     for(const auto& binding:bindings_)settings[binding.key]=get(binding.index);
+    settings["polyphony"]=getInt(Voices);
     // The tempo is a global engine setting, not a control of the sound.
     const auto controls=engine_->getControls();
     const auto tempo=controls.find("beats_per_minute");
