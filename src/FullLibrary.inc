@@ -300,7 +300,11 @@ inline void Vitaleon::focusLibraryOnFile(int file){
         if(browserEntryLabel(int(at))!=asset.label)continue;
         browserCursor_=int(at);browser_.page=int(at)/6;publishBrowser();return;
     }
-    if(presetCategory()>0||browserJobs_.size()>=16)return;
+    // A category-filtered browser can be scoped to the folder/bank that was open
+    // before a random load. If the picked sound lives elsewhere, still reveal its
+    // parent list; otherwise the footer names the new sound while the visible rows
+    // remain in the old directory.
+    if(browserJobs_.size()>=16)return;
     BrowserJob job{asset.entry.empty()?16:17,asset.path,browser_.root,file};
     browserJobs_.push_back(std::move(job));browserPending_.fetch_add(1);
 }
