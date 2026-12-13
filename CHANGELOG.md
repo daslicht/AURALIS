@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.42
+
+- **A preset load renders eight warm notes instead of 32**: `warmGraph()` plays notes through the voice clones so the first real note finds them warm, but the VOICES control ends at eight and the clones themselves already exist from the constructor. The other 24 notes were rendered at every load for nothing.
+- **The voice limit is applied only when it changes**: `syncFullControls()` ran `setPolyphony()` in every render block, and that walks the active voices and grows the voice clones. A cached number now skips the call while the limit stays the same.
+- **The status-update switch is applied only when it changes**: the render block called `setStatusUpdatesEnabled()` (which also enables or disables the peak meter) in every block, with the same value most of the time.
+- **The proxy readouts refresh every fourth block, not in every block**: the banks, the nine effect slots and the routing page were about 80 parameter writes per block, purely for the display. A changed page still refreshes at once.
+- **The effect ring is copied in two runs, not one modulo per sample**: the audio thread's read and the worker's write both used `% kFxRing` for every sample; the ring wraps once at most.
+
 ## 0.0.41
 
 - **The LIBRARY list now re-filters on screen when the category changes**: the rows' texts are readouts, and publishing their values never told the host, so it kept painting the old names until something else asked it to redraw (the bank switch did, the category did not). `refreshLibrary()` now asks for a display update, and the service loop sends it outside the engine park, so a held note keeps playing while the list changes.

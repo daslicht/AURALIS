@@ -27,7 +27,10 @@ inline void Vitaleon::fxLoop(){
         const int frames=fxPending_.load(std::memory_order_acquire);if(frames<=0)continue;
         {mpc::ScopedDenormalsOff denormals;const auto start=std::chrono::steady_clock::now();
          engine_->processStageB(frames);const auto* out=engine_->output()->buffer;
-         for(int i=0;i<frames;++i){const int at=(fxWrite_+i)%kFxRing;fxRing_[0][size_t(at)]=out[i][0];fxRing_[1][size_t(at)]=out[i][1];}
+         // Two contiguous copies instead of a modulo per sample: the ring wraps once.
+         const int first=std::min(frames,kFxRing-fxWrite_);
+         for(int ch=0;ch<2;++ch){for(int i=0;i<first;++i)fxRing_[size_t(ch)][size_t(fxWrite_+i)]=out[i][ch];
+             for(int i=first;i<frames;++i)fxRing_[size_t(ch)][size_t(i-first)]=out[i][ch];}
          fxWrite_=(fxWrite_+frames)%kFxRing;
          fxLoad_.store(float(std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count()*preparedRate_/frames),std::memory_order_relaxed);}
         fxPending_.store(0,std::memory_order_release);
@@ -53,15 +56,24 @@ inline void Vitaleon::prepare(double rate,int){
 inline void Vitaleon::syncFullControls(bool force,bool structural){
     for(auto& b:bindings_){if(b.structural&&!structural)continue;float value=getNormalised(b.index);
         if(force||value!=b.last){b.value->set(get(b.index));b.last=value;}}
-    int count=std::min(getInt(Voices),dynamicVoices_);polyphony_->set(float(count));engine_->setVoiceLimit(count);
+    // setPolyphony() walks the active voices and grows the voice clones, so it belongs
+    // here only when the number really changes: this runs in every render block.
+    int count=std::min(getInt(Voices),dynamicVoices_);
+    if(force||count!=lastVoiceLimit_){lastVoiceLimit_=count;polyphony_->set(float(count));engine_->setVoiceLimit(count);}
 }
 inline void Vitaleon::warmGraph(){
-    // Build per-voice graph clones outside the realtime callback, including feedback.
-    engine_->allSoundsOff();engine_->setVoiceLimit(32);polyphony_->set(32);
-    for(int n=0;n<32;++n)engine_->noteOn(36+n,.01f,0,0);
+    // Render a few notes through the voice clones so the first real note does not build
+    // their per-voice state (feedback, filters, spectral buffers) in the audio callback.
+    // The clones already exist: the engine allocates its maximum in the constructor.
+    // Eight is the top of the VOICES control, so warming 32 voices rendered 24 notes at
+    // every preset load that nothing can ever ask for.
+    const int warm=std::max(8,getInt(Voices));
+    engine_->allSoundsOff();engine_->setVoiceLimit(warm);polyphony_->set(float(warm));
+    for(int n=0;n<warm;++n)engine_->noteOn(36+n,.01f,0,0);
     engine_->process(128);engine_->allSoundsOff();engine_->process(128);
     engine_->resetLfoCycles();
     engine_->setVoiceLimit(getInt(Voices));polyphony_->set(float(getInt(Voices)));
+    lastVoiceLimit_=-1; // the next syncFullControls() applies min(Voices, guard)
 }
 inline void Vitaleon::clearRoutes(){
     for(int i=0;i<64;++i){auto& r=routes_[i];if(r.connected){engine_->disconnectModulation(r.change);r.connected=false;}
@@ -437,10 +449,19 @@ inline void Vitaleon::process(mpc::ProcessContext& ctx){
     {int m=gfxMode_.load();if(m>=0&&gfxSince_>long(preparedRate_*.5)){auto& g=gfx_[size_t(m)];long us=long(std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-gfxStart).count());
         g.sumUs.fetch_add(us);if(us>g.maxUs.load())g.maxUs.store(us);if(gfxWaitUs_>g.maxWaitUs.load())g.maxWaitUs.store(gfxWaitUs_);}}
 #endif
-    recordKeys();refreshProxies();expected=4;if(!gate_.compare_exchange_strong(expected,0)&&expected==1)gate_.store(2);
+    recordKeys();
+    // The proxy readouts serve the display only, but this walked every bank, the nine
+    // effect slots and the routing page in every block: about 80 parameter writes 344
+    // times a second on the audio thread. Four blocks are about 12 ms at 44.1 kHz, still
+    // ahead of any frame, and a page change refreshes at once.
+    {const int page=uiPage_>=0?getInt(uiPage_):-1;
+     if(page!=proxyPage_||(++proxyTurn_&3)==0){proxyPage_=page;refreshProxies();}}
+    expected=4;if(!gate_.compare_exchange_strong(expected,0)&&expected==1)gate_.store(2);
 }
 inline void Vitaleon::renderBlock(mpc::ProcessContext& ctx){
-    engine_->setStatusUpdatesEnabled(visualsEnabled());
+    // Both setters walk engine state; only a changed setting needs the call.
+    const int statusUpdates=visualsEnabled()?1:0;
+    if(statusUpdates!=lastStatusUpdates_){lastStatusUpdates_=statusUpdates;engine_->setStatusUpdatesEnabled(statusUpdates!=0);}
     if(ctx.transport.tempoValid&&ctx.transport.bpm>0)engine_->setBpm(float(ctx.transport.bpm));
     if(ctx.transport.ppqValid&&ctx.transport.bpm>0){double t=ctx.transport.ppqPos*60/ctx.transport.bpm;
         if(lastTimeline_<0||std::abs(t-lastTimeline_)>2*ctx.numFrames/ctx.sampleRate)engine_->correctToTime(t);
@@ -457,7 +478,10 @@ inline void Vitaleon::renderBlock(mpc::ProcessContext& ctx){
             fxWaitIdle();
 #endif
             engine_->handoff(frames);
-            for(int i=0;i<frames;++i){const int at=(fxRead_+i)%kFxRing;ctx.outputs[0][offset+i]=fxRing_[0][size_t(at)];ctx.outputs[1][offset+i]=fxRing_[1][size_t(at)];}
+            // Two contiguous copies per channel instead of a modulo per sample.
+            const int first=std::min(frames,kFxRing-fxRead_);
+            for(int ch=0;ch<2;++ch){std::copy_n(fxRing_[size_t(ch)].data()+fxRead_,first,ctx.outputs[ch]+offset);
+                std::copy_n(fxRing_[size_t(ch)].data(),frames-first,ctx.outputs[ch]+offset+first);}
             fxRead_=(fxRead_+frames)%kFxRing;
             fxPending_.store(frames,std::memory_order_release);fxSignal_.post();
         }else{

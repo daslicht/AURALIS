@@ -646,6 +646,8 @@ private:
     // Instead of dropouts the oldest voices are stolen while the engine needs
     // more than 80 % of the block time; the limit recovers after 3 calm seconds.
     float cpuLoad_=0;int dynamicVoices_=32,guardUser_=-1;long guardHold_=0,calmFrames_=0;
+    // Repeated housekeeping the render callback now skips when nothing changed.
+    int lastVoiceLimit_=-1,lastStatusUpdates_=-1,proxyTurn_=0,proxyPage_=-2;
     void cpuGuard(float ratio,int frames);
 public:
     std::atomic<float> testLoad_{-1.0f};
