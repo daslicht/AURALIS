@@ -725,6 +725,9 @@ private:
     void clearRoutes();
     void warmGraph();
     void scanAssets();
+    void scanContent(std::array<std::vector<Asset>,4>& groups,int onlyGroup=0);
+    std::string scanBanks(std::array<std::vector<Asset>,4>& groups,int onlyGroup=0);
+    static void finishAssets(std::vector<Asset>& list,const char* looseBank);
     void createLibrary();
     void createFilePrograms();
     void refreshLibrary();

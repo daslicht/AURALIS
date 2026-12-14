@@ -31,6 +31,10 @@ for n in range(4,11):(presets/f'{n:02} Browser Fixture.vital').write_text(preset
 (presets/'03 Unsupported.vital').write_text(preset(99,filter_1_model=99))
 with zipfile.ZipFile(banks/'Imported Bank.vitalbank','w',compression=zipfile.ZIP_DEFLATED) as z:z.writestr('Presets/02 Bank Test.vital',preset(77))
 with zipfile.ZipFile(banks/'Second Bank.vitalbank','w',compression=zipfile.ZIP_DEFLATED) as z:z.writestr('Presets/02 Bank Test.vital',preset(88,style='Sequence'))
+# A bank can carry a wavetable too, and RELOAD must keep it (user request). The name sorts
+# after "Test", so the loose-table rows in the checks keep their places.
+with zipfile.ZipFile(banks/'Zz Bank.vitalbank','w',compression=zipfile.ZIP_STORED) as z:
+    z.writestr('Wavetables/Bank Table.vitaltable',json.dumps({'groups':[{'components':[{'type':'Wave Source','keyframes':[{'position':0,'wave':[0,0.5,0,-0.5]}]}]}]}))
 external=fixture/'Content/Storage Tests';external.mkdir(exist_ok=True)
 for name,values in [('A small',[31]),('B large',[71,72,73]),('C same size',[81]),('D empty',[])]:
     with zipfile.ZipFile(external/(name+'.vitalbank'),'w',compression=zipfile.ZIP_DEFLATED) as z:
@@ -46,9 +50,27 @@ def sample_wav(path):
     frames=2048;pcm=b''.join(struct.pack('<h',int((i/frames*2-1)*8000)) for i in range(frames))
     path.write_bytes(b'RIFF'+struct.pack('<I',36+len(pcm))+b'WAVEfmt '+struct.pack('<IHHIIHH',16,1,1,44100,88200,2,16)+b'data'+struct.pack('<I',len(pcm))+pcm)
 for i in range(10):sample_wav(samples/f'Test Sample {i+1}.wav')
+# A pack that keeps its samples beside its sounds: any nested Samples folder is listed, and
+# the row names the pack (user request). The name sorts after "Test/" so the rows above it
+# keep their places.
+pack=fixture/'Content/Zz Pack/Samples';pack.mkdir(parents=True,exist_ok=True)
+sample_wav(pack/'Pack Sample.wav')
+# Plugin start, not RELOAD (user report): the exact Marula case. A fresh fixture holds a
+# .vitaltable in a preset pack's Wavetables folder and in Content/Presets/User/Wavetables,
+# and nothing else, so a new plugin must list both by its start scan alone.
+startup=out/'startup-content';shutil.rmtree(startup,ignore_errors=True)
+for pack in ['Marula Music - Genesis','User']:(startup/f'Content/Presets/{pack}/Wavetables').mkdir(parents=True,exist_ok=True)
+table=json.dumps({'groups':[{'components':[{'type':'Wave Source','keyframes':[{'position':0,'wave':[0,0.5,0,-0.5]}]}]}]})
+(startup/'Content/Presets/Marula Music - Genesis/Wavetables/Marula Table.vitaltable').write_text(table)
+(startup/'Content/Presets/User/Wavetables/User Table.vitaltable').write_text(table)
+start_env=os.environ.copy();start_env['MPC_PLUGIN_FOLDER']=str(startup)
 env=os.environ.copy();env['MPC_PLUGIN_FOLDER']=str(fixture)
 with (out/'results.log').open('w') as log:
+    started=subprocess.run([str(exe),'--startup-tables'],env=start_env,stdout=log,stderr=subprocess.STDOUT)
     result=subprocess.run([str(exe),args.presets,str(out/'preview-values.json'),str(fixture),str(project/'skins/TUI.json')],env=env,stdout=log,stderr=subprocess.STDOUT)
     empty=out/'no-content';(empty/'Content').mkdir(parents=True,exist_ok=True);bare=os.environ.copy();bare['MPC_PLUGIN_FOLDER']=str(empty)
     log.flush();second=subprocess.run([str(exe),'--no-content',str(out/'init-values.json')],env=bare,stdout=log,stderr=subprocess.STDOUT)
-print((out/'results.log').read_text());raise SystemExit(result.returncode or second.returncode)
+# The main run always exits 1 (six known failures), so a broken start scan must name
+# itself here or it would look like the usual baseline.
+if started.returncode:print('STARTUP CHECK FAILED: the start scan no longer finds the pack .vitaltable files')
+print((out/'results.log').read_text());raise SystemExit(started.returncode or result.returncode or second.returncode)

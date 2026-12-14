@@ -88,6 +88,24 @@ int main(int argc,char** argv){
   check(randomButton>=0&&statusIndex>=0&&p->getInt(statusIndex)==2&&p->displayText(loaded)=="Init","random preset without installed sounds reports instead of loading");
   d(effMainsChanged,0,0);d(effClose);return failures?1:0;
  }
+ if(argc>1&&std::string(argv[1])=="--startup-tables"){
+  // Plugin start, not RELOAD (user report): a .vitaltable that a preset pack or the
+  // User folder keeps in its own Wavetables folder must be in the table list from the
+  // first start. The fixture holds only these two files, so the check sees exactly
+  // them and the built-in entry.
+  // A construction that throws must leave one FAIL line, not a bare traceback: this
+  // run's log is read next to the six known failures of the main run.
+  try{
+   auto p=std::make_unique<Vitaleon>();p->testNoStartSound();
+   auto index=[&](const char* name){for(int i=0;i<p->numParams();++i)if(p->param(i).id==name)return i;throw std::runtime_error(std::string("Missing parameter ")+name);};
+   // Rows 1 and 2 are the two labels in alphabetical order, which this fixture fixes:
+   // "Marula Music - Genesis/..." sorts before "User/...".
+   check(p->testTableCount()==3,"the start scan lists the built-in table and both pack .vitaltable files");
+   check(p->displayText(index("table_row_1_name"))=="Marula Table"&&p->displayText(index("table_row_1_folder"))=="Marula Music - Genesis","a .vitaltable in Content/Presets/<Pack>/Wavetables is in the list at plugin start");
+   check(p->displayText(index("table_row_2_name"))=="User Table"&&p->displayText(index("table_row_2_folder"))=="User","a .vitaltable in Content/Presets/User/Wavetables is in the list at plugin start");
+  }catch(const std::exception& e){std::cout<<"FAIL the start scan threw: "<<e.what()<<std::endl;++failures;}
+  return failures?1:0;
+ }
  {
   vital::Wavetable oldPath(257),prepared(257),target(257);
   WavetableCreator a(&oldPath);a.initPredefinedWaves();auto json=a.stateToJson();a.jsonToState(json);a.render();
@@ -1514,7 +1532,7 @@ int main(int argc,char** argv){
     native->set(id("table_command_2"),1);waitNative();
     native->set(open,1);waitNative();
     check(native->getInt(open)==0&&native->getInt(id("ui_page"))==3&&native->getInt(id("ui_section"))==0,"the table button opens the oscillator's SOUND section, where the list now is, and sets itself back");
-    check(native->testTableCount()==11&&native->displayText(id("table_row_0_name"))=="Built-in / current","the table list starts with the built-in entry");
+    check(native->testTableCount()==12&&native->displayText(id("table_row_0_name"))=="Built-in / current","the table list starts with the built-in entry");
     const std::string firstName=native->displayText(id("table_row_1_name"));
     check(firstName=="Test Table 1"&&native->displayText(id("table_row_1_folder"))=="Test","the table rows carry the installed names and their folder");
     click();
@@ -1541,29 +1559,40 @@ int main(int argc,char** argv){
     native->set(id("table_command_2"),1);waitNative();
     check(native->testTableCount()==before+1,"RELOAD picks up a table copied into the Content folder");
     std::filesystem::remove_all(folder);native->set(id("table_command_2"),1);waitNative();
-    check(native->testTableCount()==1,"RELOAD drops tables that were removed again");
+    check(native->testTableCount()==2&&native->displayText(id("table_row_1_name"))=="Bank Table","RELOAD drops removed tables and keeps the table a bank carries");
+    // A preset pack ships its own Wavetables folder beside its sounds: the reload finds it,
+    // and the row names the pack instead of the folder that names the type.
+    const auto pack=std::filesystem::path(argv[3])/"Content/Presets/Test Pack/Wavetables";
+    std::filesystem::create_directories(pack);writeTable(pack/"Pack Table.wav");
+    native->set(id("table_command_2"),1);waitNative();
+    check(native->testTableCount()==3&&native->displayText(id("table_row_1_name"))=="Pack Table"&&native->displayText(id("table_row_1_folder"))=="Test Pack","RELOAD finds a wavetable in a preset pack's Wavetables folder");
+    std::filesystem::remove_all(pack.parent_path());
     native->set(id("table_command_3"),1);waitNative();
     check(native->getInt(table)==0&&native->testTableCursor()==0&&native->getInt(id("table_view_page"))==0,"BUILT-IN returns to the built-in table");
   }
   // 0.3.44 sample picker: the SAMPLE page's file fader became the same list. The
-  // fixture ships ten samples, so the list has the built-in entry and ten files.
+  // fixture ships ten loose samples and one in a pack's own Samples folder, so the list
+  // has the built-in entry and eleven files.
   {
     const int step=id("sample_view_step"),sample=id("sample_select");
     auto idle=[&](int blocks){for(int i=0;i<blocks;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}};
     auto loaded=[&](int entry){for(int i=0;i<400&&native->getInt(sample)!=entry;++i)idle(1);return native->getInt(sample)==entry;};
-    check(native->testSampleCount()==11&&native->displayText(id("sample_row_0_name"))=="Built-in / current"&&native->displayText(id("sample_row_1_folder"))=="Test","the sample list starts with the built-in entry and names the installed folder");
+    check(native->testSampleCount()==12&&native->displayText(id("sample_row_0_name"))=="Built-in / current"&&native->displayText(id("sample_row_1_folder"))=="Test","the sample list starts with the built-in entry and names the installed folder");
     check(native->displayText(id("sample_row_1_name"))=="Test Sample 1","the sample rows carry the installed names");
-    check(native->displayText(id("sample_position"))=="Page 1/2  1/11","the sample list names its page and position");
+    check(native->displayText(id("sample_position"))=="Page 1/2  1/12","the sample list names its page and position");
     native->set(step,1);waitNative();
     check(native->testSampleCursor()==1&&loaded(1)&&std::abs(native->getNormalised(id("sample_row_1_state"))-1.0f)<1e-4,"a step jump loads the sample at once and marks its row");
-    check(native->displayText(step)=="2/11","the sample tile shows its position in the list");
+    check(native->displayText(step)=="2/12","the sample tile shows its position in the list");
     native->set(step,native->getInt(step)+1);waitNative();
     check(native->testSampleCursor()==2&&loaded(2),"one data wheel click moves the sample list by one entry and loads it");
     native->set(id("sample_row_4"),1);waitNative();
     check(native->testSampleCursor()==4&&loaded(4),"a sample row tap loads that entry at once");
     native->set(step,8);waitNative();
-    check(native->testSampleCursor()==8&&loaded(8)&&native->displayText(id("sample_position"))=="Page 2/2  9/11","a jump past the sixth sample pages the sample list");
+    check(native->testSampleCursor()==8&&loaded(8)&&native->displayText(id("sample_position"))=="Page 2/2  9/12","a jump past the sixth sample pages the sample list");
     check(native->displayText(id("sample_row_0_name"))=="Test Sample 5","the second sample page starts at the seventh entry");
+    // A sample that a pack keeps in its own Samples folder is listed, and its row names the
+    // pack, not the type folder.
+    check(native->displayText(id("sample_row_5_name"))=="Pack Sample"&&native->displayText(id("sample_row_5_folder"))=="Zz Pack","a sample in a pack's own Samples folder is listed too");
     native->set(step,0);waitNative();
     check(native->testSampleCursor()==0&&loaded(0),"the built-in entry stays selectable");
   }

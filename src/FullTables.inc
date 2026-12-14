@@ -97,28 +97,26 @@ inline void Vitaleon::showTableCursor(int entry){
     if(tableViewPage_>=0)publish(tableViewPage_,float(tableCursor_/kTableRows));
 }
 inline void Vitaleon::tableReload(){
-    // Content/Wavetables may have gained files. Tables inside a bank stay as they
-    // were; a bank entry can only change by re-reading the bank.
-    std::vector<Asset> files{{"Built-in / current","","","Built-in / current",""}};
-    const auto root=std::filesystem::path(mpc::contentPath("Wavetables"));std::error_code ec;
-    if(std::filesystem::exists(root,ec))for(std::filesystem::recursive_directory_iterator it(root,std::filesystem::directory_options::skip_permission_denied,ec),end;it!=end&&files.size()<4096;it.increment(ec)){
-        if(ec){ec.clear();continue;}if(!it->is_regular_file(ec))continue;
-        std::string extension=it->path().extension().string();for(auto& c:extension)c=char(std::tolower((unsigned char)c));
-        if(extension==".vitaltable"||extension==".wav")files.push_back({it->path().lexically_relative(root).generic_string(),it->path().string()});
-    }
-    std::sort(files.begin()+1,files.end(),[](const Asset& a,const Asset& b){return a.label<b.label;});
-    for(auto& asset:files){
-        asset.name=asset.path.empty()?asset.label:std::filesystem::path(asset.path).stem().string();
-        asset.bank="Loose tables";
-    }
-    {std::lock_guard<std::mutex> tables(tableMutex_);assets_[1].swap(files);}
+    // Content may have gained files: a loose table, a new subfolder, or the Wavetables
+    // folder of a preset pack. Tables inside a bank are read again too, because a bank
+    // entry can only change by re-reading the bank. The list is built before the lock is
+    // taken, so a disk walk never holds up a reader of the live list.
+    std::array<std::vector<Asset>,4> files;
+    scanContent(files,1);
+    const std::string warning=scanBanks(files,1);
+    std::vector<Asset> list;
+    list.reserve(files[1].size()+1);
+    list.push_back({"Built-in / current","","","Built-in / current",""});
+    list.insert(list.end(),files[1].begin(),files[1].end());
+    finishAssets(list,"Loose tables");
+    {std::lock_guard<std::mutex> tables(tableMutex_);assets_[1].swap(list);}
     for(int o=0;o<3;++o){
         const int last=std::max(0,tableCount()-1);
         if(getInt(tableSelect_[o])>last)publishList(tableSelect_[o],float(last));
     }
     // A reload can drop the entry the cursor points at.
     showTableCursor(tableCursor_);
-    {std::lock_guard<std::mutex> state(stateMutex_);loadMessage_="Tables: "+std::to_string(tableCount());}
+    {std::lock_guard<std::mutex> state(stateMutex_);loadMessage_=warning.empty()?"Tables: "+std::to_string(tableCount()):warning;}
 }
 inline bool Vitaleon::tableChanged(int index,float plain){
     (void)plain;

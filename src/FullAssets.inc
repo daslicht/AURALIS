@@ -68,39 +68,123 @@ inline std::string Vitaleon::assetStyle(const Asset& asset){
     }catch(const std::exception&){return {};}
 }
 
+namespace {
+// A wavetable or a sample may sit in any subfolder of Content: a loose type folder, a
+// Factory folder, or the Wavetables/Samples folder a preset pack ships beside its sounds
+// (Content/Presets/<pack>/Wavetables). The folder that names the type decides what a bare
+// WAV is; .vitaltable and .vitallfo are a table and an LFO shape wherever they lie.
+inline void lowerText(std::string& text){for(char& c:text)c=char(std::tolower((unsigned char)c));}
+inline bool folderNamed(const std::filesystem::path& folder,const char* name){
+    std::string leaf=folder.filename().string();lowerText(leaf);return leaf==name;
+}
+// The nearest folder named after the type, at or above the file and inside Content.
+inline std::filesystem::path typedFolder(const std::filesystem::path& file,const std::filesystem::path& content,const char* name){
+    for(auto folder=file.parent_path();!folder.empty()&&folder!=content&&folder!=folder.parent_path();folder=folder.parent_path())
+        if(folderNamed(folder,name))return folder;
+    return {};
+}
+// 1 wavetable, 2 sample, 3 LFO shape, 0 none of these lists.
+inline int contentAssetGroup(const std::filesystem::path& file,const std::filesystem::path& content){
+    std::string extension=file.extension().string();lowerText(extension);
+    if(extension==".vitaltable")return 1;
+    if(extension==".vitallfo")return 3;
+    if(extension!=".wav")return 0;
+    // A WAV in a Wavetables folder is a table and every other WAV a sample, so a sample in
+    // a new subfolder is never missing from the list.
+    return typedFolder(file,content,"wavetables").empty()?2:1;
+}
+// The list label: the path below the folder that names the type, and one folder above it
+// for a nested type folder, so a pack's table reads "Pack/Table" and not
+// "Wavetables/Table". Loose tables keep the label they had ("Factory/Table").
+inline std::string contentAssetLabel(const std::filesystem::path& file,const std::filesystem::path& content,int group){
+    const char* name=group==1?"wavetables":group==2?"samples":"lfos";
+    const auto folder=typedFolder(file,content,name);
+    if(folder.empty())return file.lexically_relative(content).generic_string();
+    const std::string tail=file.lexically_relative(folder).generic_string();
+    const auto above=folder.lexically_relative(content).parent_path();
+    return above.empty()?tail:above.filename().generic_string()+"/"+tail;
+}
+}
+
 inline void Vitaleon::scanAssets(){
-    for(auto& group:assets_)group.push_back({"Built-in / current",""});
-    const char* folders[]={"Presets","Wavetables","Samples","LFOs"};
-    for(int group=0;group<4;++group){
-        auto root=std::filesystem::path(mpc::contentPath(folders[group]));
-        std::error_code ec;
-        if(!std::filesystem::exists(root,ec))continue;
-        // The browser uses canonical folder paths. Match its preset identity even
-        // when the plugin was opened through an alias such as /var on macOS.
-        if(group==0){
-            const auto folder=std::filesystem::canonical(root,ec);
-            if(ec)continue;
-            root=folder;
-        }
-        for(std::filesystem::recursive_directory_iterator it(root,std::filesystem::directory_options::skip_permission_denied,ec),end;it!=end&&assets_[group].size()<4096;it.increment(ec)){
-            if(ec){ec.clear();continue;}if(!it->is_regular_file(ec))continue;
-            std::string ext=it->path().extension().string();for(auto& c:ext)c=char(std::tolower((unsigned char)c));
-            if((group==0&&ext==".vital")||(group==1&&(ext==".vitaltable"||ext==".wav"))||(group==2&&ext==".wav")||(group==3&&ext==".vitallfo"))
-                assets_[group].push_back({it->path().lexically_relative(root).generic_string(),it->path().string()});
-        }
+    assets_[0].push_back({"Built-in / current",""});
+    // Loose presets keep their own root: a preset's label is its identity in
+    // Favourites.json and PresetStyles.json, so it stays the path below Content/Presets.
+    // The root is canonical, so an alias such as /var on macOS matches the browser's paths.
+    std::error_code ec;
+    const auto presets=std::filesystem::canonical(mpc::contentPath("Presets"),ec);
+    if(!ec)for(std::filesystem::recursive_directory_iterator it(presets,std::filesystem::directory_options::skip_permission_denied,ec),end;it!=end&&assets_[0].size()<4096;it.increment(ec)){
+        if(ec){ec.clear();continue;}if(!it->is_regular_file(ec)){ec.clear();continue;}
+        std::string extension=it->path().extension().string();lowerText(extension);
+        if(extension==".vital")assets_[0].push_back({it->path().lexically_relative(presets).generic_string(),it->path().string()});
     }
+    // The three file lists are built into local vectors and swapped in, so no live list is
+    // written while another thread reads it.
+    std::array<std::vector<Asset>,4> files;
+    scanContent(files);
+    const std::string warning=scanBanks(files);
+    // A bank carries presets too: they join the list the loose presets are already in.
+    for(auto& asset:files[0]){if(assets_[0].size()>=4096)break;assets_[0].push_back(std::move(asset));}
+    for(int group=1;group<4;++group){
+        std::vector<Asset> list;
+        list.reserve(files[size_t(group)].size()+1);
+        list.push_back({"Built-in / current","","","Built-in / current",""});
+        list.insert(list.end(),files[size_t(group)].begin(),files[size_t(group)].end());
+        finishAssets(list,"Loose presets");
+        assets_[size_t(group)].swap(list);
+    }
+    finishAssets(assets_[0],"Loose presets");
+    if(!warning.empty()){std::lock_guard<std::mutex> state(stateMutex_);loadMessage_=warning;}
+    readPresetStyles(false);
+}
+// One walk of Content fills the three file lists (index 1..3 of `groups`), so a table or a
+// sample in a new subfolder is found without a setting of its own. The caller owns the
+// vectors: nothing here touches a live list or a lock, so a walk can run next to a reader.
+// Bank archives are read by scanBanks(), so their folder is skipped here.
+inline void Vitaleon::scanContent(std::array<std::vector<Asset>,4>& groups,int onlyGroup){
+    const std::filesystem::path content(mpc::contentFolder());
+    std::error_code ec;
+    if(!std::filesystem::is_directory(content,ec))return;
+    for(std::filesystem::recursive_directory_iterator it(content,std::filesystem::directory_options::skip_permission_denied,ec),end;it!=end;it.increment(ec)){
+        if(ec){ec.clear();continue;}
+        if(it->is_directory(ec)){if(folderNamed(it->path(),"banks"))it.disable_recursion_pending();ec.clear();continue;}
+        if(!it->is_regular_file(ec)){ec.clear();continue;}
+        const int group=contentAssetGroup(it->path(),content);
+        if(group<1||group>3||(onlyGroup&&group!=onlyGroup)||groups[size_t(group)].size()>=4095)continue;
+        groups[size_t(group)].push_back({contentAssetLabel(it->path(),content,group),it->path().string()});
+    }
+}
+// Bank entries join the same lists: a .vitaltable is a table, a .wav a table when its own
+// path names a Wavetables folder and a sample otherwise, .vitallfo an LFO shape and .vital a
+// preset. Returns a warning for the caller's status line.
+inline std::string Vitaleon::scanBanks(std::array<std::vector<Asset>,4>& groups,int onlyGroup){
+    std::string warning;
     std::error_code ec;
     const auto root=std::filesystem::canonical(mpc::contentPath("Banks"),ec);
-    if(!ec)for(std::filesystem::recursive_directory_iterator it(root,std::filesystem::directory_options::skip_permission_denied,ec),end;it!=end;it.increment(ec)){
-        if(ec){ec.clear();continue;}if(!it->is_regular_file(ec))continue;std::string ext=it->path().extension().string();for(auto& c:ext)c=char(std::tolower((unsigned char)c));if(ext!=".vitalbank"&&ext!=".zip")continue;
-        try {BankArchive bank(it->path().string());for(const auto& e:bank.entries()){std::string type=std::filesystem::path(e.name).extension().string();for(auto& c:type)c=char(std::tolower((unsigned char)c));int group=type==".vital"?0:type==".vitaltable"?1:type==".vitallfo"?3:type==".wav"?(e.name.find("Wavetable")!=std::string::npos?1:2):-1;
-            if(group>=0&&assets_[group].size()<4096)assets_[group].push_back({it->path().stem().string()+" / "+e.name,it->path().string(),e.name});}}
-        catch(const std::exception& e){loadMessage_=std::string("Bank skipped: ")+it->path().filename().string()+": "+e.what();}
+    if(ec)return warning;
+    for(std::filesystem::recursive_directory_iterator it(root,std::filesystem::directory_options::skip_permission_denied,ec),end;it!=end;it.increment(ec)){
+        if(ec){ec.clear();continue;}
+        if(!it->is_regular_file(ec)){ec.clear();continue;}
+        std::string extension=it->path().extension().string();lowerText(extension);
+        if(extension!=".vitalbank"&&extension!=".zip")continue;
+        try{const BankArchive bank(it->path().string());for(const auto& entry:bank.entries()){
+            std::string type=std::filesystem::path(entry.name).extension().string();lowerText(type);
+            const int group=type==".vital"?0:type==".vitaltable"?1:type==".vitallfo"?3:type==".wav"?(entry.name.find("Wavetable")!=std::string::npos?1:2):-1;
+            if(group<0||group>3||(onlyGroup&&group!=onlyGroup)||groups[size_t(group)].size()>=4095)continue;
+            groups[size_t(group)].push_back({it->path().stem().string()+" / "+entry.name,it->path().string(),entry.name});}}
+        catch(const std::exception& e){warning=std::string("Bank skipped: ")+it->path().filename().string()+": "+e.what();}
     }
-    for(auto& group:assets_){std::sort(group.begin()+1,group.end(),[](const Asset& a,const Asset& b){return a.label<b.label;});
-        for(auto& asset:group){asset.name=asset.path.empty()?asset.label:std::filesystem::path(asset.entry.empty()?asset.path:asset.entry).stem().string();
-            asset.bank=asset.entry.empty()?"Loose presets":std::filesystem::path(asset.path).stem().string();}}
-    readPresetStyles(false);
+    return warning;
+}
+// Sort order, display name and the bank column of one list: shared by the start scan and
+// RELOAD, so both produce the same rows.
+inline void Vitaleon::finishAssets(std::vector<Asset>& list,const char* looseBank){
+    if(list.empty())return;
+    std::sort(list.begin()+1,list.end(),[](const Asset& a,const Asset& b){return a.label<b.label;});
+    for(auto& asset:list){
+        asset.name=asset.path.empty()?asset.label:std::filesystem::path(asset.entry.empty()?asset.path:asset.entry).stem().string();
+        asset.bank=asset.entry.empty()?looseBank:std::filesystem::path(asset.path).stem().string();
+    }
 }
 // Beside Favourites.json, not in Content: the index is this device's runtime state,
 // and a build that ships a Content folder must never overwrite it with the styles a
