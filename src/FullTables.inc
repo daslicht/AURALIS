@@ -96,6 +96,56 @@ inline void Vitaleon::showTableCursor(int entry){
     if(tableViewStep_>=0)publish(tableViewStep_,float(mpc::clamp(tableCursor_,0,kTableSteps-1)));
     if(tableViewPage_>=0)publish(tableViewPage_,float(tableCursor_/kTableRows));
 }
+// 0.3.56 (user request): a loaded preset selects the table file it uses in the picker
+// list. Vital keeps a wavetable inside the preset and stores no path, but the wavetable
+// carries its name and a .vitaltable file is named after it, so the entry with that file
+// name is the preset's table. The entry inside the loaded preset's own pack wins over a
+// same-named file elsewhere; the exact name beats one that differs only in case. 0 means
+// no file matches: the built-in entry stays selected.
+inline int Vitaleon::presetTableEntry(const Json& table,const std::string& pack){
+    if(!table.is_object())return 0;
+    const auto name=table.find("name");
+    if(name==table.end()||!name->is_string())return 0;
+    const std::string wanted=name->get<std::string>();
+    if(wanted.empty())return 0;
+    std::string foldedWanted=wanted;lowerText(foldedWanted);
+    std::lock_guard<std::mutex> lock(tableMutex_);
+    int firstExact=0,firstFolded=0,packExact=0,packFolded=0;
+    for(size_t i=1;i<assets_[1].size();++i){
+        const Asset& asset=assets_[1][i];
+        const bool exact=asset.name==wanted;
+        std::string file=asset.name;lowerText(file);
+        const bool folded=file==foldedWanted;
+        if(!exact&&!folded)continue;
+        const bool own=!pack.empty()&&asset.label.compare(0,pack.size(),pack)==0;
+        if(!firstExact&&exact)firstExact=int(i);
+        if(!firstFolded&&folded)firstFolded=int(i);
+        if(!packExact&&exact&&own)packExact=int(i);
+        if(!packFolded&&folded&&own)packFolded=int(i);
+    }
+    return packExact?packExact:firstExact?firstExact:packFolded?packFolded:firstFolded;
+}
+inline void Vitaleon::selectPresetTables(bool own,const std::string& sourceLabel){
+    std::array<int,3> matches{{0,0,0}};
+    if(own){
+        // A label is "Pack/..." for a loose preset and "Bank / entry" for a bank preset;
+        // the text up to the first slash is the same prefix a table of that pack carries.
+        std::string pack;
+        const size_t slash=sourceLabel.find('/');
+        if(slash!=std::string::npos)pack=sourceLabel.substr(0,slash+1);
+        const auto state=savedAssets_.find("wavetables");
+        if(state!=savedAssets_.end()&&state->is_array())
+            for(size_t o=0;o<state->size()&&o<3;++o)matches[o]=presetTableEntry(state->at(o),pack);
+    }
+    // The list shows one cursor for all oscillators: the picker's target oscillator wins,
+    // otherwise the first oscillator whose table has a file.
+    const int target=tableViewTarget_>=0?mpc::clamp(getInt(tableViewTarget_),0,2):0;
+    int cursor=matches[size_t(target)];
+    if(!cursor)for(int o=0;o<3;++o)if(matches[size_t(o)]){cursor=matches[size_t(o)];break;}
+    for(int o=0;o<3;++o){publishList(tableSelect_[o],float(matches[size_t(o)]));lastTable_[o]=matches[size_t(o)];}
+    showTableCursor(cursor);
+    publishTables();
+}
 inline void Vitaleon::tableReload(){
     // Content may have gained files: a loose table, a new subfolder, or the Wavetables
     // folder of a preset pack. Tables inside a bank are read again too, because a bank

@@ -79,7 +79,7 @@ public:
         auto mark=[&](int i){auto now=Clock::now();times[i]=std::chrono::duration<double,std::milli>(now-t).count();t=now;};
         loadPreset(data);mark(0);syncFullControls(true,true);mark(1);connectRoutes();mark(2);engine_->checkOversampling();mark(3);warmGraph();mark(4);refreshProxies();mark(5);return times;
     }
-    void testImport(const nlohmann::json& data){std::lock_guard<std::mutex> life(lifecycleMutex_);std::lock_guard<std::mutex> state(stateMutex_);fxWaitIdle();loadPreset(data);syncFullControls(true,true);connectRoutes();engine_->checkOversampling();warmGraph();refreshProxies();}
+    void testImport(const nlohmann::json& data,const std::string& sourceLabel={}){std::lock_guard<std::mutex> life(lifecycleMutex_);std::lock_guard<std::mutex> state(stateMutex_);fxWaitIdle();loadPreset(data,sourceLabel);syncFullControls(true,true);connectRoutes();engine_->checkOversampling();warmGraph();refreshProxies();}
     const nlohmann::json& testAssets()const{return savedAssets_;}
     // 0.3.54: the exported preset, so a check can load it back and compare the sound.
     nlohmann::json testBuildVitalPreset(){std::lock_guard<std::mutex> lock(stateMutex_);return buildVitalPreset(loadedName_);}
@@ -354,6 +354,8 @@ private:
     bool isFavourite(const std::string& label)const;
     void setFavourite(const std::string& label,bool wanted);
     void tableReload();
+    int presetTableEntry(const Json& table,const std::string& pack);
+    void selectPresetTables(bool own,const std::string& sourceLabel);
     bool tableChanged(int index,float plain);
     bool formatTable(int index,std::string& out);
     int tableCount();
@@ -756,7 +758,7 @@ private:
     static std::string textPart(const std::string& text,int part);
     void publishLoadedName();
     void loadSelections();
-    void loadPreset(const Json& preset);
+    void loadPreset(const Json& preset,const std::string& sourceLabel={});
     static std::string cleanMacroName(const std::string& raw,int index);
     void applyMacroNames();
     void restoreAssets(const Json& state,bool tables=true,bool samples=true);

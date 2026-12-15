@@ -360,7 +360,7 @@ inline void Vitaleon::applyMacroNames(){
     }
     slotNamesDirty_.store(true,std::memory_order_relaxed);
 }
-inline void Vitaleon::loadPreset(const Json& preset){
+inline void Vitaleon::loadPreset(const Json& preset,const std::string& sourceLabel){
     using namespace vitaleon_assets;
     tree(preset);
     require(preset.is_object()&&preset.count("settings")&&preset["settings"].is_object(),"Not a Vital preset");
@@ -470,10 +470,11 @@ inline void Vitaleon::loadPreset(const Json& preset){
     }
     if(macroNamesSet_)savedAssets_["macro_names"]=Json(macroNames_);else savedAssets_.erase("macro_names");
     applyMacroNames();
-    // A preset brings its own tables, sample and LFO shapes. The file selectors go
-    // back to "Built-in / current" so they never name a file that is no longer loaded
+    // A preset brings its own tables, sample and LFO shapes. A table selector names the
+    // list file the preset's table came from, found by the wavetable's name; a preset
+    // without its own tables plays the built-in waves, so it selects the built-in entry
     // (seen on the Live II: table 14 chosen, factory sound loaded, selector still said 14).
-    for(int o=0;o<3;++o){publishList(tableSelect_[o],0);lastTable_[o]=0;}
+    selectPresetTables(s.count("wavetables")!=0,sourceLabel);
     publishList(sampleSelect_,0);lastSample_=0;publishList(lfoShapeSelect_,0);lastShape_=0;
 }
 inline void Vitaleon::loadSelections(){

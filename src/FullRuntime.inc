@@ -326,12 +326,12 @@ inline void Vitaleon::serviceChanges(bool rebuild){
     const bool requestLibraryFocus=requestedPreset>=0&&libraryFocusRequested_.exchange(false,std::memory_order_relaxed);
     bool loaded=false;
     if(externalPresetPending_){
-        externalPresetPending_=false;setLoadStatus(1);loadPreset(readAsset(pendingAsset_));selectedAsset_=pendingAsset_;loadedName_=pendingAsset_.name;savedAssets_["preset_name"]=loadedName_;loaded=true;
+        externalPresetPending_=false;setLoadStatus(1);loadPreset(readAsset(pendingAsset_),pendingAsset_.label);selectedAsset_=pendingAsset_;loadedName_=pendingAsset_.name;savedAssets_["preset_name"]=loadedName_;loaded=true;
     }
     if(requestedPreset>=0){
         if(requestedPreset==0){loadMessage_="Select a preset in the list first.";setLoadStatus(2);return;}
         setLoadStatus(1);
-        loadPreset(readAsset(assets_[0].at(requestedPreset)));
+        loadPreset(readAsset(assets_[0].at(requestedPreset)),assets_[0][requestedPreset].label);
         lastPreset_=requestedPreset;loadedName_=assets_[0][requestedPreset].name;
         selectedAsset_=assets_[0][requestedPreset];
         savedAssets_["preset_name"]=loadedName_;loaded=true;

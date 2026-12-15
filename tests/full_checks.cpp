@@ -1569,6 +1569,42 @@ int main(int argc,char** argv){
     std::filesystem::remove_all(pack.parent_path());
     native->set(id("table_command_3"),1);waitNative();
     check(native->getInt(table)==0&&native->testTableCursor()==0&&native->getInt(id("table_view_page"))==0,"BUILT-IN returns to the built-in table");
+    // A loaded preset selects the table file it uses (user request): the preset names its
+    // wavetable and the list entry with that file name is chosen. The name is matched
+    // without case; a preset table with no file keeps the built-in entry selected.
+    {
+      const auto packTables=std::filesystem::path(argv[3])/"Content/Presets/Test Pack/Wavetables";
+      std::filesystem::create_directories(packTables);
+      const nlohmann::json exported=synth->testBuildVitalPreset();
+      nlohmann::json state=exported["settings"]["wavetables"][0];state["name"]="Preset Table";
+      std::ofstream(packTables/"Preset Table.vitaltable")<<state.dump();
+      synth->set(id("table_command_2"),1);
+      check(synth->testTableCount()==3&&synth->displayText(id("table_row_1_name"))=="Preset Table","RELOAD lists a .vitaltable beside a pack's presets");
+      nlohmann::json preset=exported;preset["settings"]["wavetables"][0]=state;preset["preset_name"]="Table Preset";
+      preset["settings"]["wavetables"][1]["name"]="Init";preset["settings"]["wavetables"][2]["name"]="Init";
+      synth->testImport(preset);
+      check(synth->getInt(id("table_1"))==1&&synth->getInt(id("table_2"))==0&&synth->getInt(id("table_3"))==0,"a loaded preset selects its table in the list and leaves the other oscillators on the built-in entry");
+      check(synth->displayText(id("display_table_name_1"))=="Preset Table"&&synth->displayText(id("table_row_1_name"))=="Preset Table","the selected entry names the preset's table");
+      check(synth->testTableCursor()==1&&synth->displayText(id("table_row_1_state"))==">"&&synth->displayText(id("table_row_0_state")).empty(),"the table list marks the preset's table as the cursor row");
+      preset["settings"]["wavetables"][0]["name"]="preset table";synth->testImport(preset);
+      check(synth->getInt(id("table_1"))==1&&synth->testTableCursor()==1,"the table file is also found when upper and lower case differ");
+      // Two packs can carry a table with the same name: the preset's own pack wins.
+      const auto otherPack=std::filesystem::path(argv[3])/"Content/Presets/Aaa Pack/Wavetables";
+      std::filesystem::create_directories(otherPack);
+      std::ofstream(otherPack/"Preset Table.vitaltable")<<state.dump();
+      synth->set(id("table_command_2"),1);
+      check(synth->testTableCount()==4&&synth->displayText(id("table_row_1_folder"))=="Aaa Pack","RELOAD lists a same-named table of another pack first");
+      preset["settings"]["wavetables"][0]["name"]="Preset Table";synth->testImport(preset,"Test Pack/Presets/Table Preset.vital");
+      check(synth->getInt(id("table_1"))==2&&synth->testTableCursor()==2&&synth->displayText(id("display_table_name_1"))=="Preset Table","the preset's own pack wins over a same-named table of another pack");
+      std::filesystem::remove_all(otherPack.parent_path());synth->set(id("table_command_2"),1);
+      // A preset without its own tables plays the built-in waves. The default table keeps
+      // the last table's name, so the match must not run for such a preset.
+      synth->testImport(nlohmann::json{{"synth_version","1.0.6"},{"settings",{{"filter_1_cutoff",60}}}});
+      check(synth->getInt(id("table_1"))==0&&synth->testTableCursor()==0&&synth->displayText(id("table_row_0_state"))==">"&&synth->displayText(id("display_table_name_1"))=="Built-in / current","a preset without its own tables clears the table selection");
+      preset["settings"]["wavetables"][0]["name"]="No Such Table";synth->testImport(preset);
+      check(synth->getInt(id("table_1"))==0&&synth->testTableCursor()==0&&synth->displayText(id("display_table_name_1"))=="Built-in / current","a preset table with no file leaves the built-in entry selected");
+      std::filesystem::remove_all(packTables.parent_path());synth->set(id("table_command_2"),1);
+    }
   }
   // 0.3.44 sample picker: the SAMPLE page's file fader became the same list. The
   // fixture ships ten loose samples and one in a pack's own Samples folder, so the list
