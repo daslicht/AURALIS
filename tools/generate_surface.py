@@ -146,6 +146,13 @@ SMALL_W=129 if FORCE else 115
 TOGGLE_W,TOGGLE_H=(168,88) if FORCE else (136,72)
 # 0.3.34: the oscillator's on/off switch in the header band is a smaller pill.
 SWITCH_W,SWITCH_H=120,52
+# 0.0.43 (user request): on the Force the oscillator on/off switch sits left in
+# the header band and the waveform started under it. The waveform and its wave
+# frame knob move right into the free space between the switch and the table
+# list, centred in that band, so the switch no longer covers the waveform. The
+# MPC keeps the left column.
+OSC_GRAPH_X=224 if FORCE else 24
+WAVE_FRAME_X=OSC_GRAPH_X+384+16
 SEG_W,SEG_H=(186,56) if FORCE else (148,52)
 SEG_DX,SEG_DY=(194,62) if FORCE else (152,58)
 SLOT_FONT=26 if FORCE else 22
@@ -1276,10 +1283,10 @@ def cell_position(chart,section,slot,cols=3):
         assert slot<3,(chart,slot)
         return col_x(slot),ROW2 if FORCE else 364
     if isinstance(chart,int) and section==0:
-        # The wave frame knob sits directly beside the waveform (the graph ends at
-        # x = 408), so the sound section reads wave, frame, level from left to right.
-        # Its slot number stays 0: only the place on screen moves, not the Q-Link.
-        if slot==0:return 424,166
+        # The wave frame knob sits directly beside the waveform, so the sound
+        # section reads wave, frame, level from left to right. Its slot number
+        # stays 0: only the place on screen moves, not the Q-Link.
+        if slot==0:return WAVE_FRAME_X,166
         return 24+(slot-1)*(SMALL_W+8),ROW2 if FORCE else 372
     if cols==2:
         # 0.3.50 (user request): a band section holds one threshold/ratio pair per curve
@@ -1408,7 +1415,7 @@ for i,view in enumerate(VIEWS):
             # the space between the version line and that row instead of hugging
             # the top and leaving a hole under it.
             graph_y=166 if FORCE else 140
-            graph=[];wave_bars(graph,chart,24,graph_y,384,216)
+            graph=[];wave_bars(graph,chart,OSC_GRAPH_X,graph_y,384,216)
             for e in graph:
                 b=dict(e)['bounds'];x,y,w,h=map(int,dict(b)['bounds'].split())
                 b[:]=[(k,f'{x} {y-64} {w} {h}' if k=='bounds' else v) for k,v in b]
@@ -1420,7 +1427,7 @@ for i,view in enumerate(VIEWS):
             children.insert(0,g.entry('Oscillator graph',graph_key,{'version':1,'handleName':'Data'},'0 64 1280 500','Children','Hide','Always',[('Data',handle('UI Section'))],invalidating=sec_show(0)))
             children.append(conditional(ent('Phase dot','Image',
                 {'version':2,'imageType':'FilmStrip','colour':'0','image':phase_dot_image(384,16),'numFrames':PHASE_LINE_FRAMES,'handleName':handle(f'osc_{chart+1}_phase'),'animated':False},
-                (24,graph_y+216-16,384,16)),sec_show(0)))
+                (OSC_GRAPH_X,graph_y+216-16,384,16)),sec_show(0)))
         elif chart in ['lfo','curve']:
             curve_w=(SCREEN_RIGHT-24)//GRAPH['kCurveColumns']*GRAPH['kCurveColumns'] if FORCE else full(960)//GRAPH['kCurveColumns']*GRAPH['kCurveColumns']
             curve_x=SCREEN_RIGHT-curve_w if FORCE else 24
