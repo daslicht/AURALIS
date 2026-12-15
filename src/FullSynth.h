@@ -152,6 +152,15 @@ public:
     // Engine checks start from the Init state instead of the first installed sound.
     void testNoStartSound(){startSound_.store(false);}
     bool testEngineSwitch(const std::string& key)const{for(const auto& b:bindings_)if(b.key==key)return b.value->value()!=0;return false;}
+    // The constructor's updateNavigation() runs refreshProxies() before createControls()
+    // has created the FX handles. Put them back into that state and refresh once.
+    void testRefreshBeforeFxHandles(){
+        const auto names=effectNames_,enabled=effectEnabled_;const int position=effectPosition_;
+        effectNames_.fill(-1);effectEnabled_.fill(-1);effectPosition_=-1;
+        refreshProxies();
+        effectNames_=names;effectEnabled_=enabled;effectPosition_=position;}
+    // How often publish() was called with an index that does not exist; stays 0.
+    int testInvalidPublishes()const{return invalidPublishes_;}
 #endif
 private:
     using Json=nlohmann::json;
@@ -708,6 +717,9 @@ private:
     std::array<int,9> effectNames_{{-1,-1,-1,-1,-1,-1,-1,-1,-1}};
     std::array<int,9> effectSwitches_{{-1,-1,-1,-1,-1,-1,-1,-1,-1}};
     std::array<int,9> effectEnabled_{{-1,-1,-1,-1,-1,-1,-1,-1,-1}};
+#ifdef VITALEON_TEST
+    int invalidPublishes_=0;
+#endif
     int filterInput1_=-1,filterInput2_=-1;
     std::array<int,16> rpnMsb_{},rpnLsb_{};
     std::array<float,16> memberBendRange_{};
@@ -793,7 +805,14 @@ private:
     void requestService(bool rebuild=true){if(ready_){if(rebuild)graphRebuild_.store(true);requested_.fetch_add(1,std::memory_order_release);}}
     int addProxyBank(const std::string& title,const std::string& prefix,int count,const std::vector<std::string>& suffixes);
     int addReadout(const std::string& id);
-    void publish(int index,float plain){publishNormalised(index,param(index).toNormalised(plain));}
+    void publish(int index,float plain){
+        // An unset handle is -1; param(-1) is undefined and crashed on ARM.
+        if(index<0||index>=numParams()){
+#ifdef VITALEON_TEST
+            ++invalidPublishes_;
+#endif
+            return;}
+        publishNormalised(index,param(index).toNormalised(plain));}
 };
 
 #include "FullControls.inc"

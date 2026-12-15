@@ -250,7 +250,16 @@ inline void Vitaleon::refreshProxies(){
     for(const auto& bank:banks_){int sel=mpc::clamp(getInt(bank.selector)-1,0,int(bank.targets.size())-1);
         for(size_t i=0;i<bank.proxies.size();++i)publishNormalised(bank.proxies[i],getNormalised(bank.targets[sel][i]));}
     if(advancedSelector_>=0)publishNormalised(advancedValue_,getNormalised(advancedTargets_[getInt(advancedSelector_)]));
-    if(effectSlot_>=0){int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);publish(effectType_,float(order[mpc::clamp(getInt(effectSlot_)-1,0,8)]));for(int i=0;i<9;++i){publish(effectNames_[size_t(i)],float(order[i]));if(effectSwitches_[size_t(order[i])]>=0)publishNormalised(effectEnabled_[size_t(i)],getNormalised(effectSwitches_[size_t(order[i])]));}}
+    // updateNavigation() calls this while the constructor is still in createNavigation(),
+    // before createControls() has created the FX name, position and enabled parameters:
+    // their handles are -1 there, and publish() read param(-1), which crashed on ARM.
+    // Skip every handle that does not exist yet.
+    if(effectSlot_>=0){int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);
+        if(effectType_>=0)publish(effectType_,float(order[mpc::clamp(getInt(effectSlot_)-1,0,8)]));
+        for(int i=0;i<9;++i){const int name=effectNames_[size_t(i)],enabled=effectEnabled_[size_t(i)];
+            if(name>=0)publish(name,float(order[i]));
+            const int sw=effectSwitches_[size_t(order[i])];
+            if(sw>=0&&enabled>=0)publishNormalised(enabled,getNormalised(sw));}}
     if(effectPosition_>=0)publish(effectPosition_,float(mpc::clamp(getInt(effectSlot_)-1,0,8)));
     refreshNavigation();
     refreshRouting();

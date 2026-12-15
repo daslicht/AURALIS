@@ -140,6 +140,12 @@ int main(int argc,char** argv){
  }
  // The engine checks start from the Init state; the start sound is checked through the VST entry point below.
  auto synth=std::make_unique<Vitaleon>();synth->testNoStartSound();synth->prepare(44100,512);
+ // updateNavigation() calls refreshProxies() during construction, before createControls()
+ // has created the FX name, position and enabled parameters (handles -1). Publishing to
+ // those read param(-1) and crashed on ARM; the refresh must skip missing handles.
+ check(synth->testInvalidPublishes()==0,"plugin start never publishes to a parameter that does not exist yet");
+ synth->testRefreshBeforeFxHandles();
+ check(synth->testInvalidPublishes()==0,"refreshProxies skips FX handles that are still unset");
  displayEffect.object=synth.get();synth->effect_=&displayEffect;synth->host_=displayHost;
  auto id=[&](const std::string& name){for(int i=0;i<synth->numParams();++i)if(synth->param(i).id==name)return i;throw std::runtime_error("Missing parameter "+name);};
  auto byName=[&](const std::string& name){for(int i=0;i<synth->numParams();++i)if(synth->param(i).name==name)return i;throw std::runtime_error("Missing parameter named "+name);};
