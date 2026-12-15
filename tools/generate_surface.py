@@ -147,12 +147,14 @@ TOGGLE_W,TOGGLE_H=(168,88) if FORCE else (136,72)
 # 0.3.34: the oscillator's on/off switch in the header band is a smaller pill.
 SWITCH_W,SWITCH_H=120,52
 # 0.0.43 (user request): on the Force the oscillator on/off switch sits left in
-# the header band and the waveform started under it. The waveform and its wave
-# frame knob move right into the free space between the switch and the table
-# list, centred in that band, so the switch no longer covers the waveform. The
-# MPC keeps the left column.
+# the header band and the waveform started under it. The waveform moves right
+# into the free space between the switch and the table list. 0.0.44 (user
+# request): the wave frame knob is centred in a compact cell directly above the
+# Random Phase knob, so both cells share one right edge. The MPC keeps its layout.
 OSC_GRAPH_X=224 if FORCE else 24
-WAVE_FRAME_X=OSC_GRAPH_X+384+16
+WAVE_FRAME_X=24+5*(SMALL_W+8) if FORCE else OSC_GRAPH_X+384+16
+# 0.0.44 (user request): leave more space above the oscillator on/off switch.
+OSC_SWITCH_Y=166 if FORCE else 76
 SEG_W,SEG_H=(186,56) if FORCE else (148,52)
 SEG_DX,SEG_DY=(194,62) if FORCE else (152,58)
 SLOT_FONT=26 if FORCE else 22
@@ -1460,10 +1462,11 @@ for i,view in enumerate(VIEWS):
                         (24,136 if FORCE else 76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Sample On]/'+handle(name))]),sec_show(0)))
                     continue
                 if isinstance(chart,int) and section==0 and name==f'osc_{chart+1}_on':
-                    # The full-width Force section strip owns the header band, so its
-                    # sound switch sits just below it. The MPC keeps the old position.
+                    # The full-width Force section strip owns the header band; the
+                    # sound switch sits lower to leave room above it. The MPC keeps
+                    # the old position.
                     children.append(conditional(ent('Oscillator on','osc-switch-'+color,{'version':1,'handleName':'Data'},
-                        (24,136 if FORCE else 76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Oscillator On]/'+handle(name))]),sec_show(0)))
+                        (24,OSC_SWITCH_Y,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Oscillator On]/'+handle(name))]),sec_show(0)))
                     continue
                 if view['group']==2 and section==0 and name in ['filter_1_on','filter_2_on']:
                     filter_name='Filter 1' if name=='filter_1_on' else 'Filter 2'
@@ -1473,8 +1476,10 @@ for i,view in enumerate(VIEWS):
                 x,y=cell_position(chart,section,slot,part.get('cols',3))
                 home_width=(((SCREEN_RIGHT-(24 if FORCE else 48)-36)//4) if slot<4 else SLOT_W) if chart=='home' else None
                 # 0.3.34: the wave frame cell shares its row with the table knob.
-                narrow=isinstance(chart,int) and section==0 and slot==0
-                small=isinstance(chart,int) and section==0 and slot>0
+                # 0.0.44: on the Force it uses the same compact centred cell as the
+                # SOUND knobs, so it lines up above Random Phase.
+                narrow=isinstance(chart,int) and section==0 and slot==0 and not FORCE
+                small=isinstance(chart,int) and section==0 and (slot>0 or (slot==0 and FORCE))
                 caption=pretty(name)
                 if view['group']==5:
                     for prefix in ['Compressor ','Chorus ','Delay ','Warp ','Eq ','Filter Fx ','Flanger ','Phaser ','Reverb ']:

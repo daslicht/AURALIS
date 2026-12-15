@@ -19515,7 +19515,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 72 120 52",
+                                    "bounds": "24 102 120 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -19526,7 +19526,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Wave Frame",
-                                    "type": "knob-osc-frame",
+                                    "type": "knob-osc-small",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -19555,7 +19555,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "624 102 238 156",
+                                    "bounds": "709 102 129 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -26777,7 +26777,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 72 120 52",
+                                    "bounds": "24 102 120 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -26788,7 +26788,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Wave Frame",
-                                    "type": "knob-osc-frame",
+                                    "type": "knob-osc-small",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -26817,7 +26817,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "624 102 238 156",
+                                    "bounds": "709 102 129 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -34039,7 +34039,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 72 120 52",
+                                    "bounds": "24 102 120 52",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
@@ -34050,7 +34050,7 @@
                                 "componentData": {
                                     "version": 1,
                                     "name": "Wave Frame",
-                                    "type": "knob-osc-frame",
+                                    "type": "knob-osc-small",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -34079,7 +34079,7 @@
                                     "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "624 102 238 156",
+                                    "bounds": "709 102 129 156",
                                     "additionalInvalidatingHandles": [
                                         "IndexedEnabling/0/8/Parameter 1957"
                                     ]
