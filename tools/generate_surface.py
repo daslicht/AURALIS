@@ -235,7 +235,7 @@ FAVOURITE_STEPS=int(re.search(r'kFavouriteSteps=(\d+)',(project/'src/FullSynth.h
 PHASE_LINE_FRAMES=128
 # 0.3.57: the Force decodes every filmstrip it shows; the first visit of the OSC
 # page stalled on the large strips. The menu faders and the small OSC knobs use
-# 64 frames instead of 127 (the same rotation steps, half the decoded bytes).
+# 64 frames instead of 127: half the decoded bytes, half the rotation resolution.
 FADER_FRAMES=64
 SMALL_KNOB_FRAMES=64
 def phase_dot_image(w,h):

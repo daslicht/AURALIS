@@ -55,7 +55,7 @@ public:
     void saveExtraState(std::vector<uint8_t>& out) override;
     void loadExtraState(const uint8_t* data,size_t size) override;
     void stateRestored(uint32_t count,bool extra) override;
-    void restoreParameter(int index,float normalized) override {publishNormalised(index,normalized);}
+    void restoreParameter(int index,float normalized) override {publishNormalised(index,normalized);syncList(index);}
     void beginStateTransaction(bool writing) override;
     void endStateTransaction(bool writing) override;
     void programSelected(int index) override;
@@ -302,9 +302,10 @@ private:
     int slotDisplayTarget(int group,int slot)const;
     // Run-time list selectors: the wheel's coarse fraction moves one entry (listStep).
     float listRaw_[6]{};int listIndex_[6]{};long long listMs_[6]{};float listTravel_[6]{};
-    float listExposed_[6]{};float listExposedPrev_[6]{};long long listNotifyMs_[6]{};
+    float listExposed_[6]{};float listExposedPrev_[6]{};long long listNotifyMs_[6]{};bool listEchoUsed_[6]{};
     void listStep(int index,float plain);
     void publishList(int index,float plain); // sets a selector and its list cache
+    void syncList(int index);                // resyncs the cache after a state restore
     int listSlot(int index) const; // the list cache slot of a selector, -1 if none
     // Table picker (0.3.35): the wheel moves a cursor, the entry loads at rest.
     // tools/generate_surface.py reads this number to lay out the same page.

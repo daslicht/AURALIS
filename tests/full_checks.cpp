@@ -193,6 +193,10 @@ int main(int argc,char** argv){
  check(!synth->getBool(id("osc_images")),"OSC IMAGES starts off for performance");
  synth->set(id("visuals"),1);synth->set(id("osc_images"),1);settle();
  float min=1,max=0;for(int b=0;b<700;++b){render();float p=synth->get(id("display_position_0"));min=std::min(min,p);max=std::max(max,p);}check(max-min>.1f,"wavetable display follows actual LFO modulation");std::cout<<"frame_display_min="<<min<<" max="<<max<<std::endl;
+ {auto liveSaved=[&](const char* needle){std::string text;for(int attempt=0;attempt<100;++attempt){std::vector<uint8_t> bytes;if(mpc::readFile(mpc::pluginFolder()+"/LiveGraphics.json",bytes))text.assign(bytes.begin(),bytes.end());if(text.find(needle)!=std::string::npos)return true;std::this_thread::sleep_for(std::chrono::milliseconds(2));}return false;};
+  check(liveSaved("\"osc_images\":true"),"OSC Images on is saved with Live Graphics");
+  synth->set(id("osc_images"),0);synth->set(id("visuals"),0);settle();
+  check(liveSaved("\"osc_images\":false"),"OSC Images off is saved too");}
  if(argc>2){nlohmann::json values=nlohmann::json::array();for(int i=0;i<synth->numParams();++i)values.push_back({{"id",synth->param(i).id},{"name",synth->testDeclaredName(i)},{"index",i},{"value",synth->getNormalised(i)},{"display",synth->displayText(i)}});std::ofstream file(argv[2]);file<<values.dump(2);}
  for(const char* fx:{"chorus_on","compressor_on","delay_on","distortion_on","eq_on","filter_fx_on","flanger_on","phaser_on","reverb_on"}){synth->set(synth->controlIndex(fx),1);for(int b=0;b<12;++b)render();synth->set(synth->controlIndex(fx),0);}
  check(finite,"all nine effects render finite audio");check(allocations==0,"no C++ allocations in callback (full graph, modulation, effects)");std::cout<<"callback_allocations="<<allocations<<std::endl;
@@ -608,6 +612,14 @@ int main(int argc,char** argv){
      check(synth->getInt(category)==2&&synth->displayText(category)=="BASS","a click past the file's list is the last category");
      pause();synth->setNormalised(category,0.9f);
      check(synth->getInt(category)==2,"a jump in the category stays absolute");
+     // A project restore writes the parameter without parameterChanged; the list
+     // cache must follow before the next detail-editor click and reverse click.
+     synth->restoreParameter(category,1.0f/9.0f);
+     check(synth->getInt(category)==1&&synth->displayText(category)=="PAD","a project restore moves the category");
+     pause();synth->setNormalised(category,1.0f/9.0f+0.01f);
+     check(synth->getInt(category)==2&&synth->displayText(category)=="BASS","an overlay click after restore moves one category");
+     pause();synth->setNormalised(category,2.0f/9.0f-0.01f);
+     check(synth->getInt(category)==1&&synth->displayText(category)=="PAD","a reverse click after restore moves back once");
      synth->set(category,1);settle();
     }
     synth->testSeedRandom(31);

@@ -311,7 +311,16 @@ inline void Vitaleon::publishList(int index,float plain){
     const int slot=listSlot(index);
     if(slot<0)return;
     listIndex_[slot]=int(std::lround(plain));listRaw_[slot]=getNormalised(index);listMs_[slot]=0;listTravel_[slot]=0;
-    listExposed_[slot]=getNormalised(index);listExposedPrev_[slot]=listExposed_[slot];listNotifyMs_[slot]=0;
+    listExposed_[slot]=getNormalised(index);listExposedPrev_[slot]=listExposed_[slot];listNotifyMs_[slot]=0;listEchoUsed_[slot]=false;
+}
+inline void Vitaleon::syncList(int index){
+    const int slot=listSlot(index);if(slot<0)return;
+    const int last=std::max(0,int(param(index).max));if(last==0)return;
+    const float raw=getNormalised(index),step=1.0f/float(last);
+    const int entry=mpc::clamp(int(std::lround(param(index).toPlain(raw))),0,last);
+    listIndex_[slot]=entry;listRaw_[slot]=raw;listMs_[slot]=0;listTravel_[slot]=0;
+    listExposed_[slot]=float(entry)*step;listExposedPrev_[slot]=listExposed_[slot];
+    listNotifyMs_[slot]=0;listEchoUsed_[slot]=false;
 }
 inline void Vitaleon::listStep(int index,float plain){
     // The file selectors' lists are filled at run time, so the host turns them as
@@ -327,10 +336,13 @@ inline void Vitaleon::listStep(int index,float plain){
     const float exposed=listExposed_[slot];
     // The host repeats a click or echoes the value the plugin published: keep it.
     if(std::fabs(raw-exposed)<step*.01f){publishNormalised(index,exposed);listRaw_[slot]=raw;listTravel_[slot]=0;return;}
+    // The same raw value reported again, while the plugin already shows a snapped
+    // entry, is not a new turn; a zero delta must never step backwards.
+    if(std::fabs(raw-listRaw_[slot])<0.0005f){publishNormalised(index,exposed);listTravel_[slot]=0;return;}
     // The detail editor can echo the value from before the last step right after
-    // our announce. Ignore that echo; it used to step the list back again.
-    if(listNotifyMs_[slot]&&now-listNotifyMs_[slot]<150&&std::fabs(raw-listExposedPrev_[slot])<step*.01f){
-        publishNormalised(index,exposed);listRaw_[slot]=raw;listTravel_[slot]=0;return;
+    // our announce. Ignore that one echo; it used to step the list back again.
+    if(listNotifyMs_[slot]&&!listEchoUsed_[slot]&&now-listNotifyMs_[slot]<60&&std::fabs(raw-listExposedPrev_[slot])<step*.01f){
+        listEchoUsed_[slot]=true;publishNormalised(index,exposed);listRaw_[slot]=raw;listTravel_[slot]=0;return;
     }
     // A wheel click arrives alone; a drag or a swipe reports a stream of changes.
     const bool click=now-listMs_[slot]>=25;
@@ -347,7 +359,7 @@ inline void Vitaleon::listStep(int index,float plain){
         // An exact entry (host honours the integer steps, project restore, a jump).
         next=int(std::lround(plain));listTravel_[slot]=0;
     }else if(click&&(std::fabs(delta)>=step*.5f||std::fabs(delta)>0.04f)){next=int(std::lround(plain));listTravel_[slot]=0;} // jump (preset, list change)
-    else if(click){next+=(delta>0?1:-1);listTravel_[slot]=0;}                                    // one click, one entry
+    else if(click){if(std::fabs(delta)>step*.005f)next+=(delta>0?1:-1);listTravel_[slot]=0;}   // one click, one entry
     else{
         // Follow the travel instead of stepping once per report: a drag moves the list
         // with the finger and never one entry per touch event. Reading the direction
@@ -364,7 +376,7 @@ inline void Vitaleon::listStep(int index,float plain){
     publishNormalised(index,published);
     // The host draws the value it was told last. Only announce a correction: an
     // exact write already shows the entry, and an echo announce can bounce the overlay.
-    if(moved&&std::fabs(raw-published)>step*.01f){listNotifyMs_[slot]=now;notifyHostParameterChanged(index);}
+    if(moved&&std::fabs(raw-published)>step*.01f){listNotifyMs_[slot]=now;listEchoUsed_[slot]=false;notifyHostParameterChanged(index);}
 }
 inline void Vitaleon::parameterChanged(int index,float plain){
     if(!ready_)return;
