@@ -12492,9 +12492,9 @@
   "value": 0.0
  },
  {
-  "display": "On",
+  "display": "Off",
   "index": 2082,
   "name": "OSC Images",
-  "value": 1.0
+  "value": 0.0
  }
 ]

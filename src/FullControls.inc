@@ -207,7 +207,8 @@ inline void Vitaleon::createControls(){
     // 0.3.57 (user request): the OSC page images can be switched off on the
     // APPEARANCE page, next to LIVE GRAPHICS. Off hides the waveform strip and
     // phase dot before the host decodes them, and skips their readout updates.
-    {auto p=mpc::boolParam("osc_images","OSC Images",true);p.automatable=false;oscImages_=addParam(p);}
+    // Off is the default: performance before eye candy on the Force.
+    {auto p=mpc::boolParam("osc_images","OSC Images",false);p.automatable=false;oscImages_=addParam(p);}
     loadLiveGraphics();applyLiveGraphics();
 }
 

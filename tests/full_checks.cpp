@@ -190,7 +190,8 @@ int main(int argc,char** argv){
  // 0.0.16 (user request): LIVE GRAPHICS starts off, so a check of the live displays
  // has to switch them on the way the user would.
  check(!synth->getBool(id("visuals")),"LIVE GRAPHICS starts off and leaves the displays to the switch");
- synth->set(id("visuals"),1);settle();
+ check(!synth->getBool(id("osc_images")),"OSC IMAGES starts off for performance");
+ synth->set(id("visuals"),1);synth->set(id("osc_images"),1);settle();
  float min=1,max=0;for(int b=0;b<700;++b){render();float p=synth->get(id("display_position_0"));min=std::min(min,p);max=std::max(max,p);}check(max-min>.1f,"wavetable display follows actual LFO modulation");std::cout<<"frame_display_min="<<min<<" max="<<max<<std::endl;
  if(argc>2){nlohmann::json values=nlohmann::json::array();for(int i=0;i<synth->numParams();++i)values.push_back({{"id",synth->param(i).id},{"name",synth->testDeclaredName(i)},{"index",i},{"value",synth->getNormalised(i)},{"display",synth->displayText(i)}});std::ofstream file(argv[2]);file<<values.dump(2);}
  for(const char* fx:{"chorus_on","compressor_on","delay_on","distortion_on","eq_on","filter_fx_on","flanger_on","phaser_on","reverb_on"}){synth->set(synth->controlIndex(fx),1);for(int b=0;b<12;++b)render();synth->set(synth->controlIndex(fx),0);}
@@ -1732,7 +1733,7 @@ int main(int argc,char** argv){
   // Live graphs (0.3.18): a changed picture asks the host for ONE display update;
   // readouts are never sent as single parameter notifications (they delayed the
   // MPC's audio callback), and a picture that does not change asks for nothing.
-  {native->set(id("visuals"),1);native->set(id("ui_page"),3);waitNative();for(int i=0;i<120;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}
+  {native->set(id("visuals"),1);native->set(id("osc_images"),1);native->set(id("ui_page"),3);waitNative();for(int i=0;i<120;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}
    unsigned single=displayAnnouncements.load(),shown=displayUpdates.load();int frame=native->controlIndex("osc_1_wave_frame");native->set(frame,native->get(frame)<100?170.0f:20.0f);
    for(int i=0;i<2000&&displayUpdates.load()==shown;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}
    check(displayUpdates.load()>shown,"a changed oscillator graph asks the host for a display update");

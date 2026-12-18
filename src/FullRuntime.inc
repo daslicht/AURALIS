@@ -163,6 +163,9 @@ inline void Vitaleon::notifyVisuals(){
 #endif
 #ifndef VITALEON_FORCE
     if(uiPage_<0||!waveVisualsEnabled())return;
+#else
+    // With both switches off no graph is on screen: no heartbeat redraws either.
+    if(!oscImagesEnabled()&&!visualsEnabled())return;
 #endif
     auto now=std::chrono::steady_clock::now();
 #ifdef VITALEON_FORCE
@@ -524,6 +527,8 @@ inline void Vitaleon::handleFullMidi(const mpc::MidiEvent& e){
 inline void Vitaleon::updateDisplays(int frames){
     const bool waveOnly=!visualsEnabled();
 #ifdef VITALEON_FORCE
+    // No OSC images and no live graphs: nothing on screen reads these readouts.
+    if(!oscImagesEnabled()&&!visualsEnabled())return;
     displayCountdown_-=frames;if(displayCountdown_>0)return;
 #else
     displayCountdown_-=frames;if(displayCountdown_>0||!waveVisualsEnabled())return;
