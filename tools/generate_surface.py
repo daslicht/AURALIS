@@ -5,10 +5,14 @@ from PIL import Image,ImageDraw,ImageFont
 root=Path(__file__).resolve().parent; project=root.parent; sdk=project.parents[1]
 sys.path.insert(0,str(sdk/'tools'));import gen_ui as g
 g.FONT_NAME='Roboto'
+# (user request): the smallest text grows by 2 pt, from 15 to 17 px. Every LABEL
+# font height is clamped to this floor so no caption drops below the new minimum.
+MIN_FONT=17
 # Live II hardware drops unbound Text labels, while bound Name labels render.
 # Use the proven WithName path for every fixed caption, including nested modes.
 sdk_label_data=g.label_data
 def native_label_data(label_type,colour,height=30.0,justification='left',text=None):
+    height=max(height,MIN_FONT)
     result=sdk_label_data('Name' if label_type=='Text' else label_type,colour,height,justification)
     if label_type=='Text':
         assert text is not None and ']' not in text
