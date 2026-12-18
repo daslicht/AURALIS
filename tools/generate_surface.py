@@ -629,6 +629,10 @@ write_header()
 # (user request): the Force draws the small knob captions far smaller than their skin
 # height suggests, so they take SLOT_FONT there and the MPC keeps a 20 px minimum.
 SMALL_FONT=SLOT_FONT if FORCE else 20
+# (user request): more space between the small knob caption above and the knob below;
+# the readout moves down with the knob and keeps a readable box below the cell.
+SMALL_TOP=26
+SMALL_VALUE_H=24 if FORCE else 26
 def small_value_data(color):
     # The readout shows the sound parameter, not the Q-Link slot: the slot's display
     # text is the raw 0..1 float ('0.50' in the centre), the target prints '0%', '0'.
@@ -641,10 +645,10 @@ def small_cell(role,color='osc'):
     bipolar=role=='bipolar'
     return g.obj(('key','knob-osc-small' if not bipolar else 'knob-osc-small-bipolar'),
         ('value',g.component_definition(g.control_actions('bipolar overlay' if bipolar else 'value overlay'),[
-        g.entry('focus','Focus',g.focus_data(COLORS[color]),f'{(SMALL_W-KNOB)//2} 18 {KNOB} {KNOB}','No','Show','WhenFocussed'),
+        g.entry('focus','Focus',g.focus_data(COLORS[color]),f'{(SMALL_W-KNOB)//2} {SMALL_TOP} {KNOB} {KNOB}','No','Show','WhenFocussed'),
         ent('name','Label',g.label_data('Name',TEXT,SMALL_FONT,'horizontallyCentred verticallyCentred'),(0,0,SMALL_W,20)),
-        ent('knob','Knob',g.knob_filmstrip_data(f'large-{color}-{"bipolar" if bipolar else "knob"}{DEF_SUFFIX}.png',127,'Vertical'),((SMALL_W-KNOB)//2,18,KNOB,KNOB)),
-        ent('value','Label',small_value_data(color),(0,18+KNOB,SMALL_W,SLOT_H-18-KNOB)),
+        ent('knob','Knob',g.knob_filmstrip_data(f'large-{color}-{"bipolar" if bipolar else "knob"}{DEF_SUFFIX}.png',127,'Vertical'),((SMALL_W-KNOB)//2,SMALL_TOP,KNOB,KNOB)),
+        ent('value','Label',small_value_data(color),(0,SMALL_TOP+KNOB,SMALL_W,SMALL_VALUE_H)),
     ],'00000000')))
 for role in ['knob','bipolar']:definitions.append(small_cell(role))
 definitions.append(g.obj(('key','knob-osc-frame'),('value',g.component_definition(g.control_actions('value overlay'),[
