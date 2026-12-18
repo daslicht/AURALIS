@@ -9130,6 +9130,40 @@
                 "version": 2,
                 "componentData": {
                   "version": 1,
+                  "name": "Loaded heart",
+                  "type": "Image",
+                  "data": {
+                    "version": 2,
+                    "imageType": "FilmStrip",
+                    "colour": "0",
+                    "image": "gold-fav-heart-26x22-frames-f.png",
+                    "numFrames": 2,
+                    "handleName": "BoundhandleName",
+                    "animated": false
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": [
+                    {
+                      "key": "BoundhandleName",
+                      "value": "Parameter 1982"
+                    }
+                  ]
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "24 8 26 22"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
                   "name": "Import status",
                   "type": "Label",
                   "data": {

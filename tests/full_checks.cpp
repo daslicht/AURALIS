@@ -980,10 +980,11 @@ int main(int argc,char** argv){
   auto checkSurface=[&](const nlohmann::json& document,const std::string& name){
    // Each page is one local component definition, so a page is found by a component
    // only it carries: the theme status line names APPEARANCE, the dice names LIBRARY.
-   const nlohmann::json* appearance=nullptr;const nlohmann::json* library=nullptr;
+   const nlohmann::json* appearance=nullptr;const nlohmann::json* library=nullptr;const nlohmann::json* home=nullptr;
    for(const auto& page:document["pageData"]["componentDefinitions"]["localComponentDefinitions"]){
     if(skinHasComponent(page,"Theme status"))appearance=&page;
     if(skinHasComponent(page,"Random preset"))library=&page;
+    if(skinHasComponent(page,"Macro 1")&&skinHasComponent(page,"Master"))home=&page;
    }
    // The parameter a component writes: the component names its handle in its own data
    // (a button 'BoundhandleName', a value label 'Data'), and the entry's remap turns that
@@ -1051,6 +1052,8 @@ int main(int argc,char** argv){
    // path and the loaded preset, and the browser's own messages are no longer drawn.
    const std::string bottom=name+": the LIBRARY bottom line shows the place and the loaded preset";
    check(library!=nullptr&&!skinHasComponent(*library,"Directory")&&handleOf(*library,"Library path")=="Parameter "+std::to_string(id("storage_path_0"))&&handleOf(*library,"Loaded preset")=="Parameter "+std::to_string(id("library_loaded_0"))&&handleOf(*library,"Loaded preset 2")=="Parameter "+std::to_string(id("library_loaded_1")),bottom.c_str());
+   const std::string homeHeart=name+": HOME also shows whether the loaded preset is a favourite";
+   check(home!=nullptr&&handleOf(*home,"Loaded heart")=="Parameter "+std::to_string(id("library_loaded_favourite")),homeHeart.c_str());
    const std::string quiet=name+": the browser messages have no label on LIBRARY";
    check(library!=nullptr&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_0")))&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_1")))&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_2")))&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_3"))),quiet.c_str());
    const std::string glyphs=name+": the four LIBRARY icons draw icon assets";

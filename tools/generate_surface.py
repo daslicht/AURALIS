@@ -863,6 +863,9 @@ def heart_frames(w,h,blank=False):
         image.paste(tile,(0,frame*h))
     image.save(skin/name)
     return name
+def loaded_heart(x,y):
+    # The loaded preset's favourite state: same heart language as the LIBRARY rows.
+    return ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(x,y,26,22))
 def heart_button(text,x,y,w,h,param,state,focus=True):
     # The image below carries the look, the transparent button on top takes the tap as a
     # one-shot command that the plugin immediately returns to 0. Its on image is the filled
@@ -1190,7 +1193,7 @@ def add_library(c):
     # nothing else -- the browser's own messages ("Choose a drive", page counts) are no longer
     # drawn. The path is the same readout the header line used, so the favourites view still
     # reads its count there. The heart says whether the LOADED preset carries a heart.
-    c.append(ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(24,status_y+2,26,22)))
+    c.append(loaded_heart(24,status_y+2))
     c.append(label('Library path',(58,status_y,full(300),26),MUTED,18,value='storage_path_0'))
     c.append(label('Loaded preset',(58+full(308),status_y,full(300),26),COLORS['env'],20,value='library_loaded_0'))
     loaded_two_x=58+full(616)
@@ -1420,6 +1423,9 @@ for i,view in enumerate(VIEWS):
         if not full_tab_strip and view['group'] in [3,4] and not force_env_page:
             children.append(label('Selected module',(190,110,130,24),MUTED,20,value='Env Select' if view['group']==3 else 'LFO Select'))
         if chart=='home':
+            # The loaded preset's heart is also on the HOME tab, so the user sees
+            # whether the sounding preset is a favourite without opening LIBRARY.
+            children.append(loaded_heart(24,72))
             for part in range(4):children.append(label('Import status',(24+part*244,134,236,26),COLORS['mod'],18,value=f'display_load_text_{part}'))
         for section,(title_text,button_x,button_w) in enumerate(section_buttons):
             # The Force's native tab bar writes no page, so the section button itself
