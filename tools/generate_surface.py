@@ -233,6 +233,11 @@ FAVOURITE_STEPS=int(re.search(r'kFavouriteSteps=(\d+)',(project/'src/FullSynth.h
 # A plain Image cannot move with a value, and a second control beside the graph
 # would only repeat the PHASE tab's knob; the line shows where the cycle starts.
 PHASE_LINE_FRAMES=128
+# 0.3.57: the Force decodes every filmstrip it shows; the first visit of the OSC
+# page stalled on the large strips. The menu faders and the small OSC knobs use
+# 64 frames instead of 127 (the same rotation steps, half the decoded bytes).
+FADER_FRAMES=64
+SMALL_KNOB_FRAMES=64
 def phase_dot_image(w,h):
     # 0.3.34 (user request): the phase marker is a dot in a thin band at the bottom of
     # the waveform instead of a 216 px tall line in every frame. 128 frames of 384x16
@@ -317,7 +322,7 @@ for color,accent in COLORS.items():
             if role=='bipolar':actions=g.control_actions('bipolar overlay')
         elif role=='fader':
             children.extend([ent('value','Label',g.label_data('Value',accent,SLOT_FONT),(0,24,SLOT_W,40)),
-                ent('fader','Knob',g.knob_filmstrip_data(f'compact-{color}-fader{DEF_SUFFIX}.png',127,'Horizontal'),(6,78,FADER_W,FADER_H))])
+                ent('fader','Knob',g.knob_filmstrip_data(f'compact-{color}-fader{DEF_SUFFIX}.png',FADER_FRAMES,'Horizontal'),(6,78,FADER_W,FADER_H))])
         elif role=='toggle':
             children.extend([ent('switch','Button',g.button_data(f'large-{color}-on{DEF_SUFFIX}.png',f'large-{color}-off{DEF_SUFFIX}.png',1,1),(0,40,TOGGLE_W,TOGGLE_H)),
                 ent('state','Label',g.label_data('Value',accent,SLOT_FONT),(TOGGLE_W+8,52,SLOT_W-TOGGLE_W-8,52))])
@@ -333,7 +338,7 @@ for color,accent in COLORS.items():
             # a Vitaleon-style fader that steps through its labels (drag, data wheel,
             # Q-Link) and opens the working KnobOverlay on double-tap, like any knob.
             children.extend([ent('value','Label',g.label_data('Value',accent,SLOT_FONT),(0,24,SLOT_W,40)),
-                ent('fader','Knob',g.knob_filmstrip_data(f'compact-{color}-fader{DEF_SUFFIX}.png',127,'Horizontal'),(6,78,FADER_W,FADER_H))])
+                ent('fader','Knob',g.knob_filmstrip_data(f'compact-{color}-fader{DEF_SUFFIX}.png',FADER_FRAMES,'Horizontal'),(6,78,FADER_W,FADER_H))])
             actions=g.control_actions('value overlay')
         else:
             # 0.3.17: file selectors (wavetable, sample, LFO shape) were wheel-only.
@@ -341,7 +346,7 @@ for color,accent in COLORS.items():
             # chosen by touch; the data wheel and the double-tap overlay still work.
             children.extend([ent('field','Image',{'version':1,'colour':PANEL,'image':''},(0,22,SLOT_W,46)),
                 ent('value','Label',g.label_data('Value',accent,SLOT_FONT-2),(6,24,SLOT_W-12,42)),
-                ent('fader','Knob',g.knob_filmstrip_data(f'compact-{color}-fader{DEF_SUFFIX}.png',127,'Horizontal'),(6,78,FADER_W,FADER_H))])
+                ent('fader','Knob',g.knob_filmstrip_data(f'compact-{color}-fader{DEF_SUFFIX}.png',FADER_FRAMES,'Horizontal'),(6,78,FADER_W,FADER_H))])
         definitions.append(g.obj(('key',role+'-'+color),('value',g.component_definition(actions,children,'00000000'))))
 # 0.3.34 (user request): the oscillator on/off switch left the SOUND grid for the free
 # band at the top left of the oscillator pages, where the page title used to be.
@@ -388,7 +393,7 @@ definitions.append(g.obj(('key','home-master-fader'),('value',g.component_defini
     g.entry('focus','Focus',g.focus_data(COLORS['osc']),f'0 0 {SLOT_W} {SLOT_H}','No','Show','WhenFocussed'),
     ent('name','Label',g.label_data('Name',TEXT,SLOT_FONT,'horizontallyCentred verticallyCentred'),(0,0,SLOT_W,30)),
     ent('value','Label',g.label_data('Value',COLORS['osc'],SLOT_FONT),(0,24,SLOT_W,40)),
-    ent('fader','Knob',g.knob_filmstrip_data(f'compact-osc-fader{DEF_SUFFIX}.png',127,'Horizontal'),((SLOT_W-FADER_W)//2,78,FADER_W,FADER_H))],'00000000'))))
+    ent('fader','Knob',g.knob_filmstrip_data(f'compact-osc-fader{DEF_SUFFIX}.png',FADER_FRAMES,'Horizontal'),((SLOT_W-FADER_W)//2,78,FADER_W,FADER_H))],'00000000'))))
 
 # The second ENV row uses smaller touch-only rotary controls. Their Data handle
 # stays on the underlying parameter rather than consuming an AHDSR Q-Link slot.
@@ -407,7 +412,7 @@ def make_env_knob():
 def make_env_long_fader():
     name='env-long-fader-f.png';path=skin/name
     source=Image.open(skin/'compact-env-fader-f.png').convert('RGBA')
-    frames=127;frame_h=source.height//frames;frame_w=source.width
+    frames=FADER_FRAMES;frame_h=source.height//frames;frame_w=source.width
     out=Image.new('RGBA',(frame_h,ENV_TRACK_H*frames),(0,0,0,0))
     for i in range(frames):
         frame=source.crop((0,i*frame_h,frame_w,(i+1)*frame_h)).transpose(Image.Transpose.ROTATE_90)
@@ -425,7 +430,7 @@ if FORCE:
         ent('value','Label',g.label_data('Value',COLORS['env'],ENV_VALUE_SIZE,'horizontallyCentred verticallyCentred'),(0,500,ENV_ENTRY_W,44))]
     tall_children=[g.entry('focus','Focus',g.focus_data(COLORS['env']),f'0 0 {ENV_ENTRY_W} {ENV_ENTRY_H}','No','Show','WhenFocussed'),
         ent('name','Label',g.label_data('Name',TEXT,ENV_LABEL_SIZE,'horizontallyCentred verticallyCentred'),(0,0,ENV_ENTRY_W,40)),
-        ent('fader','Knob',g.knob_filmstrip_data(ENV_LONG_FADER,127,'Vertical'),((ENV_ENTRY_W-64)//2,60,64,ENV_TRACK_H)),
+        ent('fader','Knob',g.knob_filmstrip_data(ENV_LONG_FADER,FADER_FRAMES,'Vertical'),((ENV_ENTRY_W-64)//2,60,64,ENV_TRACK_H)),
         ent('value','Label',g.label_data('Value',COLORS['env'],ENV_VALUE_SIZE,'horizontallyCentred verticallyCentred'),(0,500,ENV_ENTRY_W,44))]
 else:
     # The MPC keeps the old, unused component definitions. Only the Force pages
@@ -647,14 +652,14 @@ def small_cell(role,color='osc'):
         ('value',g.component_definition(g.control_actions('bipolar overlay' if bipolar else 'value overlay'),[
         g.entry('focus','Focus',g.focus_data(COLORS[color]),f'{(SMALL_W-KNOB)//2} {SMALL_TOP} {KNOB} {KNOB}','No','Show','WhenFocussed'),
         ent('name','Label',g.label_data('Name',TEXT,SMALL_FONT,'horizontallyCentred verticallyCentred'),(0,0,SMALL_W,20)),
-        ent('knob','Knob',g.knob_filmstrip_data(f'large-{color}-{"bipolar" if bipolar else "knob"}{DEF_SUFFIX}.png',127,'Vertical'),((SMALL_W-KNOB)//2,SMALL_TOP,KNOB,KNOB)),
+        ent('knob','Knob',g.knob_filmstrip_data(f'osc-small-{"bipolar" if bipolar else "knob"}{DEF_SUFFIX}.png',SMALL_KNOB_FRAMES,'Vertical'),((SMALL_W-KNOB)//2,SMALL_TOP,KNOB,KNOB)),
         ent('value','Label',small_value_data(color),(0,SMALL_TOP+KNOB,SMALL_W,SMALL_VALUE_H)),
     ],'00000000')))
 for role in ['knob','bipolar']:definitions.append(small_cell(role))
 definitions.append(g.obj(('key','knob-osc-frame'),('value',g.component_definition(g.control_actions('value overlay'),[
     g.entry('focus','Focus',g.focus_data(COLORS['osc']),f'8 {30 if FORCE else 28} {KNOB} {KNOB}','No','Show','WhenFocussed'),
     ent('name','Label',g.label_data('Name',TEXT,SLOT_FONT),(0,0,WAVE_SLOT_W,30 if FORCE else 26)),
-    ent('knob','Knob',g.knob_filmstrip_data(f'large-osc-knob{DEF_SUFFIX}.png',127,'Vertical'),(8,30 if FORCE else 28,KNOB,KNOB)),
+    ent('knob','Knob',g.knob_filmstrip_data(f'osc-small-knob{DEF_SUFFIX}.png',SMALL_KNOB_FRAMES,'Vertical'),(8,30 if FORCE else 28,KNOB,KNOB)),
     ent('value','Label',g.label_data('Value',COLORS['osc'],SLOT_FONT),(16+KNOB,50,WAVE_SLOT_W-24-KNOB,64)),
 ],'00000000'))))
 definitions.append(g.obj(('key','effect-toggle'),('value',g.component_definition([g.action('Mouse Down','Q-Link','Data','')],[
@@ -1714,9 +1719,9 @@ for color,argb in COLORS.items():
         strip.paste(image.resize((280,56),Image.Resampling.LANCZOS),(0,i*56))
     strip.save(skin/f'large-{color}-fader.png')
     # 300 px: the slot is 308 wide, so three columns end at x = 996.
-    strip=Image.new('RGBA',(300,56*127))
-    for i in range(127):
-        image=Image.new('RGBA',(600,112));d=ImageDraw.Draw(image);x=26+round(i*548/126)
+    strip=Image.new('RGBA',(300,56*FADER_FRAMES))
+    for i in range(FADER_FRAMES):
+        image=Image.new('RGBA',(600,112));d=ImageDraw.Draw(image);x=26+round(i*548/(FADER_FRAMES-1))
         d.rounded_rectangle((16,46,584,66),radius=10,fill='#454c61')
         d.rounded_rectangle((16,46,max(36,x),66),radius=10,fill=rgb)
         d.rounded_rectangle((x-18,16,x+18,96),radius=6,fill='#edf0f7')
@@ -1762,7 +1767,7 @@ if FORCE:
         Image.open(skin/source).resize(size,Image.Resampling.LANCZOS).save(skin/source.replace('.png','-f.png'))
     for color in COLORS:
         for role in ['knob','bipolar']:variant(f'large-{color}-{role}.png',(KNOB,KNOB*127))
-        variant(f'compact-{color}-fader.png',(FADER_W,FADER_H*127))
+        variant(f'compact-{color}-fader.png',(FADER_W,FADER_H*FADER_FRAMES))
         for state in ['off','on']:
             variant(f'large-{color}-{state}.png',(TOGGLE_W,TOGGLE_H))
             variant(f'segment-choice-{color}-{state}.png',(SEG_W,SEG_H))
@@ -1771,6 +1776,18 @@ if FORCE:
     # Derived from the base strips above, so a clean generation works in one run.
     make_env_knob()
     make_env_long_fader()
+# The small OSC cells (and the Wave Frame cell) use their own knob strips with
+# SMALL_KNOB_FRAMES frames, so the first OSC visit decodes half the bytes.
+for role in ['knob','bipolar']:
+    source=Image.open(skin/f'large-osc-{role}{DEF_SUFFIX}.png').convert('RGBA')
+    frames=127;frame_h=source.height//frames;frame_w=source.width
+    out=Image.new('RGBA',(KNOB,KNOB*SMALL_KNOB_FRAMES),(0,0,0,0))
+    for i in range(SMALL_KNOB_FRAMES):
+        at=round(i*(frames-1)/(SMALL_KNOB_FRAMES-1))
+        frame=source.crop((0,at*frame_h,frame_w,(at+1)*frame_h))
+        if frame.size!=(KNOB,KNOB):frame=frame.resize((KNOB,KNOB),Image.Resampling.LANCZOS)
+        out.paste(frame,(0,i*KNOB))
+    out.save(skin/f'osc-small-{role}{DEF_SUFFIX}.png')
 (root/'surface-pages.json').write_text(json.dumps([{k:p[k] for k in ['family','sub','title','items','chart','color','subtitle','sections']} for p in pages],indent=2))
 strip=Image.new('RGBA',(1216,4*512))
 for frame in range(512):

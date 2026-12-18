@@ -511,7 +511,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-osc-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -849,7 +849,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-osc-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -1050,7 +1050,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-osc-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -1578,7 +1578,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-env-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -1916,7 +1916,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-env-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -2117,7 +2117,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-env-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -2645,7 +2645,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-mod-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -2983,7 +2983,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-mod-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -3184,7 +3184,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-mod-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -3712,7 +3712,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-fx-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -4050,7 +4050,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-fx-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -4251,7 +4251,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-fx-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -7609,7 +7609,7 @@
                     "version": 3,
                     "knobType": "FilmStrip",
                     "filmStrip": "gold-compact-osc-fader.png",
-                    "numFrames": 127,
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Horizontal",
                     "handleName": "Data"
@@ -8099,8 +8099,8 @@
                   "data": {
                     "version": 3,
                     "knobType": "FilmStrip",
-                    "filmStrip": "gold-large-osc-knob.png",
-                    "numFrames": 127,
+                    "filmStrip": "gold-osc-small-knob.png",
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Vertical",
                     "handleName": "Data"
@@ -8275,8 +8275,8 @@
                   "data": {
                     "version": 3,
                     "knobType": "FilmStrip",
-                    "filmStrip": "gold-large-osc-bipolar.png",
-                    "numFrames": 127,
+                    "filmStrip": "gold-osc-small-bipolar.png",
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Vertical",
                     "handleName": "Data"
@@ -8451,8 +8451,8 @@
                   "data": {
                     "version": 3,
                     "knobType": "FilmStrip",
-                    "filmStrip": "gold-large-osc-knob.png",
-                    "numFrames": 127,
+                    "filmStrip": "gold-osc-small-knob.png",
+                    "numFrames": 64,
                     "invert": false,
                     "dragOrientation": "Vertical",
                     "handleName": "Data"
