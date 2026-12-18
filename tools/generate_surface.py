@@ -1110,8 +1110,9 @@ def add_library(c):
             # The favourites frame lies under the row text and takes no touch.
             ent(f'Favourite row frame {row+1}','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':library_row_frame(row_w,row_h+1),'numFrames':3,'handleName':handle(f'library_favourite_row_state_{row}'),'animated':False},(0,0,row_w,row_h+1)),
             rect('file separator',(0,row_h,row_w,1),LINE),
-            label('File kind',(0,by+9,96,30),MUTED,18,value=f'storage_row_{row*2}'),
-            label('File name',(100,by+4,action_x-124,44),TEXT,24,value=f'storage_row_{row*2+1}'),
+            # (user request): the LIBRARY rows grow 2 pt: folder kind 20, item name 26.
+            label('File kind',(0,by+9,96,30),MUTED,20,value=f'storage_row_{row*2}'),
+            label('File name',(100,by+4,action_x-124,44),TEXT,26,value=f'storage_row_{row*2+1}'),
             # The wheel handle is invisible: it sits at the right edge, where no label
             # covers it, and is never drawn -- the row frame shows where the list stands.
             ent('Wheel handle','Knob',wheel_handle_data(),(row_w-8,1,8,8)),
