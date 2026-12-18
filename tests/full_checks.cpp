@@ -581,6 +581,16 @@ int main(int argc,char** argv){
     {
      auto pause=[](){std::this_thread::sleep_for(std::chrono::milliseconds(30));};
      auto turn=[&](float plain){pause();synth->setNormalised(category,plain);};
+     // Detail editor: its wheel writes from the snapped value (adds 1/100 of the
+     // range) and can echo the previous value right after the announce.
+     synth->set(category,1);
+     check(synth->getInt(category)==1&&synth->displayText(category)=="PAD","the overlay starts at PAD");
+     pause();synth->setNormalised(category,1.0f/9.0f+0.01f);
+     check(synth->getInt(category)==2&&synth->displayText(category)=="BASS","an overlay click is one category");
+     synth->setNormalised(category,1.0f/9.0f);
+     check(synth->getInt(category)==2&&synth->displayText(category)=="BASS","the overlay echo does not step back");
+     pause();synth->setNormalised(category,2.0f/9.0f-0.01f);
+     check(synth->getInt(category)==1&&synth->displayText(category)=="PAD","an overlay reverse click moves back once");
      turn(0.0f);
      check(synth->getInt(category)==0&&synth->displayText(category)=="All","the wheel starts at All");
      turn(0.01f);
@@ -901,8 +911,8 @@ int main(int argc,char** argv){
  // inserted: the SAVE press flash (0.0.11, user request) was the last one, and the random
  // preset's category (0.0.26, user request) is appended after it.
  {const int count=synth->numParams();
-  check(synth->param(count-5).id=="theme_blue"&&synth->param(count-4).id=="theme_gold"&&synth->param(count-3).id=="theme_status"&&synth->param(count-2).id=="library_save_flash"&&synth->param(count-1).id=="library_category",
-        "the theme switch and the SAVE flash keep their order while the category is appended last");
+  check(synth->param(count-8).id=="theme_blue"&&synth->param(count-7).id=="theme_gold"&&synth->param(count-6).id=="theme_status"&&synth->param(count-5).id=="library_save_flash"&&synth->param(count-4).id=="library_category"&&synth->param(count-3).id=="table_random"&&synth->param(count-2).id=="table_random_flash"&&synth->param(count-1).id=="osc_images",
+        "the appearance parameters keep their order while OSC Images is appended last");
   check(!synth->param(id("theme_blue")).automatable&&!synth->param(id("theme_gold")).automatable,
         "a theme choice is a setting, not automation");
   synth->set(id("theme_gold"),1);settle();

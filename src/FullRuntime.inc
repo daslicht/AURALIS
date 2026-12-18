@@ -546,6 +546,7 @@ inline void Vitaleon::updateDisplays(int frames){
     // visible oscillator keeps the full rate and one further oscillator follows in
     // rotation: every graph is current within about a tenth of a second, whichever
     // tab the host shows and whichever table is selected.
+    if(oscImagesEnabled()){
     int plot[2]={-1,-1};
     if(visible.group==1&&visible.member>=1&&visible.member<=3)plot[0]=visible.member-1;
 #ifdef VITALEON_FORCE
@@ -566,6 +567,7 @@ inline void Vitaleon::updateDisplays(int frames){
         if(o!=plot[0]&&o!=plot[1])continue;
         for(int i=0;i<kWaveColumns;++i){int n=(i*(2048/kWaveColumns)+2048/kWaveColumns/2)%2048;float v=.5f+.5f*(wa[n]+blend*(wb[n]-wa[n]));
             put(waveColumn(o,i),std::round(mpc::clamp(v,0.0f,1.0f)*(kWaveLevels-1))/(kWaveLevels-1));}
+    }
     }
     if(waveOnly){if(changed)visualVersion_.fetch_add(1,std::memory_order_relaxed);return;}
     auto* curve=selectedCurve();

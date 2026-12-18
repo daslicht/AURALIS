@@ -72,6 +72,7 @@ public:
     // differently. LIVE GRAPHICS is the switch on APPEARANCE, and it alone decides.
     bool visualsEnabled()const{return getBool(visualEnabled_);}
     bool waveVisualsEnabled()const{return visualsEnabled();}
+    bool oscImagesEnabled()const{return oscImages_<0||getBool(oscImages_);}
 #ifdef VITALEON_TEST
     std::array<double,6> testImportTimings(const nlohmann::json& data){
         std::lock_guard<std::mutex> life(lifecycleMutex_);std::lock_guard<std::mutex> state(stateMutex_);
@@ -301,6 +302,7 @@ private:
     int slotDisplayTarget(int group,int slot)const;
     // Run-time list selectors: the wheel's coarse fraction moves one entry (listStep).
     float listRaw_[6]{};int listIndex_[6]{};long long listMs_[6]{};float listTravel_[6]{};
+    float listExposed_[6]{};float listExposedPrev_[6]{};long long listNotifyMs_[6]{};
     void listStep(int index,float plain);
     void publishList(int index,float plain); // sets a selector and its list cache
     int listSlot(int index) const; // the list cache slot of a selector, -1 if none
@@ -563,9 +565,11 @@ private:
     int lfoSelect_=-1,envSelect_=-1,routeSelect_=-1;
     int pointSelect_=-1,pointX_=-1,pointY_=-1,pointCurve_=-1,pointCount_=-1;
     int lfoShape_=-1,lfoSmooth_=-1;
-    int visualEnabled_=-1;
+    int visualEnabled_=-1;int oscImages_=-1;
     std::atomic<int> liveGraphicsPreference_{-1};
+    std::atomic<int> oscImagesPreference_{-1};
     std::atomic<bool> liveGraphicsDirty_{false};
+    std::atomic<bool> oscImagesDirty_{false};
     std::array<int,3> waveReadout_{};
     std::array<int,3> waveBankReadout_{};
     int curveBankReadout_=-1;

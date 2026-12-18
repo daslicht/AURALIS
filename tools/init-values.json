@@ -12490,5 +12490,11 @@
   "index": 2081,
   "name": "table_random_flash",
   "value": 0.0
+ },
+ {
+  "display": "On",
+  "index": 2082,
+  "name": "OSC Images",
+  "value": 1.0
  }
 ]

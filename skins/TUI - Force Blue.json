@@ -19244,7 +19244,8 @@
                                     "boundsType": "Absolute",
                                     "bounds": "0 0 1280 500",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1957"
+                                        "IndexedEnabling/0/8/Parameter 1957",
+                                        "IndexedEnabling/1/2/Parameter 2082"
                                     ]
                                 }
                             },
@@ -19485,7 +19486,8 @@
                                     "boundsType": "Absolute",
                                     "bounds": "224 302 384 16",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1957"
+                                        "IndexedEnabling/0/8/Parameter 1957",
+                                        "IndexedEnabling/1/2/Parameter 2082"
                                     ]
                                 }
                             },
@@ -26506,7 +26508,8 @@
                                     "boundsType": "Absolute",
                                     "bounds": "0 0 1280 500",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1957"
+                                        "IndexedEnabling/0/8/Parameter 1957",
+                                        "IndexedEnabling/1/2/Parameter 2082"
                                     ]
                                 }
                             },
@@ -26747,7 +26750,8 @@
                                     "boundsType": "Absolute",
                                     "bounds": "224 302 384 16",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1957"
+                                        "IndexedEnabling/0/8/Parameter 1957",
+                                        "IndexedEnabling/1/2/Parameter 2082"
                                     ]
                                 }
                             },
@@ -33768,7 +33772,8 @@
                                     "boundsType": "Absolute",
                                     "bounds": "0 0 1280 500",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1957"
+                                        "IndexedEnabling/0/8/Parameter 1957",
+                                        "IndexedEnabling/1/2/Parameter 2082"
                                     ]
                                 }
                             },
@@ -34009,7 +34014,8 @@
                                     "boundsType": "Absolute",
                                     "bounds": "224 302 384 16",
                                     "additionalInvalidatingHandles": [
-                                        "IndexedEnabling/0/8/Parameter 1957"
+                                        "IndexedEnabling/0/8/Parameter 1957",
+                                        "IndexedEnabling/1/2/Parameter 2082"
                                     ]
                                 }
                             },
@@ -158343,6 +158349,40 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
+                                    "name": "OSC IMAGES",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "nav-c0822eb22c2cd08a-on.png",
+                                        "offImage": "nav-c0822eb22c2cd08a-off.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "BoundhandleName",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "BoundhandleName",
+                                            "value": "Parameter 2082"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Yes",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "904 324 328 44"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
                                     "name": "PARAMETERS",
                                     "type": "Label",
                                     "data": {
@@ -192909,6 +192949,13 @@
             },
             {
                 "key": "Parameter 2073",
+                "value": [
+                    "Off",
+                    "On"
+                ]
+            },
+            {
+                "key": "Parameter 2082",
                 "value": [
                     "Off",
                     "On"

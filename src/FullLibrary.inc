@@ -144,36 +144,55 @@ inline void Vitaleon::serviceMidiLearn(){
 }
 inline std::string Vitaleon::liveGraphicsPath(){return mpc::pluginFolder()+"/LiveGraphics.json";}
 inline void Vitaleon::loadLiveGraphics(){
-    int preference=-1;
+    int preference=-1,osc=-1;
     std::vector<uint8_t> bytes;
     if(mpc::readFile(liveGraphicsPath(),bytes)){
         try{
             const Json state=Json::parse(bytes.begin(),bytes.end());
-            if(state.is_object()&&state.value("format",0)==1&&state.find("enabled")!=state.end()&&state.at("enabled").is_boolean())
-                preference=state.at("enabled").get<bool>()?1:0;
+            if(state.is_object()&&state.value("format",0)==1){
+                if(state.find("enabled")!=state.end()&&state.at("enabled").is_boolean())
+                    preference=state.at("enabled").get<bool>()?1:0;
+                if(state.find("osc_images")!=state.end()&&state.at("osc_images").is_boolean())
+                    osc=state.at("osc_images").get<bool>()?1:0;
+            }
         }catch(const std::exception&){/* a broken preference falls back to the project/default */}
     }
     liveGraphicsPreference_.store(preference,std::memory_order_relaxed);
+    oscImagesPreference_.store(osc,std::memory_order_relaxed);
 }
 inline void Vitaleon::applyLiveGraphics(bool rememberIfMissing){
     int preference=liveGraphicsPreference_.load(std::memory_order_relaxed);
     if(preference<0){
-        if(!rememberIfMissing)return;
-        preference=getBool(visualEnabled_)?1:0;
-        liveGraphicsPreference_.store(preference,std::memory_order_relaxed);
-        liveGraphicsDirty_.store(true,std::memory_order_relaxed);
-        requestService(false);
-        return;
-    }
-    if(getBool(visualEnabled_)!=(preference!=0)){
+        if(rememberIfMissing){
+            preference=getBool(visualEnabled_)?1:0;
+            liveGraphicsPreference_.store(preference,std::memory_order_relaxed);
+            liveGraphicsDirty_.store(true,std::memory_order_relaxed);
+            requestService(false);
+        }
+    }else if(getBool(visualEnabled_)!=(preference!=0)){
         publish(visualEnabled_,float(preference));
+        browserDisplayDirty_.store(true,std::memory_order_relaxed);
+    }
+    int osc=oscImagesPreference_.load(std::memory_order_relaxed);
+    if(osc<0){
+        if(rememberIfMissing&&oscImages_>=0){
+            osc=getBool(oscImages_)?1:0;
+            oscImagesPreference_.store(osc,std::memory_order_relaxed);
+            oscImagesDirty_.store(true,std::memory_order_relaxed);
+            requestService(false);
+        }
+    }else if(oscImages_>=0&&getBool(oscImages_)!=(osc!=0)){
+        publish(oscImages_,float(osc));
         browserDisplayDirty_.store(true,std::memory_order_relaxed);
     }
 }
 inline void Vitaleon::saveLiveGraphics(){
     const int preference=liveGraphicsPreference_.load(std::memory_order_relaxed);
-    if(preference<0)return;
-    const Json state={{"format",1},{"enabled",preference!=0}};
+    const int osc=oscImagesPreference_.load(std::memory_order_relaxed);
+    if(preference<0&&osc<0)return;
+    Json state={{"format",1}};
+    if(preference>=0)state["enabled"]=preference!=0;
+    if(osc>=0)state["osc_images"]=osc!=0;
     const std::string path=liveGraphicsPath(),temp=path+".tmp",text=state.dump();
     std::FILE* file=std::fopen(temp.c_str(),"wb");
     if(file==nullptr)return;
@@ -182,7 +201,9 @@ inline void Vitaleon::saveLiveGraphics(){
     if(!(written&&std::rename(temp.c_str(),path.c_str())==0))std::remove(temp.c_str());
 }
 inline void Vitaleon::serviceLiveGraphics(){
-    if(liveGraphicsDirty_.exchange(false,std::memory_order_relaxed))saveLiveGraphics();
+    const bool live=liveGraphicsDirty_.exchange(false,std::memory_order_relaxed);
+    const bool osc=oscImagesDirty_.exchange(false,std::memory_order_relaxed);
+    if(live||osc)saveLiveGraphics();
 }
 inline bool Vitaleon::favouritesFiltered()const{return libraryFavouritesOnly_>=0&&getBool(libraryFavouritesOnly_);}
 inline void Vitaleon::rebuildFavouritesFiles()const{

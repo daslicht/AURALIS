@@ -1043,6 +1043,10 @@ def add_appearance(c):
     c.append(label('Favourite MIDI',(mx+lw+gap,top+90,lw,26),TEXT,18,value='Favourite MIDI Note'))
     c.append(label('BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+126,col,22),MUTED,16))
     c.append(label('RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.',(24,top+150,col,22),MUTED,16))
+    # 0.3.57 (user request): the OSC page images can be switched off here, next
+    # to LIVE GRAPHICS. Off hides the waveform strip and the phase dot on all
+    # three oscillator pages, so the host never decodes those filmstrips.
+    c.append(nav_button('OSC IMAGES',col-force_w(260),ROW2-46,force_w(260),44,'OSC Images',color='osc',font_size=20))
     c.append(label('PARAMETERS',(24,ROW2-34,full(200),24),MUTED,18))
 def wheel_handle_data(justification='horizontallyCentred verticallyCentred'):
     # The invisible ValueSlider every list row carries as its value widget: a tap on the
@@ -1427,6 +1431,7 @@ for i,view in enumerate(VIEWS):
         # Large graphs (user request): oscillator 560x315 (16:9), envelope and
         # LFO/curve 240 px high with a single row of three controls below.
         # 0.3.7 compromise after "too small" (0.3.5) and "way too big" (0.3.6).
+        osc_images_show=[f'IndexedEnabling/1/2/'+handle('OSC Images')]
         if isinstance(chart,int):
             # Only the sound section shows the graph; the other sections use its
             # two cell rows for six more controls. The graph sits in its own
@@ -1445,10 +1450,10 @@ for i,view in enumerate(VIEWS):
             # Drawn before the section buttons below, so the buttons stay on top
             # and keep their taps. A wrapper that holds focusable children and
             # is shown/hidden uses "Children" (ui-reference 7.3), never "No".
-            children.insert(0,g.entry('Oscillator graph',graph_key,{'version':1,'handleName':'Data'},'0 64 1280 500','Children','Hide','Always',[('Data',handle('UI Section'))],invalidating=sec_show(0)))
+            children.insert(0,g.entry('Oscillator graph',graph_key,{'version':1,'handleName':'Data'},'0 64 1280 500','Children','Hide','Always',[('Data',handle('UI Section'))],invalidating=sec_show(0)+osc_images_show))
             children.append(conditional(ent('Phase dot','Image',
                 {'version':2,'imageType':'FilmStrip','colour':'0','image':phase_dot_image(384,16),'numFrames':PHASE_LINE_FRAMES,'handleName':handle(f'osc_{chart+1}_phase'),'animated':False},
-                (OSC_GRAPH_X,graph_y+216-16,384,16)),sec_show(0)))
+                (OSC_GRAPH_X,graph_y+216-16,384,16)),sec_show(0)+osc_images_show))
         elif chart in ['lfo','curve']:
             curve_w=(SCREEN_RIGHT-24)//GRAPH['kCurveColumns']*GRAPH['kCurveColumns'] if FORCE else full(960)//GRAPH['kCurveColumns']*GRAPH['kCurveColumns']
             curve_x=SCREEN_RIGHT-curve_w if FORCE else 24

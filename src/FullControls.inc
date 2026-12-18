@@ -199,12 +199,16 @@ inline void Vitaleon::createControls(){
     // new instance started with MIDI off). Read them once both parameters exist, so every
     // instance starts with the same remote controls.
     loadMidiLearn();applyMidiLearn();
-    loadLiveGraphics();applyLiveGraphics();
     // Random wavetable, appended after every existing parameter so saved project
     // indices and automation remain stable. The separate readout gives the button
     // the same brief press feedback as the preset dice.
     {auto p=mpc::boolParam("table_random","Random Wavetable",false);p.automatable=false;tableRandom_=addParam(p);}
     tableRandomFlash_=addReadout("table_random_flash");
+    // 0.3.57 (user request): the OSC page images can be switched off on the
+    // APPEARANCE page, next to LIVE GRAPHICS. Off hides the waveform strip and
+    // phase dot before the host decodes them, and skips their readout updates.
+    {auto p=mpc::boolParam("osc_images","OSC Images",true);p.automatable=false;oscImages_=addParam(p);}
+    loadLiveGraphics();applyLiveGraphics();
 }
 
 inline int Vitaleon::addProxyBank(const std::string& title,const std::string& prefix,int count,const std::vector<std::string>& suffixes){
@@ -306,6 +310,7 @@ inline void Vitaleon::publishList(int index,float plain){
     const int slot=listSlot(index);
     if(slot<0)return;
     listIndex_[slot]=int(std::lround(plain));listRaw_[slot]=getNormalised(index);listMs_[slot]=0;listTravel_[slot]=0;
+    listExposed_[slot]=getNormalised(index);listExposedPrev_[slot]=listExposed_[slot];listNotifyMs_[slot]=0;
 }
 inline void Vitaleon::listStep(int index,float plain){
     // The file selectors' lists are filled at run time, so the host turns them as
@@ -315,29 +320,33 @@ inline void Vitaleon::listStep(int index,float plain){
     if(slot<0)return;
     const int last=std::max(0,int(param(index).max));
     if(last==0)return;
-    const float raw=getNormalised(index),delta=raw-listRaw_[slot];
+    const float step=1.0f/float(last);
+    const float raw=getNormalised(index);
     const long long now=nowMs();
+    const float exposed=listExposed_[slot];
+    // The host repeats a click or echoes the value the plugin published: keep it.
+    if(std::fabs(raw-exposed)<step*.01f){publishNormalised(index,exposed);listRaw_[slot]=raw;listTravel_[slot]=0;return;}
+    // The detail editor can echo the value from before the last step right after
+    // our announce. Ignore that echo; it used to step the list back again.
+    if(listNotifyMs_[slot]&&now-listNotifyMs_[slot]<150&&std::fabs(raw-listExposedPrev_[slot])<step*.01f){
+        publishNormalised(index,exposed);listRaw_[slot]=raw;listTravel_[slot]=0;return;
+    }
     // A wheel click arrives alone; a drag or a swipe reports a stream of changes.
     const bool click=now-listMs_[slot]>=25;
-    // The host turns an int like a continuous parameter and writes its own 1/100 step
-    // from the value it holds (0.01, 0.02, ...), not from the value the plugin last
-    // published. Cache that raw write: one click is one entry and a jump stays
-    // absolute. Caching the published category instead made the cell toggle
-    // All -> PAD -> All, because the host's next 1/100 step looked like a step back
-    // from the whole category the plugin had snapped to.
-
-    const float step=1.0f/float(last);
-    // The host reports a click twice and its second write repeats the stored value.
-    if(std::fabs(delta)<step*.01f){publishNormalised(index,float(listIndex_[slot])*step);listTravel_[slot]=0;return;}
-    // An entry that is a whole slot away is the host putting it in (project restore, a
-    // new list), and stays absolute. A lone small write is one wheel click, 1/100 of
-    // the range whatever the list length, so it moves one entry. Anything between is a
-    // drag or a swipe: it follows the travel, rounded, because the travel of a whole
-    // jump (3 * 1/9) lands a hair under and truncating it stepped one entry short.
+    // A detail editor writes from the snapped value the plugin last published;
+    // the main cell writes from its own raw 1/100 accumulator. Pick the closer
+    // base so both move exactly one entry per click.
+    const float prevRaw=listRaw_[slot];
+    const float base=std::fabs(raw-prevRaw)<=std::fabs(raw-exposed)?prevRaw:exposed;
+    const float delta=raw-base;
     listRaw_[slot]=raw;listMs_[slot]=now;
     int next=listIndex_[slot];
-    if(click&&std::fabs(delta)>=step*.5f){next=int(std::lround(plain));listTravel_[slot]=0;}       // preset load, list change
-    else if(click){next+=(delta>0?1:-1);listTravel_[slot]=0;}                                     // one click, one entry
+    const float grid=std::round(raw/step)*step;
+    if(std::fabs(raw-grid)<step*.005f&&std::fabs(plain-std::round(plain))<.01f){
+        // An exact entry (host honours the integer steps, project restore, a jump).
+        next=int(std::lround(plain));listTravel_[slot]=0;
+    }else if(click&&(std::fabs(delta)>=step*.5f||std::fabs(delta)>0.04f)){next=int(std::lround(plain));listTravel_[slot]=0;} // jump (preset, list change)
+    else if(click){next+=(delta>0?1:-1);listTravel_[slot]=0;}                                    // one click, one entry
     else{
         // Follow the travel instead of stepping once per report: a drag moves the list
         // with the finger and never one entry per touch event. Reading the direction
@@ -346,11 +355,15 @@ inline void Vitaleon::listStep(int index,float plain){
         const int moved=int(std::lround(listTravel_[slot]/step));
         if(moved){next+=moved;listTravel_[slot]-=float(moved)*step;}
     }
-    listIndex_[slot]=next=mpc::clamp(next,0,last);
-    publishNormalised(index,float(next)*step);
-    // The host draws the value it was told last; without this it showed the entry
-    // only on the following click.
-    notifyHostParameterChanged(index);
+    next=mpc::clamp(next,0,last);
+    const float published=float(next)*step;
+    const bool moved=std::fabs(published-exposed)>step*.01f;
+    listIndex_[slot]=next;
+    if(moved){listExposedPrev_[slot]=exposed;listExposed_[slot]=published;}
+    publishNormalised(index,published);
+    // The host draws the value it was told last. Only announce a correction: an
+    // exact write already shows the entry, and an echo announce can bounce the overlay.
+    if(moved&&std::fabs(raw-published)>step*.01f){listNotifyMs_[slot]=now;notifyHostParameterChanged(index);}
 }
 inline void Vitaleon::parameterChanged(int index,float plain){
     if(!ready_)return;
@@ -366,6 +379,13 @@ inline void Vitaleon::parameterChanged(int index,float plain){
     if(index==visualEnabled_){
         liveGraphicsPreference_.store(plain>0.5f?1:0,std::memory_order_relaxed);
         liveGraphicsDirty_.store(true,std::memory_order_relaxed);
+        requestService(false);
+        return;
+    }
+    if(index==oscImages_){
+        oscImagesPreference_.store(plain>0.5f?1:0,std::memory_order_relaxed);
+        oscImagesDirty_.store(true,std::memory_order_relaxed);
+        browserDisplayDirty_.store(true,std::memory_order_relaxed);
         requestService(false);
         return;
     }
