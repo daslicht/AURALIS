@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check that every image a shipped skin names exists, and optionally prune the rest.
 
-The device can load any of the six TUI documents: TUI.json and TUI - Force.json are
-the active theme, the Blue and Gold files are the variants the SKIN THEME switch
-selects. A document with missing images draws holes, and checking only the active
+The device can load any of the eight TUI documents: TUI.json and TUI - Force.json are
+the active theme, the Blue, Gold and Plain files are the variants the SKIN THEME
+switch selects. A document with missing images draws holes, and checking only the active
 one is how 0.0.17 shipped a BLUE theme without its caption images.
 
     python tools/check_skin_refs.py            report documents that name a missing image
@@ -23,7 +23,7 @@ SKINS = ROOT / "skins"
 # Active, Blue and Gold for both layouts. Found by name so a further variant is
 # checked without touching this file; the count guards against a rename hiding one.
 DOCUMENT_GLOB = "TUI*.json"
-EXPECTED_DOCUMENTS = 6
+EXPECTED_DOCUMENTS = 8
 # Both are built on demand when a caption or a blank row is drawn, so a file no skin
 # names is a leftover from an earlier layout.
 PRUNABLE = ("nav-", "gold-nav-", "table-row-blank-")

@@ -1,9 +1,9 @@
 [
  {
-  "display": "4",
+  "display": "3",
   "index": 0,
   "name": "Voices",
-  "value": 0.4285714328289032
+  "value": 0.2857142984867096
  },
  {
   "display": "Off",
@@ -10767,133 +10767,133 @@
   "display": "DRIVE",
   "index": 1794,
   "name": "storage_row_0",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "Plugin Content",
   "index": 1795,
   "name": "storage_row_1",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1796,
   "name": "storage_row_2",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1797,
   "name": "storage_row_3",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1798,
   "name": "storage_row_4",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1799,
   "name": "storage_row_5",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1800,
   "name": "storage_row_6",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1801,
   "name": "storage_row_7",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1802,
   "name": "storage_row_8",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1803,
   "name": "storage_row_9",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1804,
   "name": "storage_row_10",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1805,
   "name": "storage_row_11",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "Drives",
   "index": 1806,
   "name": "storage_path_0",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1807,
   "name": "storage_path_1",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1808,
   "name": "storage_path_2",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "No user sounds. Add banks ",
   "index": 1809,
   "name": "storage_status_0",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "to Content/Banks, then ",
   "index": 1810,
   "name": "storage_status_1",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "reopen plugin. Page 1/1",
   "index": 1811,
   "name": "storage_status_2",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1812,
   "name": "storage_status_3",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "1 / 1 - 1 items",
   "index": 1813,
   "name": "storage_page",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "All installed banks",
   "index": 1814,
   "name": "active_bank_0",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "",
   "index": 1815,
   "name": "active_bank_1",
-  "value": 1.2499999968440534e-07
+  "value": 2.499999993688107e-07
  },
  {
   "display": "0.50",
@@ -12495,6 +12495,12 @@
   "display": "Off",
   "index": 2082,
   "name": "OSC Images",
+  "value": 0.0
+ },
+ {
+  "display": "Off",
+  "index": 2083,
+  "name": "Theme Plain",
   "value": 0.0
  }
 ]

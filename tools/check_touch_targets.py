@@ -41,7 +41,10 @@ def audit(path):
     # Our own generated models (single tab or one tab per group) are audited by
     # surface_states; the heuristic expander below is only for foreign skins.
     import surface_states as _ss
-    ours=(len(ui['tabs'])==1 and ui['tabs'][0]['tabName']=='VITALEON') or (len(ui['tabs'])>1 and 'Group 0 Page' in _ss.NAMES)
+    # The plain skin also has many tabs, but only the custom skin sits on the one
+    # MPC tab or the six Force tabs this audit's navigation model belongs to.
+    tab_names=[tab['tabName'] for tab in ui['tabs']]
+    ours=tab_names==['VITALEON'] or (len(tab_names)>1 and 'Group 0 Page' in _ss.NAMES and tab_names[:6]==['HOME','OSC','FILTER','ENV','MOD','FX'])
     if ours:
         import surface_states
         previous=surface_states.UI;surface_states.UI=ui

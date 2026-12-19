@@ -4,6 +4,7 @@ import json,sys,math,re,hashlib,os
 from PIL import Image,ImageDraw,ImageFont
 root=Path(__file__).resolve().parent; project=root.parent; sdk=project.parents[1]
 sys.path.insert(0,str(sdk/'tools'));import gen_ui as g
+from skin_json import dumps as compact_json
 g.FONT_NAME='Roboto'
 # (user request): the smallest text grows by 2 pt, from 15 to 17 px. Every LABEL
 # font height is clamped to this floor so no caption drops below the new minimum.
@@ -159,6 +160,11 @@ OSC_GRAPH_X=224 if FORCE else 24
 WAVE_FRAME_X=24+5*(SMALL_W+8) if FORCE else OSC_GRAPH_X+384+16
 # 0.0.44 (user request): leave more space above the oscillator on/off switch.
 OSC_SWITCH_Y=166 if FORCE else 76
+# The sample and filter on/off switches sit in the header band. (user request): on the
+# Force the SOUND row used to start at the same height, so the Cutoff and Sample Level
+# captions ran into the switch. The row now stands centred between the switch and ROW2.
+HEADER_SWITCH_Y=136 if FORCE else 76
+SOUND_ROW_Y=232 if FORCE else 166
 SEG_W,SEG_H=(186,56) if FORCE else (148,52)
 SEG_DX,SEG_DY=(194,62) if FORCE else (152,58)
 SLOT_FONT=26 if FORCE else 22
@@ -571,30 +577,12 @@ def control(name,title,x,y,color='osc',visible=None,compact=False,slot=None,widt
         assert color=='osc',(name,role)
         key='knob-osc-small-bipolar' if role=='bipolar' else 'knob-osc-small'
     data=slot_data(title,name,slot) if slot is not None and role in ['knob','bipolar','fader'] else [('Data',caption_handle(title,name))]
-    entry_size=(f'{width or HOME_MACRO_W} 178' if home and slot is not None and slot<4 else (f'{ENV_ENTRY_W} {ENV_ENTRY_H}' if FORCE else '128 470') if tall or mini else ('184 188' if compact else f'{width or SLOT_W} {SLOT_H}'))
+    if home and slot is not None and slot<4:entry_size=f'{width or HOME_MACRO_W} 178'
+    elif tall or mini:entry_size=f'{ENV_ENTRY_W} {ENV_ENTRY_H}' if FORCE else '128 470'
+    elif compact:entry_size='184 188'
+    elif small:entry_size=f'{width or SMALL_W} {SMALL_H}'
+    else:entry_size=f'{width or SLOT_W} {SLOT_H}'
     return g.entry(title,key,{'version':1,'handleName':'Data'},f'{x} {y} {entry_size}','Yes','Hide' if visible else 'Show','Always',data+([('Menu',handle(name))] if role=='menu' else []),invalidating=visible)
-
-def home_browser(children):
-    # The Force is wider: the browser panel moves left and gains the space.
-    divid=700 if FORCE else 800;rx=divid+28;rw=SCREEN_RIGHT-rx-(0 if FORCE else 20)
-    half=(divid-48)//2
-    children.append(rect('browser divider',(divid,96,1,516),LINE))
-    children.append(label('Loaded sound',(24,98,divid-40,24),MUTED,20))
-    for part in range(2):children.append(label('Loaded name',(24+part*(half+8),126,half,32),COLORS['env'],24,value='library_loaded_'+str(part)))
-    for part in range(4):children.append(label('Import status',(24+(part%2)*(half//2+8),166+(part//2)*25,half//2,24),COLORS['mod'],17,value='display_load_text_'+str(part)))
-    data={'version':2,'onImage':'home-filter-on.png','offImage':'home-filter-off.png','buttonId':1,'numButtonsInGroup':1,'handleName':handle('Home Filter'),'gestureBehaviour':'Instant'}
-    children.append(ent('Filter 1 enable','Button',data,(584,160,200,52),True))
-    children.append(label('FILTER 1',(596,160,116,52),TEXT,19))
-    children.append(label('Filter state',(712,160,66,52),TEXT,21,value='Home Filter'))
-    children.append(label('MPC PRESET',(rx,104,rw,40),TEXT,30))
-    children.append(label('All sounds are in the top bar.',(rx,154,rw,32),MUTED,23))
-    children.append(label('Choose a name to load it.',(rx,190,rw,32),MUTED,23))
-    children.append(rect('sound count divider',(rx,248,rw,1),LINE))
-    children.append(label('Available sounds',(rx,274,rw,30),MUTED,22))
-    children.append(label('Inventory',(rx,316,rw,36),COLORS['env'],24,value='library_page_text'))
-    children.append(label('Bank',(rx,388,rw,30),MUTED,22))
-    for part in range(2):children.append(label('Bank name',(rx,430+part*30,rw,30),TEXT,23,value='library_bank_text_'+str(part)))
-    children.append(label('Save edits with the MPC save icon.',(rx,548,rw,30),MUTED,20))
 
 def envelope(children):
     data={'version':1,'envelopeType':'DAHDSR','envelopeStyle':'WithoutHeader','envelopeName':'ENVELOPE','backgroundColour':'ff1c1f29','scaleColour':LINE,'lineColour':COLORS['env'],'fillColour':'2064d9ba','highlightColour':TEXT,'lineWidth':3,'handleWidth':40,'handleHeight':40,'handleShape':'Circle','handleLineWidth':2,'handleLineColour':COLORS['env'],'handleFillColour':BG,'handleTextColour':TEXT,'handleLineWidthOnPressed':2,'handleLineColourOnPressed':TEXT,'handleFillColourOnPressed':COLORS['env'],'handleTextColourOnPressed':BG,'handleArrowLineColourOnPressed':TEXT,'handleArrowFillColourOnPressed':COLORS['env']}
@@ -638,6 +626,10 @@ SMALL_FONT=SLOT_FONT if FORCE else 20
 # the readout moves down with the knob and keeps a readable box below the cell.
 SMALL_TOP=26
 SMALL_VALUE_H=24 if FORCE else 26
+# (user request): the value readout below an oscillator SOUND knob was clipped by
+# the 156 px slot height (the dial alone is 120 px starting at y 26). The cell
+# grows to hold caption, dial and readout, plus 2 px safety for the text box.
+SMALL_H=SMALL_TOP+KNOB+SMALL_VALUE_H+2
 def small_value_data(color):
     # The readout shows the sound parameter, not the Q-Link slot: the slot's display
     # text is the raw 0..1 float ('0.50' in the centre), the target prints '0%', '0'.
@@ -687,7 +679,7 @@ def draw_arrow(draw,cx,cy,radius,direction,ink):
     tip=cy+direction*length/2;neck=tip-direction*head
     draw.rectangle((cx-shaft/2,min(cy-direction*length/2,neck),cx+shaft/2,max(cy-direction*length/2,neck)),fill=ink)
     draw.polygon([(cx-head/2,neck),(cx+head/2,neck),(cx,tip)],fill=ink)
-def heart_points(cx,cy,size,steps=60):
+def heart_points(cx,cy,size,steps=360):
     # The curve every favourite marker in the plugin uses (16 sin^3 t wide,
     # 13 cos t - 5 cos 2t - 2 cos 3t - cos 4t tall), scaled to `size` pixels and centred on
     # (cx, cy). The row markers and the favourites button share it, so the symbol is the
@@ -700,9 +692,17 @@ def heart_points(cx,cy,size,steps=60):
     mid=(max(lift(t) for t in angles)+min(lift(t) for t in angles))/2
     scale=size/34.0
     return [(cx+16*math.sin(t)**3*scale,cy-(lift(t)-mid)*scale) for t in angles]
-def draw_heart(draw,cx,cy,size,ink=HEART):
-    # 0.0.24 (user request): the favourites filter wears the same pink heart as the rows.
-    draw.polygon(heart_points(cx,cy,size),fill=ink)
+def heart_glyph(w,h,size,filled,ink,stroke=3):
+    # (user request): the 60-point polyline at 1x left pixel stairs on the diagonals and
+    # uneven corners, so the heart looked frayed. Draw it on an 8x canvas with a dense
+    # sampling of the curve and shrink it with LANCZOS: fill and outline get even,
+    # smooth edges at every tile size.
+    scale=8
+    canvas=Image.new('RGBA',(w*scale,h*scale),(0,0,0,0));d=ImageDraw.Draw(canvas)
+    points=heart_points(w*scale/2,h*scale/2,size*scale)
+    if filled:d.polygon(points,fill=ink)
+    else:d.line(points+[points[0]],fill=ink,width=max(1,round(stroke*scale)),joint='curve')
+    return canvas.resize((w,h),Image.Resampling.LANCZOS)
 def draw_parent_arrow(draw,cx,cy,size,ink):
     # Distinguish the parent action from the straight page arrows.
     shaft_x=cx-size*.19
@@ -739,9 +739,8 @@ def nav_images(text,w,h,color='osc',font_size=22,icon=None):
             # Outline while the filter is off, filled while it is on, and both in the colours
             # the row markers use (grey outline, favourite fill): the button's own value picks
             # the image, so one heart language is spoken on the page (user request 0.0.24).
-            points=heart_points(w/2,h/2,min(w,h)-12)
-            if state=='on':d.polygon(points,fill=HEART)
-            else:d.line(points+[points[0]],fill='#'+MUTED[2:],width=3,joint='curve')
+            ink=HEART if state=='on' else '#'+MUTED[2:]
+            im.alpha_composite(heart_glyph(w,h,min(w,h)-12,state=='on',ink,3))
         elif icon=='parent':
             draw_parent_arrow(d,w/2,h/2,min(w,h)-14,(237,240,247,255))
         else:
@@ -838,9 +837,11 @@ def heart_tile(w,h,filled):
     tile=Image.new('RGBA',(w,h),'#222531');d=ImageDraw.Draw(tile)
     d.rectangle((0,0,w-1,h-1),outline='#'+LINE[2:],width=1)
     ink=HEART if filled else '#'+MUTED[2:]
-    points=heart_points(w/2,h/2,min(w,h)-18)
-    if filled:d.polygon(points,fill=ink)
-    else:d.line(points+[points[0]],fill=ink,width=3,joint='curve')
+    # A proportional margin keeps the heart a heart in small tiles too: 17% of the
+    # shorter side per side, at least 3 px (64x52: 9 px -> 34 px heart; 26x22: 4 px
+    # -> 14 px heart instead of 4 px).
+    side=min(w,h);size=side-2*max(3,round(side*0.17))
+    tile.alpha_composite(heart_glyph(w,h,size,filled,ink,3))
     return tile
 def heart_image(w,h,filled):
     # Written on every run: a cache that only fills gaps once shipped a marker whose pixels
@@ -863,9 +864,11 @@ def heart_frames(w,h,blank=False):
         image.paste(tile,(0,frame*h))
     image.save(skin/name)
     return name
-def loaded_heart(x,y):
+def loaded_heart(x,y,w=26,h=22):
     # The loaded preset's favourite state: same heart language as the LIBRARY rows.
-    return ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(26,22),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(x,y,26,22))
+    # The LIBRARY bottom line keeps its small marker (26x22); HOME asks for a larger
+    # one so the heart reads at a glance (user request).
+    return ent('Loaded heart','Image',{'version':2,'imageType':'FilmStrip','colour':'0','image':heart_frames(w,h),'numFrames':2,'handleName':handle('library_loaded_favourite'),'animated':False},(x,y,w,h))
 def heart_button(text,x,y,w,h,param,state,focus=True):
     # The image below carries the look, the transparent button on top takes the tap as a
     # one-shot command that the plugin immediately returns to 0. Its on image is the filled
@@ -1010,10 +1013,11 @@ def add_routing(c):
     c.append(label('CHOOSE A MODE, THEN A DESTINATION FOR EVERY SOURCE.',(24,496,full(620),24),MUTED,16))
 def add_appearance(c):
     # 0.3.55 (user request): the skin switch. A skin is a host document that is read
-    # when the plugin loads, so a theme cannot repaint the running screen; the two
+    # when the plugin loads, so a theme cannot repaint the running screen; the theme
     # buttons choose what the NEXT load draws (the plugin saves the choice next to
     # itself and copies that variant over the active skin then). The status line is
     # the plugin's own text, so no button can promise a look the screen does not have.
+    # 0.0.49 (user request): a third button picks the plain, image-free skin.
     # 0.0.13 (user request): the page also carries the parameter browser and LIVE
     # GRAPHICS of the removed ADVANCED page. The theme block keeps the band under the
     # page header; the three controls fill the second row (ROW2) below their caption,
@@ -1023,15 +1027,16 @@ def add_appearance(c):
     # the third cell starts, so the cluster lines up with the cells below it — and the
     # learn buttons fill what is left of it. The parameter row keeps the shared slot grid,
     # because those three cells are the component every page uses.
-    col=(SCREEN_RIGHT-24 if FORCE else col_x(2)-24);bw=force_w(128);bh=52;gap=force_w(12)
+    col=(SCREEN_RIGHT-24 if FORCE else col_x(2)-24);bw=force_w(102);bh=52;gap=force_w(8)
     # The learn block starts after the theme block and fills the rest of the column, so the
     # two blocks cannot drift apart or leave the column when a button width changes.
-    mx=24+2*bw+gap+full(24);lw=(24+col-mx-gap)//2
+    mx=24+3*bw+2*gap+full(24);lw=(24+col-mx-gap)//2
     assert lw>=full(150),'the MIDI learn buttons would drop below the readable width'
     top=136
     c.append(label('SKIN THEME',(24,top,bw,24),MUTED,18))
     c.append(nav_button('BLUE',24,top+30,bw,bh,'Theme Blue',color='osc'))
     c.append(nav_button('GOLD',24+bw+gap,top+30,bw,bh,'Theme Gold',color='osc'))
+    c.append(nav_button('PLAIN',24+2*(bw+gap),top+30,bw,bh,'Theme Plain',color='osc'))
     # The status ends just before the learn block, so a longer text cannot run into the
     # note readout beside it.
     c.append(label('Theme status',(24,top+90,mx-24-full(8),26),COLORS['env'],24,value='theme_status'))
@@ -1044,7 +1049,7 @@ def add_appearance(c):
     c.append(nav_button('LEARN FAV',mx+lw+gap,top+30,lw,bh,'Favourite MIDI Learn',steady=True))
     c.append(label('Random MIDI',(mx,top+90,lw,26),TEXT,18,value='Random MIDI Note'))
     c.append(label('Favourite MIDI',(mx+lw+gap,top+90,lw,26),TEXT,18,value='Favourite MIDI Note'))
-    c.append(label('BOTH SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+126,col,22),MUTED,16))
+    c.append(label('ALL SKINS SHIP WITH THE PLUGIN, AND THE CHOICE IS SAVED NEXT TO IT.',(24,top+126,col,22),MUTED,16))
     c.append(label('RELOAD THE PLUGIN (OR RESTART THE MPC) TO DRAW THE CHOSEN ONE.',(24,top+150,col,22),MUTED,16))
     # 0.3.57 (user request): the OSC page images can be switched off here, next
     # to LIVE GRAPHICS. Off hides the waveform strip and the phase dot on all
@@ -1283,7 +1288,7 @@ def pick_targets(children):
 # Three wide columns (308 px at x = 24, 356, 688): two rows of three fill the
 # content area, so a section carries at most six controls. The oscillator's
 # sound section shows its 16:9 graph in the first cell row and four controls.
-def cell_position(chart,section,slot,cols=3):
+def cell_position(chart,section,slot,cols=3,group=None):
     if chart=='home':
         if slot<4:return 24+slot*(HOME_MACRO_W+12),166
         return (SCREEN_RIGHT-SLOT_W)//2,ROW2
@@ -1292,7 +1297,8 @@ def cell_position(chart,section,slot,cols=3):
         # controls sit in two columns left of it (slots 0 and 1 are the file and the
         # on switch, drawn by the list and the header).
         col,row=divmod(max(0,slot-2),2)
-        return col_x(col),166+(ROW2-166)*row
+        y=SOUND_ROW_Y if FORCE and row==0 else 166+(ROW2-166)*row
+        return col_x(col),y
     if chart=='appearance':
         # 0.0.13 (user request): the parameter browser and LIVE GRAPHICS fill the row
         # under the skin block instead of the first one, which the theme now owns.
@@ -1323,7 +1329,10 @@ def cell_position(chart,section,slot,cols=3):
         row,col=divmod(slot,2)
         span=2*SLOT_W+24
         return (SCREEN_RIGHT-span)//2+col*(SLOT_W+24),166+(ROW2-166)*row
-    row,col=divmod(slot,3);return col_x(col),166+(ROW2-166)*row
+    row,col=divmod(slot,3)
+    # (user request): the filter SOUND row stands below its header on/off switch.
+    y=SOUND_ROW_Y if FORCE and group==2 and section==0 and row==0 else 166+(ROW2-166)*row
+    return col_x(col),y
 from surface_spec import DESTINATIONS
 all_children=[]
 version=json.loads((project/'plugin.json').read_text())['version']
@@ -1425,8 +1434,11 @@ for i,view in enumerate(VIEWS):
         if chart=='home':
             # The loaded preset's heart is also on the HOME tab, so the user sees
             # whether the sounding preset is a favourite without opening LIBRARY.
-            children.append(loaded_heart(24,72))
-            for part in range(4):children.append(label('Import status',(24+part*244,134,236,26),COLORS['mod'],18,value=f'display_load_text_{part}'))
+            # (user request): larger than the LIBRARY marker, the same 64x52 heart
+            # the LIBRARY rows use.
+            children.append(loaded_heart(24,72,64,52))
+            # (user request): no load status line on HOME ("Loaded: <preset>").
+            # The status readouts stay as parameters; the page draws no text row.
         for section,(title_text,button_x,button_w) in enumerate(section_buttons):
             # The Force's native tab bar writes no page, so the section button itself
             # names its tab (group*8+section) and the plugin resolves the page from
@@ -1489,7 +1501,7 @@ for i,view in enumerate(VIEWS):
                     # The full-width Force section strip owns the header band, so its
                     # sound switch sits just below it. The MPC keeps the old position.
                     children.append(conditional(ent('Sample on','osc-switch-'+color,{'version':1,'handleName':'Data'},
-                        (24,136 if FORCE else 76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Sample On]/'+handle(name))]),sec_show(0)))
+                        (24,HEADER_SWITCH_Y,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName[Sample On]/'+handle(name))]),sec_show(0)))
                     continue
                 if isinstance(chart,int) and section==0 and name==f'osc_{chart+1}_on':
                     # The full-width Force section strip owns the header band; the
@@ -1501,9 +1513,9 @@ for i,view in enumerate(VIEWS):
                 if view['group']==2 and section==0 and name in ['filter_1_on','filter_2_on']:
                     filter_name='Filter 1' if name=='filter_1_on' else 'Filter 2'
                     children.append(conditional(ent(filter_name+' on','osc-switch-fx',{'version':1,'handleName':'Data'},
-                        (24,136 if FORCE else 76,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName['+filter_name+' On]/'+handle(name))]),sec_show(0)))
+                        (24,HEADER_SWITCH_Y,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName['+filter_name+' On]/'+handle(name))]),sec_show(0)))
                     continue
-                x,y=cell_position(chart,section,slot,part.get('cols',3))
+                x,y=cell_position(chart,section,slot,part.get('cols',3),view['group'])
                 home_width=(((SCREEN_RIGHT-(24 if FORCE else 48)-36)//4) if slot<4 else SLOT_W) if chart=='home' else None
                 # 0.3.34: the wave frame cell shares its row with the table knob.
                 # 0.0.44: on the Force it uses the same compact centred cell as the
@@ -1600,8 +1612,8 @@ for i,view in enumerate(VIEWS):
             if not FORCE:children.append(nav_button('LIBRARY',SCREEN_RIGHT-24-156,512,156,52,*page_nav(LIBRARY_VIEW)))
     elif chart=='library':add_library(children)
     # 0.0.13: the device-only diagnostic readouts lived on the removed ADVANCED page.
-    # They were never part of a release build, and HOME already draws the same four
-    # status parts the plugin writes them into, so the page block is gone.
+    # They were never part of a release build, and the load status parts are host
+    # readouts only (user request: no status text on HOME), so the page block is gone.
     for e in children:
         b=dict(e)['bounds'];x,y,w,h=map(int,dict(b)['bounds'].split())
         b[:]=[(k,f'{x} {y-64} {w} {h}' if k=='bounds' else v) for k,v in b]
@@ -1677,6 +1689,29 @@ replacements=[{'key':'Parameter '+str(p['index']),'value':p['choices']} for p in
 replacements.append({'key':'Parameter '+str(index('Table Step')),'value':[str(n) for n in range(1,TABLE_STEPS+1)]})
 replacements.append({'key':'Parameter '+str(index('Favourite Step')),'value':[str(n) for n in range(1,FAVOURITE_STEPS+1)]})
 replacements.append({'key':'Parameter '+str(index('Sample Step')),'value':[str(n) for n in range(1,SAMPLE_STEPS+1)]})
+# User request (0.0.47): the shipped JSON carries only what its pages use. Some local
+# definitions (old HOME cells, Force-only helpers on the MPC layout) and many choice
+# lists belong to controls no page binds; the host can never reach them. Keep the
+# definitions the tabs reach and the replacementStrings for the parameters they use.
+def json_strings(node):
+    if isinstance(node,g.Obj):
+        for _,value in node:yield from json_strings(value)
+    elif isinstance(node,dict):
+        for value in node.values():yield from json_strings(value)
+    elif isinstance(node,(list,tuple)):
+        for value in node:yield from json_strings(value)
+    elif isinstance(node,str):yield node
+def reachable_definitions(entries,roots):
+    values={dict(entry)['key']:dict(entry)['value'] for entry in entries};keys=set(values)
+    pending=list(set(json_strings(roots))&keys);kept=set()
+    while pending:
+        key=pending.pop()
+        if key in kept:continue
+        kept.add(key);pending.extend((set(json_strings(values[key]))&keys)-kept)
+    return [entry for entry in entries if dict(entry)['key'] in kept]
+definitions=reachable_definitions(definitions,tabs)
+used_parameters={int(m.group(1)) for text in json_strings([tabs,definitions]) for m in re.finditer(r'Parameter (\d+)',text)}
+replacements=[r for r in replacements if int(r['key'].split()[-1]) in used_parameters]
 tui={'pageData':{'version':1,'componentDefinitions':{'version':2,'importFiles':[],'localComponentDefinitions':definitions},'replacementStrings':replacements,'info':{'version':1,'type':'CompleteDescription'},'tabs':tabs}}
 qlinks={'version':4,'info':{'version':1,'type':'CompleteDescription'},'Screen Mode Q-Links':{'version':4,'map':maps},'Program Mode Q-Links':{f'Q-Link {i+1}':index(n) for i,n in enumerate(['macro_control_1','macro_control_2','macro_control_3','macro_control_4','filter_1_cutoff','filter_1_resonance','filter_2_cutoff','filter_2_resonance','Env attack','Env decay','Env sustain','Env release','volume','Voices','osc_1_wave_frame','osc_1_unison_voices'])}}
 for state in ['off','on']:
@@ -1881,13 +1916,14 @@ for tab in tabs:bind_native_handles(dict(tab['componentDefinition'])['components
 # prefers "TUI - Force.json" over "TUI.json" (ui-reference 8.4), so an MPC still
 # loads the untouched layout.
 name='TUI - Force.json' if FORCE else 'TUI.json'
-def skin_json(value):
-    # 0.3.48 (user report): the skins are checked in, and the SDK dumper steps by four
-    # spaces while the stored files use two. Writing its output unchanged turned every
-    # regeneration into a whole-file reindent that buried the real edits, so the step
-    # is halved here. The JSON itself is unchanged, byte for byte besides indentation.
-    return '\n'.join(' '*((len(line)-len(line.lstrip(' ')))//2)+line.lstrip(' ') for line in g.dump_json(value).split('\n'))
-(skin/name).write_text(skin_json(tui)+'\n',encoding='utf-8')
-(skin/('Q-Links - Force.json' if FORCE else 'Q-Links.json')).write_text(g.dump_json(qlinks)+'\n',encoding='utf-8')
+# User request (0.0.47): the skins are stored minified. The generator used to write
+# indented JSON for readable diffs; the files were 4.7 to 9.2 MiB on the device and
+# the whitespace was over half of that. compact_json keeps the exact values, key
+# order and repeated keys of g.dump_json, only without spaces.
+(skin/name).write_text(compact_json(tui)+'\n',encoding='utf-8')
+(skin/('Q-Links - Force.json' if FORCE else 'Q-Links.json')).write_text(compact_json(qlinks)+'\n',encoding='utf-8')
+# Blue and Gold share these custom Q-Link maps; the theme switch restores them when it
+# leaves the plain skin, whose native tabs need their own map (0.0.49).
+(skin/('Q-Links - Force Blue.json' if FORCE else 'Q-Links Blue.json')).write_text(compact_json(qlinks)+'\n',encoding='utf-8')
 print('Generated',len(tabs),'native pages;',len(params),'parameters;',len(replacements),'choice labels;',name,'right edge',SCREEN_RIGHT)
 

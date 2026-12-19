@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// 0.3.55 (user request): the APPEARANCE page switches between the two shipped
+// 0.3.55 (user request): the APPEARANCE page switches between the shipped
 // skins. A skin is a host document that is read when the plugin loads; its format
 // has no theme switch, so nothing can repaint a running screen. The choice is
 // therefore stored in Skin.json next to the plugin and the matching variant is
-// copied over the active skin file at the next load. Only the constructor and the
+// copied over the active skin files at the next load. Only the constructor and the
 // service thread touch these files, never the audio thread.
+// 0.0.49 (user request): a third, plain skin draws generic host controls only and
+// names no images, so it ships its own Q-Link map beside the active one. Every
+// theme swap therefore copies the TUI and Q-Link files together.
 #include <cctype>
 #include <cstdio>
 #include <system_error>
@@ -16,31 +19,63 @@
 // reads. Deciding this at compile time does not work: the deployed build defines no
 // product macro, so a version that wrote only "TUI.json" left the Force on the
 // theme it shipped with however often the plugin was reloaded (user report).
-struct SkinFile{std::string variant,active;};
-inline std::array<SkinFile,2> skinFiles(const std::string& folder,const std::string& theme){
-    return {SkinFile{folder+"/TUI "+theme+".json",folder+"/TUI.json"},
-            SkinFile{folder+"/TUI - Force "+theme+".json",folder+"/TUI - Force.json"}};
-}
+struct SkinFile{std::string variant,active,qvariant,qactive;};
 inline std::string themeCaption(const std::string& theme){
     std::string text=theme;for(char& c:text)c=char(std::toupper(static_cast<unsigned char>(c)));return text;
 }
+inline std::array<SkinFile,2> skinFiles(const std::string& folder,const std::string& theme){
+    const std::string name=themeCaption(theme);
+    // Blue and Gold share the custom skin's Q-Link map; the plain skin has its own.
+    const std::string qlinks=theme=="plain"?"Q-Links Plain":"Q-Links Blue";
+    const std::string qlinksForce=theme=="plain"?"Q-Links - Force Plain":"Q-Links - Force Blue";
+    return {SkinFile{folder+"/TUI "+name+".json",folder+"/TUI.json",
+                     folder+"/"+qlinks+".json",folder+"/Q-Links.json"},
+            SkinFile{folder+"/TUI - Force "+name+".json",folder+"/TUI - Force.json",
+                     folder+"/"+qlinksForce+".json",folder+"/Q-Links - Force.json"}};
+}
 inline std::string Vitaleon::skinFolder()const{return mpc::pluginFolder()+"/Plugin Skins";}
 inline std::string Vitaleon::skinThemePath()const{return mpc::pluginFolder()+"/Skin.json";}
+inline std::string skinThemeOfText(const std::string& text){
+    // A gold skin names its images with the gold- prefix, the plain skin names no
+    // images at all, and a blue skin references .png files. 0.0.47 minified the
+    // files, so their sizes no longer tell the themes apart (Blue and Gold differ
+    // only by that prefix).
+    if(text.find("\"gold-")!=std::string::npos)return "gold";
+    if(text.find(".png")==std::string::npos)return "plain";
+    return "blue";
+}
 inline std::string Vitaleon::detectSkinTheme()const{
-    // The two variants differ in size by megabytes, so the shipped skin names itself
-    // without parsing five megabytes. A theme counts as active only when every skin
-    // file the folder ships holds it, so a half-switched folder is repaired at the
-    // next load instead of being reported as the drawn theme.
+    // A theme counts as active only when every skin file the folder ships holds it,
+    // so a half-switched folder is repaired at the next load instead of being
+    // reported as the drawn theme. Each active TUI file is read once; the small
+    // Q-Link maps must match their variant too, or a stale map would survive a
+    // switch back from the plain skin.
     namespace fs=std::filesystem;const std::string folder=skinFolder();
-    for(const char* theme:{"blue","gold"}){
+    const auto activeFiles=skinFiles(folder,"blue");   // active names are the same for every theme
+    std::array<std::string,2> activeTheme;std::array<bool,2> activePresent{{false,false}};
+    for(size_t i=0;i<activeFiles.size();++i){
+        std::vector<uint8_t> bytes;
+        if(mpc::readFile(activeFiles[i].active,bytes)){
+            activePresent[i]=true;
+            activeTheme[i]=skinThemeOfText(std::string(bytes.begin(),bytes.end()));
+        }
+    }
+    for(const char* theme:{"blue","gold","plain"}){
         bool known=false,matching=true;
-        for(const auto& file:skinFiles(folder,theme)){
+        const auto files=skinFiles(folder,theme);
+        for(size_t i=0;i<files.size();++i){
+            const auto& file=files[i];
             std::error_code variantError,activeError;
-            const auto variant=fs::file_size(file.variant,variantError);
-            if(variantError)continue;
-            const auto active=fs::file_size(file.active,activeError);
-            if(activeError)continue;
-            known=true;if(active!=variant)matching=false;
+            if(!fs::is_regular_file(file.variant,variantError))continue;
+            if(!fs::is_regular_file(file.active,activeError))continue;
+            known=true;
+            if(!activePresent[i]||activeTheme[i]!=theme){matching=false;break;}
+            std::error_code qvariantError,qactiveError;
+            if(fs::is_regular_file(file.qvariant,qvariantError)){
+                if(!fs::is_regular_file(file.qactive,qactiveError)){matching=false;break;}
+                std::vector<uint8_t> qactive,qvariant;
+                if(!mpc::readFile(file.qactive,qactive)||!mpc::readFile(file.qvariant,qvariant)||qactive!=qvariant){matching=false;break;}
+            }
         }
         if(known&&matching)return theme;
     }
@@ -55,20 +90,28 @@ inline std::string Vitaleon::readSkinTheme()const{
                 theme=state.at("theme").get<std::string>();
         }catch(const std::exception&){/* a broken file means the build's default skin */}
     }
-    return theme=="blue"||theme=="gold"?theme:std::string();
+    return theme=="blue"||theme=="gold"||theme=="plain"?theme:std::string();
 }
-inline bool Vitaleon::installSkinTheme(const std::string& theme,std::string& error){
+inline bool copySkinFile(const std::string& source,const std::string& target){
     // Temp file and rename per file, like Favourites.json: a power cut mid-copy leaves
     // the previous skin instead of a truncated one the host cannot draw.
+    const std::string temp=target+".tmp";std::error_code ec;
+    std::filesystem::copy_file(source,temp,std::filesystem::copy_options::overwrite_existing,ec);
+    if(!ec)std::filesystem::rename(temp,target,ec);
+    if(ec){std::error_code ignored;std::filesystem::remove(temp,ignored);return false;}
+    return true;
+}
+inline bool Vitaleon::installSkinTheme(const std::string& theme,std::string& error){
     namespace fs=std::filesystem;const std::string folder=skinFolder();bool copied=false;
     for(const auto& file:skinFiles(folder,theme)){
         std::error_code absent;
         if(!fs::is_regular_file(file.variant,absent))continue;   // not shipped for this product
-        const std::string temp=file.active+".tmp";std::error_code ec;
-        fs::copy_file(file.variant,temp,fs::copy_options::overwrite_existing,ec);
-        if(!ec)fs::rename(temp,file.active,ec);
-        if(ec){std::error_code ignored;fs::remove(temp,ignored);error="READ-ONLY FOLDER";return false;}
+        if(!copySkinFile(file.variant,file.active)){error="READ-ONLY FOLDER";return false;}
         copied=true;
+        std::error_code qabsent;
+        if(fs::is_regular_file(file.qvariant,qabsent)){
+            if(!copySkinFile(file.qvariant,file.qactive)){error="READ-ONLY FOLDER";return false;}
+        }
     }
     if(!copied){error="NO "+themeCaption(theme)+" SKIN";return false;}
     return true;
@@ -76,7 +119,7 @@ inline bool Vitaleon::installSkinTheme(const std::string& theme,std::string& err
 inline void Vitaleon::prepareSkinTheme(){
     // Called from the constructor, before the host reads this load's skin. It only
     // copies when the saved choice and the shipped skin disagree, so an ordinary
-    // start never rewrites five megabytes.
+    // start never rewrites the skin files.
     skinTheme_=detectSkinTheme();skinThemeChoice_=readSkinTheme();
     if(skinThemeChoice_.empty()){
         skinThemeChoice_=skinTheme_;
@@ -93,9 +136,10 @@ inline void Vitaleon::publishSkinThemes(){
     // the page never claims the screen is already painted in the other one.
     if(themeBlue_>=0)publishNormalised(themeBlue_,skinThemeChoice_=="blue"?1.f:0.f);
     if(themeGold_>=0)publishNormalised(themeGold_,skinThemeChoice_=="gold"?1.f:0.f);
+    if(themePlain_>=0)publishNormalised(themePlain_,skinThemeChoice_=="plain"?1.f:0.f);
 }
 inline void Vitaleon::chooseSkinTheme(const std::string& theme){
-    if(theme!="blue"&&theme!="gold")return;
+    if(theme!="blue"&&theme!="gold"&&theme!="plain")return;
     skinThemeChoice_=theme;
     {std::lock_guard<std::mutex> lock(skinMutex_);
      skinThemeMessage_=theme==skinTheme_?themeCaption(theme)+" ACTIVE":themeCaption(theme)+" - RELOAD PLUGIN";}
@@ -106,7 +150,7 @@ inline void Vitaleon::skinThemeChanged(int index,float plain){
     // The host toggles a bool, so a tap on the lit theme writes 0. That is no choice:
     // put the radio back and change nothing.
     if(plain<=0.5f){publishSkinThemes();return;}
-    chooseSkinTheme(index==themeBlue_?"blue":"gold");
+    chooseSkinTheme(index==themeBlue_?"blue":index==themeGold_?"gold":"plain");
 }
 inline bool Vitaleon::formatSkinTheme(int index,std::string& out){
     if(index!=themeStatus_)return false;

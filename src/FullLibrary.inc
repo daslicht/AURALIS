@@ -406,14 +406,16 @@ inline void Vitaleon::serviceFavourites(){
     }
     if(favouriteMidiPending_.exchange(false,std::memory_order_relaxed)){
         // A note can only address the sound that is already loaded, never a list row.
-        std::string label,name;
-        {std::lock_guard<std::mutex> lock(stateMutex_);label=selectedAsset_.label;name=loadedName_;}
+        std::string label;
+        {std::lock_guard<std::mutex> lock(stateMutex_);label=selectedAsset_.label;}
         if(label.empty()){
             {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_="Load a sound from the list before favouriting it.";}
             setLoadStatus(2);
         }else{
             const bool now=!isFavourite(label);setFavourite(label,now);
-            {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=(now?"Favourite: ":"Favourite removed: ")+name;}
+            // (user request): no "Favourite: <name>" status text. The heart on HOME
+            // and on the row shows the state; the status line stays empty.
+            {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_.clear();}
             setLoadStatus(0);refreshLibrary();browserDisplayDirty_.store(true);
         }
     }
@@ -533,9 +535,8 @@ inline bool Vitaleon::libraryChanged(int index,float plain){
         if(label.empty())return true;
         const bool wanted=!isFavourite(label);
         setFavourite(label,wanted);
-        std::string name=std::filesystem::path(label).filename().stem().string();
-        while(!name.empty()&&name.front()==' ')name.erase(0,1);
-        {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_=(wanted?"Favourite: ":"Favourite removed: ")+name;}
+        // (user request): no "Favourite: <name>" status text; the heart shows the state.
+        {std::lock_guard<std::mutex> lock(stateMutex_);loadMessage_.clear();}
         setLoadStatus(0);refresh();return true;
     }
     if(index==libraryCategory_){

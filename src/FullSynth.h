@@ -150,6 +150,7 @@ public:
     void testRefreshBrowser(){std::lock_guard<std::mutex> lock(browserMutex_);if(browser_.path.empty()||browserJobs_.size()>=16)return;BrowserJob job{12,browser_.path,browser_.root};job.keepStatus=true;browserJobs_.push_back(std::move(job));browserPending_.fetch_add(1);}
     std::string testSkinThemeStatus(){std::lock_guard<std::mutex> lock(skinMutex_);return skinThemeMessage_;}
     bool testInstallSkinTheme(const std::string& theme){std::string error;return installSkinTheme(theme,error);}
+    std::string testDetectSkinTheme()const{return detectSkinTheme();}
     // Engine checks start from the Init state instead of the first installed sound.
     void testNoStartSound(){startSound_.store(false);}
     bool testEngineSwitch(const std::string& key)const{for(const auto& b:bindings_)if(b.key==key)return b.value->value()!=0;return false;}
@@ -698,7 +699,7 @@ private:
     // 0.3.55: the APPEARANCE page's skin switch. skinTheme_ is the theme the active
     // skin file holds, skinThemeChoice_ what Skin.json asks for; the two differ only
     // until the next load copies the chosen variant over the active file.
-    int themeBlue_=-1,themeGold_=-1,themeStatus_=-1;
+    int themeBlue_=-1,themeGold_=-1,themePlain_=-1,themeStatus_=-1;
     std::string skinTheme_,skinThemeChoice_,skinThemeMessage_;
     std::mutex skinMutex_;
     std::atomic<bool> skinThemeDirty_{false};

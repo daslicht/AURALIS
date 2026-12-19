@@ -9,7 +9,12 @@ the 32 factory tables and a two-entry Library Bank).
 from pathlib import Path
 import json, re
 project = Path(__file__).resolve().parents[1]
-skin = (project / 'skins/TUI.json').read_text(encoding='utf-8')
+skin_path = project / 'skins/TUI.json'
+skin = skin_path.read_text(encoding='utf-8')
+if '.png' not in skin:
+    fallback = project / 'skins/TUI Gold.json'
+    if fallback.is_file():
+        skin = fallback.read_text(encoding='utf-8')
 params = {p['index']: p['name'] for p in json.loads((project / 'build/params.json').read_text(encoding='utf-8'))['params']}
 labelled = {int(m.group(1)): re.sub(r'\s+', '', m.group(2)) for m in re.finditer(r'"key":\s*"Parameter (\d+)",\s*"value":\s*\[([^\]]*)\]', skin)}
 bad = []

@@ -65,9 +65,21 @@ table=json.dumps({'groups':[{'components':[{'type':'Wave Source','keyframes':[{'
 (startup/'Content/Presets/User/Wavetables/User Table.vitaltable').write_text(table)
 start_env=os.environ.copy();start_env['MPC_PLUGIN_FOLDER']=str(startup)
 env=os.environ.copy();env['MPC_PLUGIN_FOLDER']=str(fixture)
+# The C++ surface checks describe the custom skin. When the plain skin is selected
+# as the active one in skins/, point them at the custom Gold variant instead.
+def custom_skin(name):
+    active=project/'skins'/name
+    try:
+        if '.png' in active.read_text(encoding='utf-8'):return active
+    except OSError:pass
+    fallback=project/'skins'/name.replace('.json',' Gold.json')
+    return fallback if fallback.is_file() else active
+skin_docs=out/'skin-documents';skin_docs.mkdir(exist_ok=True)
+shutil.copyfile(custom_skin('TUI.json'),skin_docs/'TUI.json')
+shutil.copyfile(custom_skin('TUI - Force.json'),skin_docs/'TUI - Force.json')
 with (out/'results.log').open('w') as log:
     started=subprocess.run([str(exe),'--startup-tables'],env=start_env,stdout=log,stderr=subprocess.STDOUT)
-    result=subprocess.run([str(exe),args.presets,str(out/'preview-values.json'),str(fixture),str(project/'skins/TUI.json')],env=env,stdout=log,stderr=subprocess.STDOUT)
+    result=subprocess.run([str(exe),args.presets,str(out/'preview-values.json'),str(fixture),str(skin_docs/'TUI.json')],env=env,stdout=log,stderr=subprocess.STDOUT)
     empty=out/'no-content';(empty/'Content').mkdir(parents=True,exist_ok=True);bare=os.environ.copy();bare['MPC_PLUGIN_FOLDER']=str(empty)
     log.flush();second=subprocess.run([str(exe),'--no-content',str(out/'init-values.json')],env=bare,stdout=log,stderr=subprocess.STDOUT)
 # The main run always exits 1 (six known failures), so a broken start scan must name

@@ -175,8 +175,8 @@ inline void Vitaleon::createControls(){
     // tap writes the sounding state as a .vital file; the service thread does the disk
     // work, the handle returns to 0 so no host repaint can leave it lit.
     {auto p=mpc::boolParam("library_save","Save Preset",false);p.automatable=false;librarySave_=addParam(p);}
-    // 0.3.55 (user request): the APPEARANCE page switches between the two skins the
-    // build ships. A skin is read when the plugin loads, so the two buttons are a radio
+    // 0.3.55 (user request): the APPEARANCE page switches between the skins the
+    // build ships. A skin is read when the plugin loads, so the theme buttons are a radio
     // for the NEXT load: the choice goes to Skin.json and the matching variant is copied
     // over the active skin file then. Theme Status names what is drawn right now, so the
     // page never promises a look the screen does not have. Appended last, as always.
@@ -194,7 +194,6 @@ inline void Vitaleon::createControls(){
     // cell steps its sounds and formatValue() prints the name; an edited file needs no
     // build. (The MPC opens no ComboBox for a VST parameter, ui-reference 6.8.)
     {auto p=mpc::intParam("library_category","Preset Category",0,presetCategoryCount()-1,0);p.automatable=false;libraryCategory_=addParam(p);}
-    publishSkinThemes();
     // The learned MIDI keys are settings of the plugin, not of the project (user report: a
     // new instance started with MIDI off). Read them once both parameters exist, so every
     // instance starts with the same remote controls.
@@ -209,6 +208,11 @@ inline void Vitaleon::createControls(){
     // phase dot before the host decodes them, and skips their readout updates.
     // Off is the default: performance before eye candy on the Force.
     {auto p=mpc::boolParam("osc_images","OSC Images",false);p.automatable=false;oscImages_=addParam(p);}
+    // 0.0.49 (user request): the third skin uses only generic host controls and no
+    // images. Appended after every existing parameter so no index moves; the radios
+    // are published once all three choices exist.
+    {auto p=mpc::boolParam("theme_plain","Theme Plain",false);p.automatable=false;themePlain_=addParam(p);}
+    publishSkinThemes();
     loadLiveGraphics();applyLiveGraphics();
 }
 
@@ -403,7 +407,7 @@ inline void Vitaleon::parameterChanged(int index,float plain){
         return;
     }
     listStep(index,plain);
-    if(index==themeBlue_||index==themeGold_){skinThemeChanged(index,plain);return;}
+    if(index==themeBlue_||index==themeGold_||index==themePlain_){skinThemeChanged(index,plain);return;}
     fxPlanDirty_.store(true,std::memory_order_relaxed);
     for(int i=0;i<9;++i)if(index==effectEnabled_[size_t(i)]){
         int order[9];vital::utils::decodeFloatToOrder(order,get(effectOrder_),9);

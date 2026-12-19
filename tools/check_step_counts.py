@@ -4,7 +4,18 @@ Static consistency check of the generated skin; the MPC renderer is not emulated
 import json,re,collections
 from pathlib import Path
 project=Path(__file__).resolve().parent.parent
-page=json.loads((project/'skins/TUI.json').read_text(encoding='utf-8'))['pageData']
+# This audit models the custom skin; when the plain skin is selected as active,
+# read the custom Gold variant instead of the generic pages.
+def custom_skin_path():
+    active=project/'skins/TUI.json'
+    text=active.read_text(encoding='utf-8')
+    if '.png' not in text:
+        fallback=project/'skins/TUI Gold.json'
+        if fallback.is_file():return fallback
+    return active
+skin_path=custom_skin_path()
+skin_raw=skin_path.read_text(encoding='utf-8')
+page=json.loads(skin_raw)['pageData']
 params=json.loads((project/'build/params.json').read_text())['params']
 strings={d['key']:d['value'] for d in page['replacementStrings']}
 definitions={d['key']:d['value'] for d in page['componentDefinitions']['localComponentDefinitions']}
@@ -40,9 +51,10 @@ for name in ['UI Group','UI Page','UI Section','UI Pick']:
     index=next(p['index'] for p in params if p['name']==name)
     if 'Parameter '+str(index) in strings:errors.append((index,name,'navigation parameter has replacementStrings'))
 # Overlay widgets need their two "version" keys; a JSON round trip drops one.
-raw=(project/'skins/TUI.json').read_text(encoding='utf-8')
+# The skins are minified (no spaces after a colon), so allow optional whitespace.
+raw=skin_raw
 overlays=0
-for m in re.finditer(r'"type": "(KnobOverlay|MenuOverlay)",\s*"data": \{\s*"version": (\d),\s*"(\w+)": (\d)?',raw):
+for m in re.finditer(r'"type":\s*"(KnobOverlay|MenuOverlay)",\s*"data":\s*\{\s*"version":\s*(\d),\s*"(\w+)":\s*(\d)?',raw):
     overlays+=1;expected=('2','1') if m[1]=='KnobOverlay' else ('1','1')
     if m[3]!='version' or (m[2],m[4])!=expected:errors.append((m[1],'needs version keys',expected))
 if overlays!=2:errors.append(('expected 2 overlay widgets',overlays))

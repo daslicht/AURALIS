@@ -4,6 +4,7 @@
 #include "../src/engine/synth_lfo.h"
 #include <iostream>
 #include <sstream>
+#include <array>
 #include <new>
 MPC_PLUGIN_ENTRY(Vitaleon)
 static thread_local bool audit=false;
@@ -702,6 +703,7 @@ int main(int argc,char** argv){
    auto heartState=[&](int row){return synth->getNormalised(id("library_favourite_state_"+std::to_string(row)));};
    auto heart=[&](int row){return heartState(row)>0.75f;};
    auto favouritesText=[&]{std::vector<uint8_t> bytes;if(!mpc::readFile(favouritesFile,bytes))return std::string();return std::string(bytes.begin(),bytes.end());};
+   auto statusText=[&]{std::string text;for(int i=0;i<4;++i)text+=synth->displayText(id("display_load_text_"+std::to_string(i)));return text;};
    // The LIBRARY rows are the drive browser, so a heart belongs to the entry a row shows
    // (user report: the hearts kept the state of the first list while navigating).
    auto browserRow=[&](const std::string& text){for(int p=0;p<10;++p){for(int row=0;row<6;++row)if(synth->displayText(id("storage_row_"+std::to_string(row*2+1)))==text){synth->set(id("storage_command_"+std::to_string(6+row)),1);settle();return true;}synth->set(id("storage_command_4"),1);settle();}return false;};
@@ -722,6 +724,7 @@ int main(int argc,char** argv){
    check(std::abs(heartState(0)-.5f)<1e-6&&heart(0)==0&&heart(5)==0,"a missing favourites file leaves every preset unhearted");
    synth->set(row0,1);settle();
    check(heart(0)==1&&favouritesText().find("\"favourites\":[\"")!=std::string::npos,"a heart tap stores the preset in Favourites.json");
+   check(statusText().empty(),"a heart tap writes no 'Favourite:' status text");
    synth->testReloadFavourites();settle();
    check(heart(0)==1,"the heart survives reading the file again");
    synth->set(id("storage_command_4"),1);settle();
@@ -758,8 +761,10 @@ int main(int argc,char** argv){
    check(synth->testHeld(0,64)==0,"the favourite key leaves nothing held");
    playNote(64,true);playNote(64,false);
    check(heart(0)==0,"the learned note removes the favourite of the loaded sound");
+   check(statusText().empty(),"the learned favourite key writes no 'Favourite removed:' status text");
    playNote(64,true);playNote(64,false);
    check(heart(0)==1,"the learned note sets it again");
+   check(statusText().empty(),"the learned favourite key writes no 'Favourite:' status text");
    check(synth->getNormalised(id("library_loaded_favourite"))>0.5f,"the message badge shows the loaded preset as a favourite");
    // Regression: playing notes must not disturb the hearts (user report: the markers
    // vanished as soon as a MIDI note was played).
@@ -767,6 +772,7 @@ int main(int argc,char** argv){
    check(heart(0)==1,"a played note leaves the hearts alone");
    synth->set(row0,1);settle();
    check(heart(0)==0&&favouritesText().find("\"favourites\":[]")!=std::string::npos,"a second heart tap removes the favourite from the file");
+   check(statusText().empty(),"removing a heart writes no 'Favourite removed:' status text");
    check(synth->getNormalised(id("library_loaded_favourite"))<0.5f,"the message badge clears when the loaded preset loses its heart");
    synth->set(row0,1);settle();
    {std::ofstream broken(favouritesFile,std::ios::binary);broken<<"{not json";}
@@ -917,19 +923,19 @@ int main(int argc,char** argv){
   }
   ctx.midi=notes.data();ctx.numMidiEvents=0;
  }
- // 0.3.55 (user request): the APPEARANCE page switches skin themes. The two buttons sit at
- // the tail of the parameter list, exactly one is lit, and a choice lands in Skin.json next
- // to the plugin. The skin itself is only swapped at load, so the test drives that copy
+ // 0.3.55 (user request): the APPEARANCE page switches skin themes. The theme radios sit
+ // at the tail of the parameter list, exactly one is lit, and a choice lands in Skin.json
+ // next to the plugin. The skin itself is only swapped at load, so the test drives that copy
  // directly (the fixture ships no five-megabyte skins). New parameters are appended, never
  // inserted: the SAVE press flash (0.0.11, user request) was the last one, and the random
  // preset's category (0.0.26, user request) is appended after it.
  {const int count=synth->numParams();
-  check(synth->param(count-8).id=="theme_blue"&&synth->param(count-7).id=="theme_gold"&&synth->param(count-6).id=="theme_status"&&synth->param(count-5).id=="library_save_flash"&&synth->param(count-4).id=="library_category"&&synth->param(count-3).id=="table_random"&&synth->param(count-2).id=="table_random_flash"&&synth->param(count-1).id=="osc_images",
-        "the appearance parameters keep their order while OSC Images is appended last");
-  check(!synth->param(id("theme_blue")).automatable&&!synth->param(id("theme_gold")).automatable,
+  check(synth->param(count-9).id=="theme_blue"&&synth->param(count-8).id=="theme_gold"&&synth->param(count-7).id=="theme_status"&&synth->param(count-6).id=="library_save_flash"&&synth->param(count-5).id=="library_category"&&synth->param(count-4).id=="table_random"&&synth->param(count-3).id=="table_random_flash"&&synth->param(count-2).id=="osc_images"&&synth->param(count-1).id=="theme_plain",
+        "the appearance parameters keep their order while Theme Plain is appended last");
+  check(!synth->param(id("theme_blue")).automatable&&!synth->param(id("theme_gold")).automatable&&!synth->param(id("theme_plain")).automatable,
         "a theme choice is a setting, not automation");
   synth->set(id("theme_gold"),1);settle();
-  check(synth->getInt(id("theme_gold"))==1&&synth->getInt(id("theme_blue"))==0,"choosing gold lights only gold");
+  check(synth->getInt(id("theme_gold"))==1&&synth->getInt(id("theme_blue"))==0&&synth->getInt(id("theme_plain"))==0,"choosing gold lights only gold");
   check(synth->displayText(id("theme_status")).rfind("GOLD",0)==0,"the status line names the chosen theme");
   bool written=false;nlohmann::json saved;
   {std::vector<uint8_t> bytes;
@@ -941,21 +947,56 @@ int main(int argc,char** argv){
   synth->set(id("theme_gold"),0);settle();
   check(synth->getInt(id("theme_gold"))==1,"tapping the lit theme keeps the choice");
   synth->set(id("theme_blue"),1);settle();
-  check(synth->getInt(id("theme_blue"))==1&&synth->getInt(id("theme_gold"))==0&&synth->displayText(id("theme_status")).rfind("BLUE",0)==0,
+  check(synth->getInt(id("theme_blue"))==1&&synth->getInt(id("theme_gold"))==0&&synth->getInt(id("theme_plain"))==0&&synth->displayText(id("theme_status")).rfind("BLUE",0)==0,
         "choosing blue moves the radio and the status line");
+  synth->set(id("theme_plain"),1);settle();
+  written=false;saved=nlohmann::json();
+  {std::vector<uint8_t> bytes;
+   if(mpc::readFile(synth->testSkinThemePath(),bytes)){
+    try{saved=nlohmann::json::parse(bytes.begin(),bytes.end());written=true;}catch(const std::exception&){}}}
+  check(synth->getInt(id("theme_plain"))==1&&synth->getInt(id("theme_blue"))==0&&synth->getInt(id("theme_gold"))==0&&
+        synth->displayText(id("theme_status")).rfind("PLAIN",0)==0&&
+        written&&saved.value("format",0)==1&&saved.value("theme",std::string())=="plain",
+        "choosing plain moves the radio, the status line and Skin.json");
+  synth->set(id("theme_plain"),0);settle();
+  check(synth->getInt(id("theme_plain"))==1,"tapping the lit plain theme keeps the choice");
+  synth->set(id("theme_blue"),1);settle();
   {namespace fs=std::filesystem;
    const fs::path folder=fs::path(synth->testSkinThemePath()).parent_path(),skins=folder/"Plugin Skins";
    fs::create_directories(skins);
    // The deployed build defines no product macro, so writing only the MPC file left a
    // Force on the shipped theme however often the plugin was reloaded (user report).
-   {std::ofstream(skins/"TUI Blue.json")<<"blue skin";
-    std::ofstream(skins/"TUI - Force Blue.json")<<"blue force skin";
+   {std::ofstream(skins/"TUI Blue.json")<<"blue-skin.png";
+    std::ofstream(skins/"TUI - Force Blue.json")<<"blue-force-skin.png";
+    std::ofstream(skins/"Q-Links Blue.json")<<"custom qlinks";
+    std::ofstream(skins/"Q-Links - Force Blue.json")<<"custom force qlinks";
     std::ofstream(skins/"TUI.json")<<"another skin, deliberately of another size";
-    std::ofstream(skins/"TUI - Force.json")<<"yet another skin, of yet another size";}
+    std::ofstream(skins/"TUI - Force.json")<<"yet another skin, of yet another size";
+    std::ofstream(skins/"Q-Links.json")<<"another map";
+    std::ofstream(skins/"Q-Links - Force.json")<<"another force map";}
    check(synth->testInstallSkinTheme("blue"),"the chosen variant is copied over the active skin files");
-   std::ifstream mpc(skins/"TUI.json"),force(skins/"TUI - Force.json");
-   std::string mpcText,forceText;std::getline(mpc,mpcText);std::getline(force,forceText);
-   check(mpcText=="blue skin"&&forceText=="blue force skin","both active skin files hold the chosen variant, because the host draws one of them by product");
+   std::ifstream mpc(skins/"TUI.json"),force(skins/"TUI - Force.json"),qmpc(skins/"Q-Links.json"),qforce(skins/"Q-Links - Force.json");
+   std::string mpcText,forceText,qmpcText,qforceText;std::getline(mpc,mpcText);std::getline(force,forceText);std::getline(qmpc,qmpcText);std::getline(qforce,qforceText);
+   check(mpcText=="blue-skin.png"&&forceText=="blue-force-skin.png","both active skin files hold the chosen variant, because the host draws one of them by product");
+   check(qmpcText=="custom qlinks"&&qforceText=="custom force qlinks","the custom Q-Link maps return with the custom skin");
+   {std::ofstream(skins/"TUI Gold.json")<<"\"gold-skin.png\"";
+    std::ofstream(skins/"TUI - Force Gold.json")<<"\"gold-force.png\"";
+    std::ofstream(skins/"TUI Plain.json")<<"plain skin";
+    std::ofstream(skins/"TUI - Force Plain.json")<<"plain force skin";
+    std::ofstream(skins/"Q-Links Plain.json")<<"plain qlinks";
+    std::ofstream(skins/"Q-Links - Force Plain.json")<<"plain force qlinks";}
+   check(synth->testInstallSkinTheme("plain"),"the plain variant is copied like the other themes");
+   std::ifstream pm(skins/"TUI.json"),pf(skins/"TUI - Force.json"),pqm(skins/"Q-Links.json"),pqf(skins/"Q-Links - Force.json");
+   std::string pmText,pfText,pqmText,pqfText;std::getline(pm,pmText);std::getline(pf,pfText);std::getline(pqm,pqmText);std::getline(pqf,pqfText);
+   check(pmText=="plain skin"&&pfText=="plain force skin"&&pqmText=="plain qlinks"&&pqfText=="plain force qlinks","the plain skin also swaps its Q-Link maps");
+   // Theme detection reads the active markers once and also requires the Q-Link map
+   // to belong to the same theme, so a stale map is repaired instead of hidden.
+   check(synth->testDetectSkinTheme()=="plain","the active plain files are detected as plain");
+   check(synth->testInstallSkinTheme("gold")&&synth->testDetectSkinTheme()=="gold","gold is detected after switching back");
+   fs::remove(skins/"Q-Links.json");
+   check(synth->testDetectSkinTheme().empty(),"a missing Q-Link map is not reported as a clean theme");
+   check(synth->testInstallSkinTheme("gold")&&synth->testDetectSkinTheme()=="gold","installing restores the missing Q-Link map");
+   check(synth->testInstallSkinTheme("blue")&&synth->testDetectSkinTheme()=="blue","blue is detected after switching themes");
    fs::remove_all(skins);}
   std::remove(synth->testSkinThemePath().c_str());
  }
@@ -981,10 +1022,14 @@ int main(int argc,char** argv){
    // Each page is one local component definition, so a page is found by a component
    // only it carries: the theme status line names APPEARANCE, the dice names LIBRARY.
    const nlohmann::json* appearance=nullptr;const nlohmann::json* library=nullptr;const nlohmann::json* home=nullptr;
+   const nlohmann::json* filter=nullptr;const nlohmann::json* oscillator=nullptr;const nlohmann::json* sample=nullptr;
    for(const auto& page:document["pageData"]["componentDefinitions"]["localComponentDefinitions"]){
     if(skinHasComponent(page,"Theme status"))appearance=&page;
     if(skinHasComponent(page,"Random preset"))library=&page;
     if(skinHasComponent(page,"Macro 1")&&skinHasComponent(page,"Master"))home=&page;
+    if(skinHasComponent(page,"Filter 1 on")&&skinHasComponent(page,"Cutoff"))filter=&page;
+    if(skinHasComponent(page,"Wave Frame")&&skinHasComponent(page,"Random Phase")&&skinHasComponent(page,"Level"))oscillator=&page;
+    if(skinHasComponent(page,"Sample on")&&skinHasComponent(page,"Sample Level"))sample=&page;
    }
    // The parameter a component writes: the component names its handle in its own data
    // (a button 'BoundhandleName', a value label 'Data'), and the entry's remap turns that
@@ -1005,6 +1050,34 @@ int main(int argc,char** argv){
       for(auto member=node.begin();member!=node.end();++member)visit(member.value());return;}
      if(node.is_array())for(const auto& item:node)visit(item);};
     visit(page);return found;};
+   // The placed bounds of a component (x y w h), for the layout regressions below.
+   auto boundsOf=[&](const nlohmann::json& page,const std::string& component)->std::array<int,4>{
+    std::array<int,4> out{0,0,0,0};
+    std::function<void(const nlohmann::json&)> visit=[&](const nlohmann::json& node){
+     if(out[2]>0)return;
+     if(node.is_object()){auto data=node.find("componentData");
+      if(data!=node.end()&&data->is_object()&&data->value("name",std::string())==component){
+       auto b=node.find("bounds");
+       if(b!=node.end()&&b->is_object()){std::istringstream in(b->value("bounds",std::string()));in>>out[0]>>out[1]>>out[2]>>out[3];}
+       return;}
+      for(auto member=node.begin();member!=node.end();++member)visit(member.value());return;}
+     if(node.is_array())for(const auto& item:node)visit(item);};
+    visit(page);return out;};
+   // The bottom edge of the value Label inside a local component definition.
+   auto valueBottomOf=[&](const std::string& key)->int{
+    int bottom=0;
+    for(const auto& def:document["pageData"]["componentDefinitions"]["localComponentDefinitions"]){
+     if(!def.is_object()||def.value("key",std::string())!=key)continue;
+     for(const auto& child:def["value"].value("componentsData",nlohmann::json::array())){
+      auto cd=child.find("componentData");
+      if(cd==child.end()||!cd->is_object()||cd->value("name",std::string())!="value")continue;
+      auto b=child.find("bounds");
+      if(b==child.end()||!b->is_object())continue;
+      std::istringstream in(b->value("bounds",std::string()));int x=0,y=0,w=0,h=0;in>>x>>y>>w>>h;
+      bottom=y+h;
+     }
+    }
+    return bottom;};
    const std::string learns=name+": the APPEARANCE page carries both MIDI learns and the notes they learned";
    check(appearance!=nullptr&&skinHasComponent(*appearance,"LEARN RANDOM")&&skinHasComponent(*appearance,"LEARN FAV")&&skinHasComponent(*appearance,"Random MIDI")&&skinHasComponent(*appearance,"Favourite MIDI"),learns.c_str());
    const std::string keeps=name+": the LIBRARY page keeps no MIDI learn button of its own";
@@ -1054,6 +1127,25 @@ int main(int argc,char** argv){
    check(library!=nullptr&&!skinHasComponent(*library,"Directory")&&handleOf(*library,"Library path")=="Parameter "+std::to_string(id("storage_path_0"))&&handleOf(*library,"Loaded preset")=="Parameter "+std::to_string(id("library_loaded_0"))&&handleOf(*library,"Loaded preset 2")=="Parameter "+std::to_string(id("library_loaded_1")),bottom.c_str());
    const std::string homeHeart=name+": HOME also shows whether the loaded preset is a favourite";
    check(home!=nullptr&&handleOf(*home,"Loaded heart")=="Parameter "+std::to_string(id("library_loaded_favourite")),homeHeart.c_str());
+   const std::string homeHeartSize=name+": the HOME heart is larger than the LIBRARY marker";
+   {const auto heart=home?boundsOf(*home,"Loaded heart"):std::array<int,4>{0,0,0,0};
+    check(home!=nullptr&&heart[2]>=52&&heart[3]>=44,homeHeartSize.c_str());}
+   const std::string quietHome=name+": the HOME page shows no load status text";
+   {bool statusBound=false;
+    if(home!=nullptr)for(int part=0;part<4;++part)statusBound|=bindsParameter(*home,"Parameter "+std::to_string(id("display_load_text_"+std::to_string(part))));
+    check(home!=nullptr&&!statusBound,quietHome.c_str());}
+   const std::string filterRow=name+": the filter SOUND controls sit below the on/off switch";
+   {const auto sw=filter?boundsOf(*filter,"Filter 1 on"):std::array<int,4>{0,0,0,0};
+    const auto cut=filter?boundsOf(*filter,"Cutoff"):std::array<int,4>{0,0,0,0};
+    check(filter!=nullptr&&sw[2]>0&&cut[2]>0&&cut[1]>=sw[1]+sw[3],filterRow.c_str());}
+   const std::string sampleRow=name+": the sample SOUND controls sit below the on/off switch";
+   {const auto sw=sample?boundsOf(*sample,"Sample on"):std::array<int,4>{0,0,0,0};
+    const auto level=sample?boundsOf(*sample,"Sample Level"):std::array<int,4>{0,0,0,0};
+    check(sample!=nullptr&&sw[2]>0&&level[2]>0&&level[1]>=sw[1]+sw[3],sampleRow.c_str());}
+   const std::string oscValue=name+": the oscillator SOUND value readout fits inside its cell";
+   {const auto level=oscillator?boundsOf(*oscillator,"Level"):std::array<int,4>{0,0,0,0};
+    const int readout=valueBottomOf("knob-osc-small");
+    check(oscillator!=nullptr&&level[2]>0&&readout>0&&level[3]>=readout,oscValue.c_str());}
    const std::string quiet=name+": the browser messages have no label on LIBRARY";
    check(library!=nullptr&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_0")))&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_1")))&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_2")))&&!bindsParameter(*library,"Parameter "+std::to_string(id("storage_status_3"))),quiet.c_str());
    const std::string glyphs=name+": the four LIBRARY icons draw icon assets";

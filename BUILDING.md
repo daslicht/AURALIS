@@ -24,14 +24,16 @@ Follow the SDK's own `GETTING_STARTED.md` to install its toolchain.
 From this repository, with `.sdk/` as the SDK:
 
 ```
-python3 .sdk/tools/build.py . --desktop
+python3 tools/build.py . --desktop
 ```
+
+`tools/build.py` is the Auralis build entry point. Every run increments the last number of the plugin version in `plugin.json` (for example 0.0.42 → 0.0.43), regenerates all skins so the `AURALIS <version>` label on the HOME tab and the other version lines show the new number, runs the skin checks, and then calls `.sdk/tools/build.py` with the same options. Calling `.sdk/tools/build.py` directly still works, but leaves the HOME label at the previous version until you bump `plugin.json` and run the generator yourself.
 
 That writes `build/AnSolas - VST - Auralis/` with the two ARM libraries for the MPC — and with `--desktop` also the four desktop libraries (macOS arm64 and Intel, Windows Intel and ARM), which the output `plugin.json` lists as `macOS-arm64`, `macOS-intel64`, `windows-intel64` and `windows-arm64`. A build without `--desktop` removes those libraries and their keys again. The native test library is separate, at `build/native/auralis.dylib`. A full `--desktop` build takes about 80 seconds on Apple silicon (measured).
 
 The desktop libraries need MPC software 3.10.2 or later. Built on a Mac, the macOS bundles are ad-hoc signed; the Windows DLLs and the ARM libraries are unsigned, which is how the MPC and the MPC software load them. Off a Mac the build summary says which of the four are signed and which are not. The desktop builds have not been tested in the MPC software yet; the ARM libraries are the tested target.
 
-Inside an SDK checkout the same command is `python tools/build.py plugins/Auralis --desktop`.
+Inside an SDK checkout, from the SDK folder, the same command is `python3 plugins/Auralis/tools/build.py --desktop` (the wrapper finds the SDK two levels above the plugin).
 
 The result is ready to copy into `VST2 Plugins` on a drive, or to install into the MPC software with `python3 .sdk/tools/mpc_local.py install .` (MPC 3.10.2 or later), then *Tools > Rescan 'External' Plugins*.
 
@@ -43,7 +45,7 @@ All from the project folder. They need a C++17 `clang++` or `g++` and Python 3 w
 |---|---|
 | `MPC_SDK=$PWD/.sdk python3 tests/run_full_checks.py` | The plugin through its exported entry point: import, banks, library, state save and restore, graphs, matrix, CPU guard |
 | `python tools/check_surface.py` and the other `tools/check_*.py` | The generated skin: bindings, step counts, touch targets, duplicates, no baked run-time lists |
-| `python tools/check_skin_refs.py` | Every image the six shipped skins name exists, for both layouts and both themes, not only the active one |
+| `python tools/check_skin_refs.py` | Every image the eight shipped TUI documents name exists, for both layouts and all themes, not only the active one |
 
 The SDK's `host_sim <plugin> test` exercises the native library. It plays with every parameter, including `library_save`, and can rewrite `Content/Presets/User/Init.vital` in the folder it runs against; set `MPC_PLUGIN_FOLDER` to a copy if the tree has to stay clean. With a real `Content/` installed it can also report an extra failure on a status proxy (for example `display_load_text_0`); that is a timing artefact, not a state loss.
 
@@ -61,9 +63,11 @@ python tools/generate_surface.py                                           # MPC
 VITALEON_VARIANT=force VITALEON_SAFE_RIGHT=1256 python tools/generate_surface.py
 ```
 
-It also rewrites `tools/surface-pages.json` and `tools/button-captions.json`, both of which are committed. Both layouts are generated in blue; `tools/generate_skin_variants.py` derives `TUI Gold.json` / `TUI - Force Gold.json` and the `gold-*.png` set from them, and `tools/select_skin.py blue|gold` copies the build's default over `TUI.json` / `TUI - Force.json`. All four files ship in `Plugin Skins`, because the plugin's **APPEARANCE** page switches the device between them without a rebuild: it stores the choice in `Skin.json` and copies the chosen variant over the active skin at the next load. `LiveGraphics.json` stores the persistent graph preference; `tools/deploy-force.sh` keeps both settings beside `Content/`, `Favourites.json` and `MidiLearn.json`.
+It also rewrites `tools/surface-pages.json` and `tools/button-captions.json`, both of which are committed. Both layouts are generated in blue; `tools/generate_skin_variants.py` derives `TUI Gold.json` / `TUI - Force Gold.json` and the `gold-*.png` set from them. `tools/generate_skin_plain.py` writes the third, image-free skin `TUI Plain.json` / `TUI - Force Plain.json` with generic host controls only, plus its native Q-Link maps `Q-Links Plain.json` / `Q-Links - Force Plain.json`. `tools/select_skin.py blue|gold|plain` copies the chosen variants over the active TUI and Q-Link files. All variants ship in `Plugin Skins`, because the plugin's **APPEARANCE** page switches the device between them without a rebuild: it stores the choice in `Skin.json` and copies the chosen variant (and its Q-Link maps) over the active skin at the next load. `LiveGraphics.json` stores the persistent graph preference; `tools/deploy-force.sh` keeps both settings beside `Content/`, `Favourites.json` and `MidiLearn.json`.
 
-`python tools/check_skin_refs.py --prune` runs after `select_skin.py` and before the second build: it proves all six shipped skins can draw every image they name and deletes the caption images none of them uses. It prunes `nav-*.png` / `gold-nav-*.png` only, because the Force layout reads images the MPC run produced.
+`python tools/check_skin_refs.py --prune` runs after `select_skin.py` and before the second build: it proves all eight shipped TUI documents can draw every image they name and deletes the caption images none of them uses. It prunes `nav-*.png` / `gold-nav-*.png` only, because the Force layout reads images the MPC run produced.
+
+The eight TUI documents and six Q-Link maps are written minified, with no spaces or newlines (`tools/skin_json.py`). The values, key order and repeated keys are the same as in the SDK's indented output; only the whitespace is gone (0.0.47: `TUI Gold.json` went from 4.7 MiB to 2.1 MiB). `generate_surface.py` also leaves out the local definitions and `replacementStrings` entries that no tab or definition can reach, because the host never reads them. `python tools/check_skin_json.py` (run by `tools/build.py`) proves all eight TUI documents and six Q-Link maps are in canonical minified form, every custom component has a definition, and no definition or choice list is dead.
 
 The checks below audit one skin at a time:
 
@@ -88,4 +92,4 @@ If the hardware turns out not to print the slot's name (the value cell stays a n
 
 ## Parameter rules
 
-The plugin has 2080 parameters. Projects store them by ID. Never change the ID, order or meaning of an existing parameter and never change the plugin's unique ID. New parameters are appended at the end.
+The plugin has 2084 parameters. Projects store them by ID. Never change the ID, order or meaning of an existing parameter and never change the plugin's unique ID. New parameters are appended at the end.

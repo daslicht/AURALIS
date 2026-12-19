@@ -55,7 +55,7 @@ if [ "$verify_only" = no ]; then
     fi
     # The same trap one file over: an edited generator with the old skins in build/ would
     # ship the previous surface under the new version and the payload comparison would agree.
-    stale=$(find tools/generate_surface.py tools/generate_skin_variants.py -newer skins/TUI.json -print 2>/dev/null | head -n 1)
+    stale=$(find tools/generate_surface.py tools/generate_skin_plain.py tools/generate_skin_variants.py -newer skins/TUI.json -print 2>/dev/null | head -n 1)
     if [ -n "$stale" ]; then
         echo "FAIL: $stale is newer than the generated skins - regenerate before deploying" >&2
         exit 1
