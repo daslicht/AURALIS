@@ -8,7 +8,9 @@ assert len(VIEWS)==41 and [sum(v['group']==g for v in VIEWS) for g in range(7)]=
 assert all(len(v['sections'])<=32 and all(len(s['items'])<=16 for s in v['sections']) for v in VIEWS)
 replacement={x['key']:x['value'] for x in UI['replacementStrings']}
 assert len(replacement['Parameter '+str(NAMES['Target'])])==429
-assert len(replacement['Parameter '+str(NAMES['Parameter'])])==770
+# 0.0.53 (user request): the parameter browser is hidden on APPEARANCE, so its
+# Parameter choice list is no longer referenced by the skin.
+assert 'Parameter '+str(NAMES['Parameter']) not in replacement
 assert 'Parameter '+str(NAMES['Value']) not in replacement
 assert replacement['Parameter '+str(NAMES['voice override'])]==['Kill','Steal']
 # 0.0.27 (user report: the Force drew no UI): every bounds object in the shipped

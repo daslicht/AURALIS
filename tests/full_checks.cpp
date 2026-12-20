@@ -1147,6 +1147,10 @@ int main(int argc,char** argv){
    const std::string homeHeartSize=name+": the HOME heart is larger than the LIBRARY marker";
    {const auto heart=home?boundsOf(*home,"Loaded heart"):std::array<int,4>{0,0,0,0};
     check(home!=nullptr&&heart[2]>=52&&heart[3]>=44,homeHeartSize.c_str());}
+   const std::string homeHeartCentred=name+": the HOME heart is centred horizontally";
+   {const auto heart=home?boundsOf(*home,"Loaded heart"):std::array<int,4>{0,0,0,0};
+    const int homeCentre=name=="Force skin"?640:500;
+    check(home!=nullptr&&heart[2]==64&&heart[0]+heart[2]/2==homeCentre,homeHeartCentred.c_str());}
    const std::string quietHome=name+": the HOME page shows no load status text";
    {bool statusBound=false;
     if(home!=nullptr)for(int part=0;part<4;++part)statusBound|=bindsParameter(*home,"Parameter "+std::to_string(id("display_load_text_"+std::to_string(part))));
@@ -1172,6 +1176,16 @@ int main(int argc,char** argv){
    const std::string randomNote="Parameter "+std::to_string(id("library_random_note")),favouriteNote="Parameter "+std::to_string(id("library_favourite_note"));
    const std::string bound=name+": the moved learns and their readouts still bind their own parameters";
    check(handleOf(*appearance,"LEARN RANDOM")==random&&handleOf(*appearance,"LEARN FAV")==favourite&&handleOf(*appearance,"Random MIDI")==randomNote&&handleOf(*appearance,"Favourite MIDI")==favouriteNote,bound.c_str());
+   // 0.0.53 (user request): the parameter browser is commented out on APPEARANCE;
+   // LIVE GRAPHICS and OSC IMAGES remain available.
+   const std::string hiddenBrowser=name+": the APPEARANCE parameter browser is hidden";
+   check(appearance!=nullptr&&!skinHasComponent(*appearance,"PARAMETERS")&&!skinHasComponent(*appearance,"Parameter")&&!skinHasComponent(*appearance,"Value"),hiddenBrowser.c_str());
+   const std::string keptSwitches=name+": LIVE GRAPHICS and OSC IMAGES stay on APPEARANCE";
+   check(appearance!=nullptr&&skinHasComponent(*appearance,"Live Graphics")&&skinHasComponent(*appearance,"OSC IMAGES"),keptSwitches.c_str());
+   const std::string liveColumn=name+": LIVE GRAPHICS keeps its third column";
+   {const auto live=appearance?boundsOf(*appearance,"Live Graphics"):std::array<int,4>{0,0,0,0};
+    const int expectedX=name=="Force skin"?860:688;
+    check(appearance!=nullptr&&live[0]==expectedX,liveColumn.c_str());}
   };
   checkSurface(skin,"MPC skin");
   {const std::filesystem::path force=std::filesystem::path(argv[4]).parent_path()/"TUI - Force.json";

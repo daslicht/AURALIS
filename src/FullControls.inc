@@ -57,6 +57,9 @@ inline void Vitaleon::createControls(){
     createBanks();createReadouts();
     advancedTargets_.reserve(bindings_.size());std::vector<std::string> names;
     for(const auto& b:bindings_){advancedTargets_.push_back(b.index);names.push_back(b.key);}
+    // 0.0.53 (user request): the APPEARANCE parameter browser is hidden in the skin
+    // (commented out in tools/surface_spec.py). Both parameters stay at their indices
+    // for saved projects and so the browser can return without moving any parameter.
     advancedSelector_=addParam(mpc::choiceParam("advanced_parameter","Parameter",names));
     advancedValue_=addParam(mpc::floatParam("advanced_value","Value",0,1,0));
     curveTarget_=addParam(mpc::choiceParam("curve_target","Curve Target",{"Selected LFO","Selected Route"}));

@@ -1018,15 +1018,14 @@ def add_appearance(c):
     # itself and copies that variant over the active skin then). The status line is
     # the plugin's own text, so no button can promise a look the screen does not have.
     # 0.0.49 (user request): a third button picks the plain, image-free skin.
-    # 0.0.13 (user request): the page also carries the parameter browser and LIVE
-    # GRAPHICS of the removed ADVANCED page. The theme block keeps the band under the
-    # page header; the three controls fill the second row (ROW2) below their caption,
-    # so nothing has to share a box with the skin buttons.
+    # 0.0.13 (user request): the page also carries LIVE GRAPHICS of the removed
+    # ADVANCED page. 0.0.53 (user request): the parameter browser (PARAMETERS label,
+    # Parameter slider, Value knob) is hidden for now and kept commented out below
+    # and in surface_spec.py; LIVE GRAPHICS keeps its cell in the second row (ROW2).
     # 0.0.22 (user request): the settings page keeps its content in one narrow column
     # instead of stretching across the screen. It ends on the slot grid — col_x(2) is where
     # the third cell starts, so the cluster lines up with the cells below it — and the
-    # learn buttons fill what is left of it. The parameter row keeps the shared slot grid,
-    # because those three cells are the component every page uses.
+    # learn buttons fill what is left of it. LIVE GRAPHICS keeps the shared slot grid.
     col=(SCREEN_RIGHT-24 if FORCE else col_x(2)-24);bw=force_w(102);bh=52;gap=force_w(8)
     # The learn block starts after the theme block and fills the rest of the column, so the
     # two blocks cannot drift apart or leave the column when a button width changes.
@@ -1055,7 +1054,9 @@ def add_appearance(c):
     # to LIVE GRAPHICS. Off hides the waveform strip and the phase dot on all
     # three oscillator pages, so the host never decodes those filmstrips.
     c.append(nav_button('OSC IMAGES',col-force_w(260),ROW2-46,force_w(260),44,'OSC Images',color='osc',font_size=20))
-    c.append(label('PARAMETERS',(24,ROW2-34,full(200),24),MUTED,18))
+    # 0.0.53 (user request): the parameter browser caption is hidden with its two
+    # controls above; uncomment this line together with the item list in surface_spec.py.
+    # c.append(label('PARAMETERS',(24,ROW2-34,full(200),24),MUTED,18))
 def wheel_handle_data(justification='horizontallyCentred verticallyCentred'):
     # The invisible ValueSlider every list row carries as its value widget: a tap on the
     # row reaches a Knob and the data wheel steps the list (ui-reference 3.3, 5.2, 6.3).
@@ -1288,7 +1289,7 @@ def pick_targets(children):
 # Three wide columns (308 px at x = 24, 356, 688): two rows of three fill the
 # content area, so a section carries at most six controls. The oscillator's
 # sound section shows its 16:9 graph in the first cell row and four controls.
-def cell_position(chart,section,slot,cols=3,group=None):
+def cell_position(chart,section,slot,cols=3,group=None,name=None):
     if chart=='home':
         if slot<4:return 24+slot*(HOME_MACRO_W+12),166
         return (SCREEN_RIGHT-SLOT_W)//2,ROW2
@@ -1302,8 +1303,11 @@ def cell_position(chart,section,slot,cols=3,group=None):
     if chart=='appearance':
         # 0.0.13 (user request): the parameter browser and LIVE GRAPHICS fill the row
         # under the skin block instead of the first one, which the theme now owns.
-        assert slot<3,'the APPEARANCE page holds three controls'
-        return col_x(slot),ROW2
+        # 0.0.53 (user request): the Parameter and Value cells are hidden. Keyed
+        # columns keep LIVE GRAPHICS in its third column and keep a restore deterministic.
+        col={'Parameter':0,'Value':1,'Live Graphics':2}.get(name,slot)
+        assert col<3,'the APPEARANCE page holds up to three controls'
+        return col_x(col),ROW2
     if chart=='effects':
         row,col=divmod(slot,3);return col_x(col),152+row*132
     if chart in ['env','lfo','curve']:
@@ -1435,8 +1439,9 @@ for i,view in enumerate(VIEWS):
             # The loaded preset's heart is also on the HOME tab, so the user sees
             # whether the sounding preset is a favourite without opening LIBRARY.
             # (user request): larger than the LIBRARY marker, the same 64x52 heart
-            # the LIBRARY rows use.
-            children.append(loaded_heart(24,72,64,52))
+            # the LIBRARY rows use. 0.0.53 (user request): centred on the HOME row.
+            home_centre=24+(4*HOME_MACRO_W+36)//2
+            children.append(loaded_heart(home_centre-32,72,64,52))
             # (user request): no load status line on HOME ("Loaded: <preset>").
             # The status readouts stay as parameters; the page draws no text row.
         for section,(title_text,button_x,button_w) in enumerate(section_buttons):
@@ -1515,7 +1520,7 @@ for i,view in enumerate(VIEWS):
                     children.append(conditional(ent(filter_name+' on','osc-switch-fx',{'version':1,'handleName':'Data'},
                         (24,HEADER_SWITCH_Y,SWITCH_W,SWITCH_H),True,remap=[('Data','WithName['+filter_name+' On]/'+handle(name))]),sec_show(0)))
                     continue
-                x,y=cell_position(chart,section,slot,part.get('cols',3),view['group'])
+                x,y=cell_position(chart,section,slot,part.get('cols',3),view['group'],name)
                 home_width=(((SCREEN_RIGHT-(24 if FORCE else 48)-36)//4) if slot<4 else SLOT_W) if chart=='home' else None
                 # 0.3.34: the wave frame cell shares its row with the table knob.
                 # 0.0.44: on the Force it uses the same compact centred cell as the

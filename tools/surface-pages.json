@@ -2405,8 +2405,6 @@
     "sub": 0,
     "title": "Appearance",
     "items": [
-      "Parameter",
-      "Value",
       "Live Graphics"
     ],
     "chart": "appearance",
@@ -2416,8 +2414,6 @@
       {
         "title": "SETTINGS",
         "items": [
-          "Parameter",
-          "Value",
           "Live Graphics"
         ]
       }
