@@ -9,7 +9,7 @@ Auralis runs the sound engine of Matt Tytel's Vital 1.0.6 (GPLv3) inside the MPC
 - Three wavetable oscillators, a sampler, two voice filters, six envelopes, eight LFOs, four random sources, four macros
 - A 64-route modulation matrix shown as a table: source, amount, target
 - Nine effects: distortion, chorus, flanger, phaser, delay, reverb, compressor, EQ, filter
-- Imports Vital presets (`.vital`), banks (`.vitalbank`, ZIP), wavetables (`.vitaltable`, WAV), LFO shapes (`.vitallfo`) and WAV samples
+- Imports Vital presets (`.vital`), banks (`.vitalbank`, ZIP), wavetables (`.vitaltable`, WAV), LFO shapes (`.vitallfo`) and WAV samples; a bank preset's embedded wavetables and sample load with it and appear by name in the pickers, and matching files in the same bank or pack are selected
 - The release package adds 32 factory wavetables and a bank of 32 factory sounds
 - Live oscillator and LFO graphs, Q-Link mapping per page, host tempo sync
 - Two skins: the MPC layout, and a wider layout for the Akai Force that the firmware picks automatically. Both come in blue and gold; **HOME > APPEARANCE** switches between them on the device

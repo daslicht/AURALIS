@@ -629,8 +629,22 @@ inline bool Vitaleon::formatValue(int index,float plain,std::string& out){
         const int n=mpc::clamp(int(plain),0,int(assets_[group].size())-1);const auto& asset=assets_[group][n];
         out=n?std::filesystem::path(asset.entry.empty()?asset.path:asset.entry).stem().string():asset.label;return true;};
 
-    if(index==presetSelect_)return fileLabel(0);if(index==sampleSelect_)return fileLabel(2);if(index==lfoShapeSelect_)return fileLabel(3);
-    for(int p:tableSelect_)if(index==p)return fileLabel(1);
+    if(index==presetSelect_)return fileLabel(0);
+    if(index==sampleSelect_){
+        if(mpc::clamp(int(plain),0,int(assets_[2].size())-1)==0){
+            const std::string current=currentSampleName();
+            if(!current.empty()){out=tableText("Current: "+current,31);return true;}
+        }
+        return fileLabel(2);
+    }
+    if(index==lfoShapeSelect_)return fileLabel(3);
+    for(int o=0;o<3;++o)if(index==tableSelect_[o]){
+        if(mpc::clamp(int(plain),0,int(assets_[1].size())-1)==0){
+            const std::string current=currentTableName(o);
+            if(!current.empty()){out=tableText("Current: "+current,31);return true;}
+        }
+        return fileLabel(1);
+    }
     if(index==loadStatus_){std::lock_guard<std::mutex> lock(stateMutex_);out=pendingPreset_.load()>=0?"Load requested...":loadMessage_;return true;}
     if(index>=loadText_&&index<loadText_+4){
         std::lock_guard<std::mutex> lock(stateMutex_);const std::string message=pendingPreset_.load()>=0?"Load requested...":loadMessage_;size_t start=0,end=0;

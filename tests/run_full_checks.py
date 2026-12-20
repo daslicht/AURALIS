@@ -35,6 +35,18 @@ with zipfile.ZipFile(banks/'Second Bank.vitalbank','w',compression=zipfile.ZIP_D
 # after "Test", so the loose-table rows in the checks keep their places.
 with zipfile.ZipFile(banks/'Zz Bank.vitalbank','w',compression=zipfile.ZIP_STORED) as z:
     z.writestr('Wavetables/Bank Table.vitaltable',json.dumps({'groups':[{'components':[{'type':'Wave Source','keyframes':[{'position':0,'wave':[0,0.5,0,-0.5]}]}]}]}))
+# A .vital-only bank embeds its wavetables and sample in each preset. Another bank also
+# carries a .vitaltable and a .wav so both the embedded names and the file match are
+# covered, sorted after "Zz Bank" so the existing rows keep their places.
+import base64, math, struct
+wave_data=base64.b64encode(struct.pack('<2048f',*[math.sin(2*math.pi*i/2048) for i in range(2048)])).decode()
+def wave_table(name):
+    return {'name':name,'author':'Test','version':'1.0.6','remove_all_dc':False,'full_normalize':False,'groups':[{'components':[{'type':'Wave Source','interpolation':1,'interpolation_style':1,'keyframes':[{'position':0,'wave_data':wave_data}]}]}]}
+def embedded_sample(name):
+    frames=2048;pcm=[int(8000*math.sin(2*math.pi*i/frames)) for i in range(frames)]
+    return {'name':name,'length':frames,'sample_rate':44100,'samples':base64.b64encode(struct.pack('<'+'h'*frames,*pcm)).decode()}
+def bank_asset_preset(name,table,sample,cutoff):
+    return json.dumps({'synth_version':'1.0.6','preset_name':name,'settings':{'filter_1_cutoff':cutoff,'sample_on':1,'sample':embedded_sample(sample),'wavetables':[wave_table(table),wave_table(table+' 2'),wave_table(table+' 3')]}})
 external=fixture/'Content/Storage Tests';external.mkdir(exist_ok=True)
 for name,values in [('A small',[31]),('B large',[71,72,73]),('C same size',[81]),('D empty',[])]:
     with zipfile.ZipFile(external/(name+'.vitalbank'),'w',compression=zipfile.ZIP_DEFLATED) as z:
@@ -44,12 +56,18 @@ loose=external/'Loose Sounds';loose.mkdir(exist_ok=True)
 (loose/'First loose.vital').write_text(preset(52));(loose/'Second loose.vital').write_text(preset(53,osc_1_spectral_morph_type=14,pitch_env_type=0))
 for i in range(8):(external/f'Folder {i}').mkdir(exist_ok=True)
 # 0.3.44 sample picker: the fixture ships ten small samples, scanned at construction.
-import struct
 samples=fixture/'Content/Samples/Test';samples.mkdir(parents=True,exist_ok=True)
-def sample_wav(path):
-    frames=2048;pcm=b''.join(struct.pack('<h',int((i/frames*2-1)*8000)) for i in range(frames))
-    path.write_bytes(b'RIFF'+struct.pack('<I',36+len(pcm))+b'WAVEfmt '+struct.pack('<IHHIIHH',16,1,1,44100,88200,2,16)+b'data'+struct.pack('<I',len(pcm))+pcm)
+def sample_wav_bytes(frames=2048):
+    pcm=b''.join(struct.pack('<h',int((i/frames*2-1)*8000)) for i in range(frames))
+    return b'RIFF'+struct.pack('<I',36+len(pcm))+b'WAVEfmt '+struct.pack('<IHHIIHH',16,1,1,44100,88200,2,16)+b'data'+struct.pack('<I',len(pcm))+pcm
+def sample_wav(path):path.write_bytes(sample_wav_bytes())
 for i in range(10):sample_wav(samples/f'Test Sample {i+1}.wav')
+with zipfile.ZipFile(banks/'Zzz Assets Bank.vitalbank','w',compression=zipfile.ZIP_DEFLATED) as z:
+    z.writestr('Wavetables/Bank Only Table.vitaltable',json.dumps(wave_table('Bank Only Table')))
+    z.writestr('wavetables/Bank Wav Table.wav',sample_wav_bytes())
+    z.writestr('Samples/Bank Only Sample.wav',sample_wav_bytes())
+    z.writestr('Presets/Bank Assets.vital',bank_asset_preset('Bank Assets','Bank Wave One','Bank Sample',74))
+    z.writestr('Presets/Bank Matched.vital',bank_asset_preset('Bank Matched','Bank Only Table','Bank Only Sample',76))
 # A pack that keeps its samples beside its sounds: any nested Samples folder is listed, and
 # the row names the pack (user request). The name sorts after "Test/" so the rows above it
 # keep their places.

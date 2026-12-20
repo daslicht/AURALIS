@@ -169,7 +169,13 @@ inline std::string Vitaleon::scanBanks(std::array<std::vector<Asset>,4>& groups,
         if(extension!=".vitalbank"&&extension!=".zip")continue;
         try{const BankArchive bank(it->path().string());for(const auto& entry:bank.entries()){
             std::string type=std::filesystem::path(entry.name).extension().string();lowerText(type);
-            const int group=type==".vital"?0:type==".vitaltable"?1:type==".vitallfo"?3:type==".wav"?(entry.name.find("Wavetable")!=std::string::npos?1:2):-1;
+            int group=type==".vital"?0:type==".vitaltable"?1:type==".vitallfo"?3:type==".wav"?2:-1;
+            if(group==2){
+                // A WAV inside a Wavetables folder is a table (the same rule as the
+                // loose scan), compared without case so a bank spelling cannot hide it.
+                for(auto folder=std::filesystem::path(entry.name).parent_path();!folder.empty()&&folder!=folder.parent_path();folder=folder.parent_path())
+                    if(folderNamed(folder,"wavetables")){group=1;break;}
+            }
             if(group<0||group>3||(onlyGroup&&group!=onlyGroup)||groups[size_t(group)].size()>=4095)continue;
             groups[size_t(group)].push_back({it->path().stem().string()+" / "+entry.name,it->path().string(),entry.name});}}
         catch(const std::exception& e){warning=std::string("Bank skipped: ")+it->path().filename().string()+": "+e.what();}
@@ -279,8 +285,31 @@ inline Vitaleon::Json Vitaleon::readAsset(const Asset& asset){
 inline void Vitaleon::defaultTables(){
     savedAssets_["wavetables"]=Json::array();
     for(int o=0;o<3;++o){auto* table=engine_->getWavetable(o);
-        WavetableCreator creator(table);creator.initPredefinedWaves();creator.render();savedAssets_["wavetables"].push_back(creator.stateToJson());
+        WavetableCreator creator(table);creator.initPredefinedWaves();creator.setName("");creator.render();savedAssets_["wavetables"].push_back(creator.stateToJson());
     }
+}
+// The names the current embedded table and sample carry, for the pickers when no
+// file of the list matches (a bank preset usually embeds them and has no .vitaltable
+// or .wav entry). Empty means the ticket stands for the built-in current sound.
+inline std::string Vitaleon::currentTableName(int oscillator){
+    std::lock_guard<std::mutex> lock(stateMutex_);
+    const auto flag=savedAssets_.find("embedded_tables");
+    if(flag==savedAssets_.end()||!flag->is_boolean()||!flag->get<bool>())return {};
+    const auto tables=savedAssets_.find("wavetables");
+    if(tables==savedAssets_.end()||!tables->is_array()||oscillator<0||size_t(oscillator)>=tables->size())return {};
+    const auto& table=(*tables)[size_t(oscillator)];
+    if(!table.is_object())return {};
+    const auto name=table.find("name");
+    return name!=table.end()&&name->is_string()?name->get<std::string>():std::string();
+}
+inline std::string Vitaleon::currentSampleName(){
+    std::lock_guard<std::mutex> lock(stateMutex_);
+    const auto flag=savedAssets_.find("embedded_sample");
+    if(flag==savedAssets_.end()||!flag->is_boolean()||!flag->get<bool>())return {};
+    const auto sample=savedAssets_.find("sample");
+    if(sample==savedAssets_.end()||!sample->is_object())return {};
+    const auto name=sample->find("name");
+    return name!=sample->end()&&name->is_string()?name->get<std::string>():std::string();
 }
 inline void Vitaleon::loadTable(int oscillator,const Json& table){
     vitaleon_assets::table(table);
@@ -318,6 +347,25 @@ inline void Vitaleon::restoreAssets(const Json& state,bool tables,bool samples){
     // One place copies every piece of preset metadata the chunk carries: a key left out
     // here is dropped on the next project reload (comments and preset_style were).
     captureAssets();for(const char* key:{"preset_name","author","comments","preset_style"}){if(state.count(key))savedAssets_[key]=state[key];else savedAssets_.erase(key);}
+    // The project chunk keeps whether the current tables/sample came from the preset
+    // itself or from the built-in waves, so the pickers can name them again on restore.
+    // A chunk from an older build has no flags: infer them from the stored assets (the
+    // built-in tables carry no name and the default sample is "White Noise"), so old
+    // projects of bank presets stop showing Built-in / current too.
+    for(const char* key:{"embedded_tables","embedded_sample"}){
+        if(state.count(key)){if(state[key].is_boolean())savedAssets_[key]=state[key];else savedAssets_.erase(key);continue;}
+        bool embedded=false;
+        if(std::string(key)=="embedded_tables"){
+            const auto tables=savedAssets_.find("wavetables");
+            if(tables!=savedAssets_.end()&&tables->is_array())for(const auto& table:*tables)
+                if(table.is_object()&&table.count("name")&&table["name"].is_string()&&!table["name"].get<std::string>().empty()){embedded=true;break;}
+        }else{
+            const auto sample=savedAssets_.find("sample");
+            if(sample!=savedAssets_.end()&&sample->is_object()&&sample->count("name")&&(*sample)["name"].is_string()){
+                const std::string name=(*sample)["name"].get<std::string>();embedded=!name.empty()&&name!="White Noise";}
+        }
+        savedAssets_[key]=embedded;
+    }
     // The project carries the macro names with the sound; an older project has none and
     // keeps the names the controls were built with. loadPreset() puts a preset's own
     // names on top of this, because Vital keeps them outside the settings block.
@@ -365,6 +413,8 @@ inline void Vitaleon::loadPreset(const Json& preset,const std::string& sourceLab
     tree(preset);
     require(preset.is_object()&&preset.count("settings")&&preset["settings"].is_object(),"Not a Vital preset");
     const auto& s=preset["settings"];const std::string version=preset.value("synth_version",std::string("unknown"));
+    const bool ownTables=s.count("wavetables")&&s["wavetables"].is_array();
+    const bool ownSample=s.count("sample")&&!s["sample"].is_null();
     bool modernStacks=LoadSave::compareVersionStrings(version,"1.5.0")>=0;
     for(int o=1;o<=3;++o)modernStacks|=s.count("osc_"+std::to_string(o)+"_spectral_morph_phase")!=0;
     // Tolerant import: Vital itself ignores settings it does not know. Load
@@ -451,7 +501,9 @@ inline void Vitaleon::loadPreset(const Json& preset,const std::string& sourceLab
         savedAssets_["wavetables"][o]=std::move(preparedTableStates[o]);
     }
     if(preparedSample)loadSampleState(s["sample"],preparedSample.get());
-    restoreAssets(s,false,false);savedAssets_["preset_name"]=preset.value("preset_name",std::string("Imported"));savedAssets_["author"]=preset.value("author",std::string());
+    restoreAssets(s,false,false);
+    savedAssets_["embedded_tables"]=ownTables;savedAssets_["embedded_sample"]=ownSample;
+    savedAssets_["preset_name"]=preset.value("preset_name",std::string("Imported"));savedAssets_["author"]=preset.value("author",std::string());
     // Vital keeps a comment and a style beside preset_name (411 of the 425 shipped
     // presets name a style, 177 carry a comment). Carry both with the project, or
     // the first save writes the file back without its notes and its style.
@@ -474,20 +526,20 @@ inline void Vitaleon::loadPreset(const Json& preset,const std::string& sourceLab
     // list file the preset's table came from, found by the wavetable's name; a preset
     // without its own tables plays the built-in waves, so it selects the built-in entry
     // (seen on the Live II: table 14 chosen, factory sound loaded, selector still said 14).
-    selectPresetTables(s.count("wavetables")!=0,sourceLabel);
-    publishList(sampleSelect_,0);lastSample_=0;publishList(lfoShapeSelect_,0);lastShape_=0;
+    selectPresetAssets(ownTables,ownSample,sourceLabel);
+    publishList(lfoShapeSelect_,0);lastShape_=0;
 }
 inline void Vitaleon::loadSelections(){
     for(int o=0;o<3;++o){int selection=getInt(tableSelect_[o]);if(selection==lastTable_[o])continue;lastTable_[o]=selection;if(!selection)continue;
         Asset asset;{std::lock_guard<std::mutex> tables(tableMutex_);if(selection>=int(assets_[1].size()))continue;asset=assets_[1][size_t(selection)];}
         auto extension=std::filesystem::path(asset.entry.empty()?asset.path:asset.entry).extension().string();for(auto& c:extension)c=char(std::tolower((unsigned char)c));if(extension==".wav"){
             dsp::WavData w;vitaleon_assets::require(dsp::parseWav(readAssetBytes(asset),w)&&w.numFrames()<=16777216,"Invalid wavetable WAV");
-            WavetableCreator c(engine_->getWavetable(o));c.initFromAudioFile(w.channels[0].data(),int(w.numFrames()),int(w.sampleRate),WavetableCreator::kWavetableSplice,FileSource::kNoInterpolate);c.render();savedAssets_["wavetables"][o]=c.stateToJson();
-        }else loadTable(o,readAsset(asset));
+            WavetableCreator c(engine_->getWavetable(o));c.initFromAudioFile(w.channels[0].data(),int(w.numFrames()),int(w.sampleRate),WavetableCreator::kWavetableSplice,FileSource::kNoInterpolate);c.render();auto tableState=c.stateToJson();tableState["name"]=asset.name;savedAssets_["wavetables"][o]=std::move(tableState);
+        }else{loadTable(o,readAsset(asset));savedAssets_["wavetables"][o]["name"]=asset.name;}
     }
     int sampleIndex=getInt(sampleSelect_);if(sampleIndex!=lastSample_){lastSample_=sampleIndex;if(sampleIndex){const auto& asset=assets_[2].at(sampleIndex);dsp::WavData w;
         vitaleon_assets::require(dsp::parseWav(readAssetBytes(asset),w)&&w.numFrames()>=4&&w.numFrames()<=16777216,"Invalid sample WAV");
-        Json data={{"name",asset.label},{"length",w.numFrames()},{"sample_rate",int(w.sampleRate)}};
+        Json data={{"name",asset.name},{"length",w.numFrames()},{"sample_rate",int(w.sampleRate)}};
         for(int ch=0;ch<std::min(2,w.numChannels());++ch){std::vector<int16_t> pcm(w.numFrames());for(size_t i=0;i<pcm.size();++i){vitaleon_assets::require(std::isfinite(w.channels[ch][i]),"Non-finite WAV");pcm[i]=int16_t(std::round(mpc::clamp(w.channels[ch][i],-1.0f,1.0f)*32767));}data[ch?"samples_stereo":"samples"]=Base64::toBase64(pcm.data(),pcm.size()*2).toStdString();}loadSampleState(data);}
         // A preset load, a project restore and the picker all land here: keep the
         // list's cursor and its accent on the sample that is now loaded.

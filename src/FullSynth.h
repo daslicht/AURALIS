@@ -371,7 +371,10 @@ private:
     void setFavourite(const std::string& label,bool wanted);
     void tableReload();
     int presetTableEntry(const Json& table,const std::string& pack);
-    void selectPresetTables(bool own,const std::string& sourceLabel);
+    int presetSampleEntry(const Json& sample,const std::string& pack);
+    void selectPresetAssets(bool ownTables,bool ownSample,const std::string& sourceLabel);
+    std::string currentTableName(int oscillator);
+    std::string currentSampleName();
     bool tableChanged(int index,float plain);
     bool formatTable(int index,std::string& out);
     int tableCount();

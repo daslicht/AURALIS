@@ -85,7 +85,15 @@ inline bool Vitaleon::formatSampleList(int index,std::string& out){
     }
     if(index>=sampleRowNames_&&index<sampleRowNames_+kSampleRows){
         const int at=sampleRowAt(index-sampleRowNames_);
-        if(at<count)out=tableText(assets_[2][size_t(at)].name,31);
+        if(at<count){
+            if(at==0){
+                // Entry 0 is the built-in/current sample: name the embedded preset sample
+                // when one is loaded, so a bank preset does not look like a missing file.
+                const std::string current=currentSampleName();
+                if(!current.empty()){out=tableText("Current: "+current,31);return true;}
+            }
+            out=tableText(assets_[2][size_t(at)].name,31);
+        }
         return true;
     }
     if(index>=sampleRowFolders_&&index<sampleRowFolders_+kSampleRows){

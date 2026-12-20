@@ -12,6 +12,20 @@ inline std::string Vitaleon::tableText(const std::string& text,size_t limit){
 inline int Vitaleon::tableCount(){std::lock_guard<std::mutex> tables(tableMutex_);return int(assets_[1].size());}
 inline int Vitaleon::tablePageCount(){return std::max(1,(tableCount()+kTableRows-1)/kTableRows);}
 inline std::string Vitaleon::tableFolder(const Asset& asset){
+    if(!asset.entry.empty()){
+        // A bank row: keep the bank name and the folders inside the bank, without the
+        // type folder that names the kind. "Factory/Wavetables/Basic/Classic Blend"
+        // reads "FactoryContent/Factory/Basic" instead of a cut-off prefix.
+        std::vector<std::string> parts;
+        for(auto folder=std::filesystem::path(asset.entry).parent_path();!folder.empty()&&folder!=folder.parent_path();folder=folder.parent_path()){
+            std::string part=folder.filename().string(),folded=part;lowerText(folded);
+            if(folded=="wavetables"||folded=="samples"||folded=="lfos")continue;
+            parts.insert(parts.begin(),std::move(part));
+        }
+        std::string folder=asset.bank;
+        for(const auto& part:parts)folder+="/"+part;
+        return tableText(folder,28);
+    }
     const size_t slash=asset.label.find_last_of('/');
     if(slash==std::string::npos)return tableText(asset.bank,28);
     std::string folder=asset.label.substr(0,slash);
@@ -125,14 +139,37 @@ inline int Vitaleon::presetTableEntry(const Json& table,const std::string& pack)
     }
     return packExact?packExact:firstExact?firstExact:packFolded?packFolded:firstFolded;
 }
-inline void Vitaleon::selectPresetTables(bool own,const std::string& sourceLabel){
+inline int Vitaleon::presetSampleEntry(const Json& sample,const std::string& pack){
+    if(!sample.is_object())return 0;
+    const auto name=sample.find("name");
+    if(name==sample.end()||!name->is_string())return 0;
+    const std::string wanted=name->get<std::string>();
+    if(wanted.empty())return 0;
+    std::string foldedWanted=wanted;lowerText(foldedWanted);
+    int firstExact=0,firstFolded=0,packExact=0,packFolded=0;
+    for(size_t i=1;i<assets_[2].size();++i){
+        const Asset& asset=assets_[2][i];
+        const bool exact=asset.name==wanted;
+        std::string file=asset.name;lowerText(file);
+        const bool folded=file==foldedWanted;
+        if(!exact&&!folded)continue;
+        const bool own=!pack.empty()&&asset.label.compare(0,pack.size(),pack)==0;
+        if(!firstExact&&exact)firstExact=int(i);
+        if(!firstFolded&&folded)firstFolded=int(i);
+        if(!packExact&&exact&&own)packExact=int(i);
+        if(!packFolded&&folded&&own)packFolded=int(i);
+    }
+    return packExact?packExact:firstExact?firstExact:packFolded?packFolded:firstFolded;
+}
+inline void Vitaleon::selectPresetAssets(bool ownTables,bool ownSample,const std::string& sourceLabel){
     std::array<int,3> matches{{0,0,0}};
-    if(own){
-        // A label is "Pack/..." for a loose preset and "Bank / entry" for a bank preset;
-        // the text up to the first slash is the same prefix a table of that pack carries.
-        std::string pack;
-        const size_t slash=sourceLabel.find('/');
-        if(slash!=std::string::npos)pack=sourceLabel.substr(0,slash+1);
+    // A label is "Pack/..." for a loose preset and "Bank / entry" for a bank preset;
+    // the text up to the first slash is the same prefix a table or sample of that pack
+    // carries.
+    std::string pack;
+    const size_t slash=sourceLabel.find('/');
+    if(slash!=std::string::npos)pack=sourceLabel.substr(0,slash+1);
+    if(ownTables){
         const auto state=savedAssets_.find("wavetables");
         if(state!=savedAssets_.end()&&state->is_array())
             for(size_t o=0;o<state->size()&&o<3;++o)matches[o]=presetTableEntry(state->at(o),pack);
@@ -145,6 +182,16 @@ inline void Vitaleon::selectPresetTables(bool own,const std::string& sourceLabel
     for(int o=0;o<3;++o){publishList(tableSelect_[o],float(matches[size_t(o)]));lastTable_[o]=matches[size_t(o)];}
     showTableCursor(cursor);
     publishTables();
+    // The sample gets the same file match as the tables. When no file matches, entry 0
+    // stays selected and the picker prints the embedded sample's own name (user report:
+    // bank presets looked as if their sample and tables were not found).
+    int sampleMatch=0;
+    if(ownSample){
+        const auto state=savedAssets_.find("sample");
+        if(state!=savedAssets_.end())sampleMatch=presetSampleEntry(*state,pack);
+    }
+    publishList(sampleSelect_,float(sampleMatch));lastSample_=sampleMatch;
+    showSampleCursor(sampleMatch);publishSampleList();
 }
 inline void Vitaleon::tableReload(){
     // Content may have gained files: a loose table, a new subfolder, or the Wavetables
@@ -247,7 +294,16 @@ inline bool Vitaleon::formatTable(int index,std::string& out){
     }
     if(index>=tableRowNames_&&index<tableRowNames_+kTableRows){
         const int at=page*kTableRows+(index-tableRowNames_);
-        if(at<count){std::lock_guard<std::mutex> tables(tableMutex_);const auto& asset=assets_[1][size_t(at)];out=tableText(asset.name,31);}
+        if(at<count){
+            if(at==0){
+                // Row 0 is the sound's current table: name the embedded preset table
+                // it holds instead of a generic label that looks like a missing file.
+                const int target=tableViewTarget_>=0?mpc::clamp(getInt(tableViewTarget_),0,2):0;
+                const std::string current=currentTableName(target);
+                if(!current.empty()){out=tableText("Current: "+current,31);return true;}
+            }
+            std::lock_guard<std::mutex> tables(tableMutex_);const auto& asset=assets_[1][size_t(at)];out=tableText(asset.name,31);
+        }
         return true;
     }
     if(index>=tableRowFolders_&&index<tableRowFolders_+kTableRows){
@@ -282,7 +338,10 @@ inline bool Vitaleon::formatTable(int index,std::string& out){
         const int o=index-tableNameReadout_;
         const int selected=mpc::clamp(getInt(tableSelect_[o]),0,std::max(0,count-1));
         if(count>0&&selected>0){std::lock_guard<std::mutex> tables(tableMutex_);out=tableText(assets_[1][size_t(selected)].name,31);}
-        else out="Built-in / current";
+        else{
+            const std::string current=currentTableName(o);
+            out=current.empty()?"Built-in / current":tableText(current,31);
+        }
         return true;
     }
     return false;

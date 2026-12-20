@@ -352,6 +352,7 @@ inline void Vitaleon::serviceChanges(bool rebuild){
             // INIT brings the factory macro names back, like the tables and curves.
             macroNamesSet_=false;for(int i=0;i<4;++i)macroNames_[size_t(i)]="Macro "+std::to_string(i+1);
             savedAssets_.erase("macro_names");savedAssets_.erase("comments");savedAssets_.erase("preset_style");
+            savedAssets_.erase("embedded_tables");savedAssets_.erase("embedded_sample");
             // The Init sound is nobody's preset: a saved INIT must not carry the last
             // designer's name beside its empty notes.
             savedAssets_.erase("author");applyMacroNames();

@@ -435,6 +435,40 @@ int main(int argc,char** argv){
   auto beforeBlank=synth->getInt(selector);tap("library_row_5");check(synth->getInt(selector)==beforeBlank,"empty row cannot select or load another sound");
   if(argc>2){nlohmann::json values=nlohmann::json::array();for(int i=0;i<synth->numParams();++i)values.push_back({{"id",synth->param(i).id},{"name",synth->testDeclaredName(i)},{"index",i},{"value",synth->getNormalised(i)},{"display",synth->displayText(i)}});std::ofstream file(std::string(argv[2])+"-library.json");file<<values.dump(2);}
   auto loadedState=synth->internalSaveState();synth->testInit();settle();check(synth->internalLoadState(loadedState.data(),loadedState.size()),"imported state accepted");settle();  check(synth->displayText(id("library_loaded_0"))=="02 Bank Test"&&synth->get(synth->controlIndex("filter_1_cutoff"))==77,"loaded filename and sound survive project restore");
+  // A bank preset embeds its sample and wavetables: they load with the sound and the
+  // pickers name them instead of looking for files that a .vital-only bank does not
+  // carry. A file in the bank is matched when its name agrees (user report).
+  check(chooseFile("Bank Assets")&&synth->get(synth->controlIndex("filter_1_cutoff"))==74,"a bank preset with embedded sample and wavetables loads");
+  check(synth->testAssets().count("sample")&&synth->testAssets()["sample"].value("name",std::string())=="Bank Sample"&&
+        synth->testAssets()["wavetables"][0].value("name",std::string())=="Bank Wave One"&&
+        synth->testAssets()["wavetables"][1].value("name",std::string())=="Bank Wave One 2"&&
+        synth->testAssets()["wavetables"][2].value("name",std::string())=="Bank Wave One 3",
+        "embedded bank sample and all three wavetables reach the loaded asset state");
+  check(synth->displayText(id("display_table_name_1"))=="Bank Wave One"&&synth->displayText(id("display_table_name_2"))=="Bank Wave One 2"&&
+        synth->displayText(id("table_row_0_name"))=="Current: Bank Wave One"&&synth->displayText(id("sample_row_0_name"))=="Current: Bank Sample"&&
+        synth->displayText(id("sample_select"))=="Current: Bank Sample",
+        "the pickers name the embedded bank wavetables and sample instead of Built-in / current");
+  check(synth->testTableCursor()==0&&synth->testSampleCursor()==0,"a bank preset without matching files keeps the built-in/current entries selected");
+  {auto assetState=synth->internalSaveState();synth->testInit();settle();
+   check(synth->internalLoadState(assetState.data(),assetState.size()),"bank asset state accepted");settle();
+   check(synth->displayText(id("display_table_name_1"))=="Bank Wave One"&&synth->displayText(id("sample_row_0_name"))=="Current: Bank Sample",
+         "embedded bank wavetable and sample names survive a project restore");}
+  // Picking a file replaces the embedded asset: the "Current:" row must follow the
+  // picked file, not keep the bank preset's old name.
+  synth->set(id("table_view_step"),2);settle();
+  check(synth->getInt(id("table_1"))==2&&synth->displayText(id("display_table_name_1"))=="Bank Only Table","picking a bank table loads it");
+  synth->set(id("table_view_step"),0);settle();
+  check(synth->displayText(id("table_row_0_name"))=="Current: Bank Only Table"&&synth->displayText(id("display_table_name_1"))=="Bank Only Table","the current table row follows a picked table file");
+  synth->set(id("sample_view_step"),12);settle();
+  check(synth->getInt(id("sample_select"))==12&&synth->displayText(id("sample_select"))=="Bank Only Sample","picking a bank sample loads it");
+  synth->set(id("sample_view_step"),0);settle();
+  check(synth->displayText(id("sample_row_0_name"))=="Current: Bank Only Sample"&&synth->displayText(id("sample_select"))=="Current: Bank Only Sample","the current sample row follows a picked sample file");
+  check(chooseFile("Bank Matched")&&synth->get(synth->controlIndex("filter_1_cutoff"))==76,"a bank preset whose wavetable and sample have files in the bank loads");
+  check(synth->getInt(id("table_1"))==2&&synth->getInt(id("sample_select"))==12&&synth->testSampleCursor()==12&&
+        synth->displayText(id("display_table_name_1"))=="Bank Only Table"&&synth->displayText(id("sample_select"))=="Bank Only Sample",
+        "a bank preset selects its matching wavetable and sample files from the same bank");
+  check(chooseFile("02 Bank Test")&&synth->get(synth->controlIndex("filter_1_cutoff"))==77,"the first bank sound loads again after inspecting assets");
+  check(synth->displayText(id("display_table_name_1"))=="Built-in / current"&&synth->displayText(id("sample_row_0_name"))=="Built-in / current","a preset without embedded assets clears the current names");
   // Random preset (0.3.35): the deck deals every installed sound once per cycle, so a
   // bank of N cannot repeat a preset until the other N-1 have played.
   synth->testSeedRandom(7);
@@ -1273,15 +1307,23 @@ int main(int argc,char** argv){
   auto dispatch=[&](int opcode,int index=0,VstIntPtr value=0,void* ptr=nullptr,float opt=0){return effect->dispatcher(effect,opcode,index,value,ptr,opt);};
   dispatch(effOpen);dispatch(effSetSampleRate,0,0,nullptr,44100);dispatch(effSetBlockSize,0,512);dispatch(effMainsChanged,0,1);
   auto waitNative=[&]{for(int i=0;i<10000&&native->busy();++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(1));}check(!native->busy(),"native program service settled");};
-  int loose=-1,bank=-1,secondBank=-1,unsupported=-1;std::set<std::string> names;bool validNames=true;
-  for(int p=0;p<effect->numPrograms;++p){char name[256]{};validNames&=dispatch(effGetProgramNameIndexed,p,0,name)==1;std::string text=name;validNames&=!text.empty()&&text.size()<=24&&names.insert(text).second;nlohmann::json utf8=text;try{utf8.dump();}catch(...){validNames=false;}if(text=="01 Import Test")loose=p;if(text=="02 Bank Test")bank=p;if(text=="03 Unsupported")unsupported=p;if(text=="02 Bank Test #2")secondBank=p;}
-  check(effect->numPrograms==14&&loose==0&&bank>0&&secondBank>0&&unsupported>0,"VST entry point exposes exactly the fourteen sounds from two banks and loose files, no built-in programs");
+  int loose=-1,bank=-1,secondBank=-1,unsupported=-1,bankAssetsProgram=-1,bankMatchedProgram=-1;std::set<std::string> names;bool validNames=true;
+  for(int p=0;p<effect->numPrograms;++p){char name[256]{};validNames&=dispatch(effGetProgramNameIndexed,p,0,name)==1;std::string text=name;validNames&=!text.empty()&&text.size()<=24&&names.insert(text).second;nlohmann::json utf8=text;try{utf8.dump();}catch(...){validNames=false;}if(text=="01 Import Test")loose=p;if(text=="02 Bank Test")bank=p;if(text=="03 Unsupported")unsupported=p;if(text=="02 Bank Test #2")secondBank=p;if(text=="Bank Assets")bankAssetsProgram=p;if(text=="Bank Matched")bankMatchedProgram=p;}
+  check(effect->numPrograms==16&&loose==0&&bank>0&&secondBank>0&&unsupported>0&&bankAssetsProgram>0&&bankMatchedProgram>0,"VST entry point exposes exactly the sixteen sounds from three banks and loose files, no built-in programs");
   check(validNames&&dispatch(effGetProgram)==0,"native program enumeration has unique valid names and keeps the first sound current");
   auto select=[&](int p){dispatch(effSetProgram,0,p);waitNative();};
   int cutoff=native->controlIndex("filter_1_cutoff");
   {waitNative();char started[256]{};dispatch(effGetProgramName,0,0,started);
    check(native->get(cutoff)==60&&dispatch(effGetProgram)==0&&std::string(started)=="01 Import Test"&&native->displayText(id("library_loaded_0"))=="01 Import Test","a new instance starts with the first installed sound loaded");
-   check(native->displayText(id("library_page_text"))=="14 installed sounds","library names the number of installed sounds");}
+   check(native->displayText(id("library_page_text"))=="16 installed sounds","library names the number of installed sounds");}
+  select(bankAssetsProgram);
+  check(native->get(cutoff)==74&&native->testAssets()["sample"].value("name",std::string())=="Bank Sample"&&
+        native->testAssets()["wavetables"][0].value("name",std::string())=="Bank Wave One"&&
+        native->displayText(id("display_table_name_1"))=="Bank Wave One"&&native->displayText(id("sample_row_0_name"))=="Current: Bank Sample",
+        "native PRESET loads a bank preset with its embedded sample and wavetables");
+  select(bankMatchedProgram);
+  check(native->get(cutoff)==76&&native->getInt(id("table_1"))==2&&native->getInt(id("sample_select"))==12&&native->displayText(id("sample_select"))=="Bank Only Sample",
+        "native PRESET selects a bank's matching wavetable and sample files");
   select(bank);char current[256]{};dispatch(effGetProgramName,0,0,current);
   check(native->get(cutoff)==77&&dispatch(effGetProgram)==bank&&std::string(current)=="02 Bank Test","native PRESET selection loads compressed bank and reports current program");
   select(secondBank);check(native->get(cutoff)==88&&native->displayText(id("library_bank_text_0"))=="Second Bank","second bank with duplicate sound name selects correct archive");
@@ -1336,7 +1378,7 @@ int main(int argc,char** argv){
    char retainedName[256]{};fresh->dispatcher(fresh,effGetProgramName,0,0,retainedName,0);
    check(!instance->busy()&&instance->get(cutoff)==81&&std::string(retainedName)=="[Current sound]","fresh instance restores missing-bank project into a valid current-sound slot");fresh->dispatcher(fresh,effClose,0,0,nullptr,0);}
   std::filesystem::rename(heldPath,removed);
-  command(5);check(effect->numPrograms==15&&native->get(cutoff)==81,"Installed banks returns original catalog while retaining external sound");
+  command(5);check(effect->numPrograms==17&&native->get(cutoff)==81,"Installed banks returns original catalog while retaining external sound");
   command(2);check(!native->displayText(id("storage_row_0")).empty(),"the refresh command rescans storage roots");
   openItem("Plugin Content");openItem("Storage Tests");openItem("Folder 0");bool emptyRows=true;for(int row=0;row<6;++row)emptyRows&=native->getNormalised(id("storage_available_"+std::to_string(row)))==0;
   check(emptyRows,"empty folder hides all six OPEN buttons and keeps navigation available");
@@ -1687,7 +1729,7 @@ int main(int argc,char** argv){
     native->set(id("table_command_2"),1);waitNative();
     native->set(open,1);waitNative();
     check(native->getInt(open)==0&&native->getInt(id("ui_page"))==3&&native->getInt(id("ui_section"))==0,"the table button opens the oscillator's SOUND section, where the list now is, and sets itself back");
-    check(native->testTableCount()==12&&native->displayText(id("table_row_0_name"))=="Built-in / current","the table list starts with the built-in entry");
+    check(native->testTableCount()==14&&native->displayText(id("table_row_0_name"))=="Built-in / current","the table list starts with the built-in entry");
     const std::string firstName=native->displayText(id("table_row_1_name"));
     check(firstName=="Test Table 1"&&native->displayText(id("table_row_1_folder"))=="Test","the table rows carry the installed names and their folder");
     click();
@@ -1714,13 +1756,20 @@ int main(int argc,char** argv){
     native->set(id("table_command_2"),1);waitNative();
     check(native->testTableCount()==before+1,"RELOAD picks up a table copied into the Content folder");
     std::filesystem::remove_all(folder);native->set(id("table_command_2"),1);waitNative();
-    check(native->testTableCount()==2&&native->displayText(id("table_row_1_name"))=="Bank Table","RELOAD drops removed tables and keeps the table a bank carries");
+    check(native->testTableCount()==4&&native->displayText(id("table_row_1_name"))=="Bank Table"&&native->displayText(id("table_row_2_name"))=="Bank Only Table"&&native->displayText(id("table_row_2_folder"))=="Zzz Assets Bank"&&native->displayText(id("table_row_3_name"))=="Bank Wav Table"&&native->displayText(id("table_row_3_folder"))=="Zzz Assets Bank","RELOAD drops removed tables and keeps the tables the banks carry");
+    native->set(step,0);waitNative();
+    native->set(step,2);waitNative();
+    check(native->getInt(table)==2&&native->testTableCursor()==2&&native->displayText(id("display_table_name_1"))=="Bank Only Table"&&native->testAssets()["wavetables"][0].value("name",std::string())=="Bank Only Table","a wavetable inside a bank loads as a table");
+    native->set(step,0);waitNative();
+    native->set(step,3);waitNative();
+    check(native->getInt(table)==3&&native->testTableCursor()==3&&native->displayText(id("display_table_name_1"))=="Bank Wav Table"&&native->testAssets()["wavetables"][0].value("name",std::string())=="Bank Wav Table","a .wav under a bank's wavetables folder loads as a table");
+    native->set(step,0);waitNative();
     // A preset pack ships its own Wavetables folder beside its sounds: the reload finds it,
     // and the row names the pack instead of the folder that names the type.
     const auto pack=std::filesystem::path(argv[3])/"Content/Presets/Test Pack/Wavetables";
     std::filesystem::create_directories(pack);writeTable(pack/"Pack Table.wav");
     native->set(id("table_command_2"),1);waitNative();
-    check(native->testTableCount()==3&&native->displayText(id("table_row_1_name"))=="Pack Table"&&native->displayText(id("table_row_1_folder"))=="Test Pack","RELOAD finds a wavetable in a preset pack's Wavetables folder");
+    check(native->testTableCount()==5&&native->displayText(id("table_row_1_name"))=="Pack Table"&&native->displayText(id("table_row_1_folder"))=="Test Pack","RELOAD finds a wavetable in a preset pack's Wavetables folder");
     std::filesystem::remove_all(pack.parent_path());
     native->set(id("table_command_3"),1);waitNative();
     check(native->getInt(table)==0&&native->testTableCursor()==0&&native->getInt(id("table_view_page"))==0,"BUILT-IN returns to the built-in table");
@@ -1734,7 +1783,7 @@ int main(int argc,char** argv){
       nlohmann::json state=exported["settings"]["wavetables"][0];state["name"]="Preset Table";
       std::ofstream(packTables/"Preset Table.vitaltable")<<state.dump();
       synth->set(id("table_command_2"),1);
-      check(synth->testTableCount()==3&&synth->displayText(id("table_row_1_name"))=="Preset Table","RELOAD lists a .vitaltable beside a pack's presets");
+      check(synth->testTableCount()==5&&synth->displayText(id("table_row_1_name"))=="Preset Table","RELOAD lists a .vitaltable beside a pack's presets");
       nlohmann::json preset=exported;preset["settings"]["wavetables"][0]=state;preset["preset_name"]="Table Preset";
       preset["settings"]["wavetables"][1]["name"]="Init";preset["settings"]["wavetables"][2]["name"]="Init";
       synth->testImport(preset);
@@ -1748,7 +1797,7 @@ int main(int argc,char** argv){
       std::filesystem::create_directories(otherPack);
       std::ofstream(otherPack/"Preset Table.vitaltable")<<state.dump();
       synth->set(id("table_command_2"),1);
-      check(synth->testTableCount()==4&&synth->displayText(id("table_row_1_folder"))=="Aaa Pack","RELOAD lists a same-named table of another pack first");
+      check(synth->testTableCount()==6&&synth->displayText(id("table_row_1_folder"))=="Aaa Pack","RELOAD lists a same-named table of another pack first");
       preset["settings"]["wavetables"][0]["name"]="Preset Table";synth->testImport(preset,"Test Pack/Presets/Table Preset.vital");
       check(synth->getInt(id("table_1"))==2&&synth->testTableCursor()==2&&synth->displayText(id("display_table_name_1"))=="Preset Table","the preset's own pack wins over a same-named table of another pack");
       std::filesystem::remove_all(otherPack.parent_path());synth->set(id("table_command_2"),1);
@@ -1757,33 +1806,36 @@ int main(int argc,char** argv){
       synth->testImport(nlohmann::json{{"synth_version","1.0.6"},{"settings",{{"filter_1_cutoff",60}}}});
       check(synth->getInt(id("table_1"))==0&&synth->testTableCursor()==0&&synth->displayText(id("table_row_0_state"))==">"&&synth->displayText(id("display_table_name_1"))=="Built-in / current","a preset without its own tables clears the table selection");
       preset["settings"]["wavetables"][0]["name"]="No Such Table";synth->testImport(preset);
-      check(synth->getInt(id("table_1"))==0&&synth->testTableCursor()==0&&synth->displayText(id("display_table_name_1"))=="Built-in / current","a preset table with no file leaves the built-in entry selected");
+      check(synth->getInt(id("table_1"))==0&&synth->testTableCursor()==0&&synth->displayText(id("table_row_0_name"))=="Current: No Such Table"&&synth->displayText(id("display_table_name_1"))=="No Such Table","a preset table with no file keeps the built-in entry selected and names the embedded table");
       std::filesystem::remove_all(packTables.parent_path());synth->set(id("table_command_2"),1);
     }
   }
   // 0.3.44 sample picker: the SAMPLE page's file fader became the same list. The
-  // fixture ships ten loose samples and one in a pack's own Samples folder, so the list
-  // has the built-in entry and eleven files.
+  // fixture ships ten loose samples, one in a pack's own Samples folder and one in a
+  // bank, so the list has the built-in entry and twelve files.
   {
     const int step=id("sample_view_step"),sample=id("sample_select");
     auto idle=[&](int blocks){for(int i=0;i<blocks;++i){effect->processReplacing(effect,nullptr,outputs,128);std::this_thread::sleep_for(std::chrono::milliseconds(2));}};
     auto loaded=[&](int entry){for(int i=0;i<400&&native->getInt(sample)!=entry;++i)idle(1);return native->getInt(sample)==entry;};
-    check(native->testSampleCount()==12&&native->displayText(id("sample_row_0_name"))=="Built-in / current"&&native->displayText(id("sample_row_1_folder"))=="Test","the sample list starts with the built-in entry and names the installed folder");
+    check(native->testSampleCount()==13&&native->displayText(id("sample_row_0_name"))=="Built-in / current"&&native->displayText(id("sample_row_1_folder"))=="Test","the sample list starts with the built-in entry and names the installed folder");
     check(native->displayText(id("sample_row_1_name"))=="Test Sample 1","the sample rows carry the installed names");
-    check(native->displayText(id("sample_position"))=="Page 1/2  1/12","the sample list names its page and position");
+    check(native->displayText(id("sample_position"))=="Page 1/3  1/13","the sample list names its page and position");
     native->set(step,1);waitNative();
     check(native->testSampleCursor()==1&&loaded(1)&&std::abs(native->getNormalised(id("sample_row_1_state"))-1.0f)<1e-4,"a step jump loads the sample at once and marks its row");
-    check(native->displayText(step)=="2/12","the sample tile shows its position in the list");
+    check(native->displayText(step)=="2/13","the sample tile shows its position in the list");
     native->set(step,native->getInt(step)+1);waitNative();
     check(native->testSampleCursor()==2&&loaded(2),"one data wheel click moves the sample list by one entry and loads it");
     native->set(id("sample_row_4"),1);waitNative();
     check(native->testSampleCursor()==4&&loaded(4),"a sample row tap loads that entry at once");
     native->set(step,8);waitNative();
-    check(native->testSampleCursor()==8&&loaded(8)&&native->displayText(id("sample_position"))=="Page 2/2  9/12","a jump past the sixth sample pages the sample list");
+    check(native->testSampleCursor()==8&&loaded(8)&&native->displayText(id("sample_position"))=="Page 2/3  9/13","a jump past the sixth sample pages the sample list");
     check(native->displayText(id("sample_row_0_name"))=="Test Sample 5","the second sample page starts at the seventh entry");
     // A sample that a pack keeps in its own Samples folder is listed, and its row names the
     // pack, not the type folder.
     check(native->displayText(id("sample_row_5_name"))=="Pack Sample"&&native->displayText(id("sample_row_5_folder"))=="Zz Pack","a sample in a pack's own Samples folder is listed too");
+    native->set(step,12);waitNative();
+    check(native->testSampleCursor()==12&&loaded(12)&&native->displayText(id("sample_position"))=="Page 3/3  13/13","a step jump loads a sample from a bank");
+    check(native->displayText(id("sample_row_0_name"))=="Bank Only Sample"&&native->displayText(id("sample_row_0_folder"))=="Zzz Assets Bank","the sample list names a sample inside a bank and its bank folder");
     native->set(step,0);waitNative();
     check(native->testSampleCursor()==0&&loaded(0),"the built-in entry stays selectable");
   }
