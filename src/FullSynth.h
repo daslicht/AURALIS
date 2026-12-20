@@ -187,7 +187,9 @@ private:
     // sound." right after a SAVE). Every other job leaves the status its own.
     struct BrowserJob {int command;std::string path,root;int program=-1;bool keepStatus=false;};
     BrowserState browser_;
-    std::filesystem::path pluginPresetsRoot_;
+    // The browser is bounded by the plugin Content folder so Content/Banks is reachable
+    // from the preset folder; PRESETS jumps to pluginPresetsRoot_.
+    std::filesystem::path pluginContentRoot_,pluginPresetsRoot_;
     mutable std::mutex browserMutex_;
     std::deque<BrowserJob> browserJobs_;
     std::atomic<int> browserPending_{0};
@@ -256,6 +258,7 @@ private:
     std::vector<int> rememberedSections_; // the subtab each page was left on
     std::mutex navigationMutex_;
     void createStorage();
+    std::filesystem::path browserContentRoot()const;
     std::filesystem::path browserRootFor(const std::filesystem::path& path,const std::filesystem::path& root)const;
     bool storageChanged(int index);
     bool formatStorage(int index,std::string& out);

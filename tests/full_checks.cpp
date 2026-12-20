@@ -707,13 +707,30 @@ int main(int argc,char** argv){
    // The LIBRARY rows are the drive browser, so a heart belongs to the entry a row shows
    // (user report: the hearts kept the state of the first list while navigating).
    auto browserRow=[&](const std::string& text){for(int p=0;p<10;++p){for(int row=0;row<6;++row)if(synth->displayText(id("storage_row_"+std::to_string(row*2+1)))==text){synth->set(id("storage_command_"+std::to_string(6+row)),1);settle();return true;}synth->set(id("storage_command_4"),1);settle();}return false;};
-   // The plugin opens at its preset root. UP leaves that view in place and the
-   // PRESETS button jumps back to it from any folder.
+   // The plugin opens at its preset root inside the Content boundary. UP reaches the
+   // Content root, where the Banks folder is reachable; PRESETS jumps back to the
+   // installed preset root from any folder.
    {const std::string place=synth->displayText(id("storage_path_0"));
     check(place.size()>=15&&place.compare(place.size()-15,15,"Content/Presets")==0,"the library browser starts in Content/Presets");}
    synth->set(id("storage_command_1"),1);settle();
    {const std::string place=synth->displayText(id("storage_path_0"));
-    check(place.size()>=15&&place.compare(place.size()-15,15,"Content/Presets")==0,"UP stops at the installed preset root");}
+    bool presetsRow=false,banksRow=false;
+    for(int row=0;row<6;++row){const std::string name=synth->displayText(id("storage_row_"+std::to_string(row*2+1)));presetsRow|=name=="Presets";banksRow|=name=="Banks";}
+    check(place=="Content","UP moves from Content/Presets to the plugin Content root");
+    check(presetsRow&&banksRow,"the Content root lists the Presets and Banks folders");}
+   synth->set(id("storage_command_1"),1);settle();
+   check(synth->displayText(id("storage_path_0"))=="Content","UP stops at the plugin Content root");
+   check(browserRow("Banks"),"the browser opens the Banks folder from Content");
+   {check(synth->displayText(id("storage_path_0"))=="Content/Banks","the browser path reads Content/Banks");
+    check(synth->displayText(id("storage_row_0"))=="BANK"&&synth->displayText(id("storage_row_1"))=="Imported Bank","a bank in Content/Banks is listed as BANK");}
+   check(browserRow("Imported Bank"),"the browser opens a bank from Content/Banks");
+   {const std::string place=synth->displayText(id("storage_path_0"));
+    check(place.find("Imported Bank.vitalbank")!=std::string::npos,"the opened bank is shown by its archive name");
+    check(synth->displayText(id("storage_row_0"))=="SOUND"&&synth->displayText(id("storage_row_1"))=="02 Bank Test","the bank from Content/Banks lists its sound");}
+   synth->set(id("storage_command_6"),1);settle();
+   check(synth->displayText(id("library_loaded_0"))=="02 Bank Test"&&synth->get(synth->controlIndex("filter_1_cutoff"))==77,"a sound of a bank opened from Content/Banks loads");
+   synth->set(id("storage_command_1"),1);settle();
+   check(synth->displayText(id("storage_path_0"))=="Content/Banks","UP leaves the Content/Banks bank and returns to the Banks folder");
    synth->set(id("storage_command_2"),1);settle();
    check(heartState(0)==0.f,"a drive row carries no heart");
    check(browserRow("Plugin Content"),"the drive browser reaches the plugin content");

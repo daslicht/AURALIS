@@ -49,18 +49,20 @@ inline void Vitaleon::createStorage(){
     storagePage_=addReadout("storage_page");activeBankText_=numParams();for(int i=0;i<2;++i)addReadout("active_bank_"+std::to_string(i));
     storageAvailable_=numParams();for(int i=0;i<6;++i)addReadout("storage_available_"+std::to_string(i));
     browser_.entries=vitaleon_storage::discover(mpc::pluginFolder());
-    // The browser starts at the same preset root that the PRESETS button opens.
+    // The browser opens at the preset root that the PRESETS button jumps to, but its
+    // boundary is the plugin Content folder: UP reaches Content and its Banks folder.
     namespace fs=std::filesystem;
     std::error_code ec;
     const auto content=fs::canonical(fs::path(mpc::pluginFolder())/"Content",ec);
     if(!ec){
+        pluginContentRoot_=content;
         const auto presets=fs::weakly_canonical(content/"Presets",ec);
         if(!ec&&vitaleon_storage::inside(presets,content)){
             pluginPresetsRoot_=presets;
             if(fs::is_directory(presets,ec)&&!ec){
                 try{
-                    browser_.entries=vitaleon_storage::list(presets.string(),presets.string());
-                    browser_.path=browser_.root=presets.string();
+                    browser_.entries=vitaleon_storage::list(presets.string(),content.string());
+                    browser_.path=presets.string();browser_.root=content.string();
                     browser_.status=browser_.entries.empty()?"Nothing to open here.":"OPEN a folder or select a sound.";
                 }catch(const std::exception&){
                     browser_.status="Preset folder unavailable.";
@@ -70,8 +72,12 @@ inline void Vitaleon::createStorage(){
     }
     publishBrowser();
 }
+inline std::filesystem::path Vitaleon::browserContentRoot()const{
+    return !pluginContentRoot_.empty()?pluginContentRoot_:pluginPresetsRoot_;
+}
 inline std::filesystem::path Vitaleon::browserRootFor(const std::filesystem::path& path,const std::filesystem::path& root)const{
-    if(!pluginPresetsRoot_.empty()&&vitaleon_storage::inside(path,pluginPresetsRoot_))return pluginPresetsRoot_;
+    const auto contentRoot=browserContentRoot();
+    if(!contentRoot.empty()&&vitaleon_storage::inside(path,contentRoot))return contentRoot;
     return root;
 }
 inline void Vitaleon::loadFavouriteAt(int at){
@@ -421,7 +427,7 @@ inline void Vitaleon::serviceBrowser(){
             auto active=std::atomic_load(&activeCatalog_);
             for(size_t i=0;i<active->files.size();++i)if(active->files[i].path==job.path){setProgram(factoryProgramCount_+int(i));break;}
         }else if(job.command==16){
-            // Reveal a loose sound without loading it again. Use the preset root for
+            // Reveal a loose sound without loading it again. Use the Content root for
             // installed sounds, or keep the current drive boundary if it contains the sound.
             namespace fs=std::filesystem;
             const fs::path folder=fs::path(job.path).parent_path().lexically_normal();
@@ -463,7 +469,8 @@ inline void Vitaleon::serviceBrowser(){
         }else{
             if(job.command==0){
                 if(pluginPresetsRoot_.empty())throw std::runtime_error("Plugin presets folder is unavailable.");
-                job.path=job.root=pluginPresetsRoot_.string();
+                job.path=pluginPresetsRoot_.string();
+                job.root=browserContentRoot().string();
             }else if(job.command==2){job.path.clear();job.root.clear();}
             if(job.command==1)job.path=std::filesystem::path(job.path).parent_path().string();
             if(!job.path.empty())job.root=browserRootFor(job.path,job.root).string();
@@ -511,9 +518,10 @@ inline bool Vitaleon::formatStorage(int index,std::string& out){
         std::lock_guard<std::mutex> lock(browserMutex_);
         std::string place=browser_.path.empty()?(favourites?"Installed presets":"Drives"):browser_.path;
         const auto folder=std::filesystem::path(browser_.path);
-        if(!pluginPresetsRoot_.empty()&&!folder.empty()&&vitaleon_storage::inside(folder,pluginPresetsRoot_)){
-            place="Content/Presets";
-            if(folder!=pluginPresetsRoot_)place+="/"+folder.lexically_relative(pluginPresetsRoot_).generic_string();
+        const auto contentRoot=browserContentRoot();
+        if(!contentRoot.empty()&&!folder.empty()&&vitaleon_storage::inside(folder,contentRoot)){
+            place="Content";
+            if(folder!=contentRoot)place+="/"+folder.lexically_relative(contentRoot).generic_string();
         }
         // The footer is a single host readout. Keep the end of long paths and
         // start at a folder boundary when it fits in the same 31-byte limit.
