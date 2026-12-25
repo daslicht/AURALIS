@@ -6,7 +6,7 @@ The current vitaleon version is very slow on the Akai Force. That is why this fo
 
 ## Download
 
-Ready builds are on the [Releases](https://github.com/daslicht/AURALIS/releases) page. Unzip the release ZIP and copy the folder `AnSolas - VST - Auralis` into `VST2 Plugins` at the top level of a drive on the Force, for example `/media/FORCE SSD/VST2 Plugins`. That is all: no SSH, no build and no extra tool is needed. See [INSTALL.md](INSTALL.md) for the steps and the switches on the Force.
+Ready builds are on the [Releases](https://github.com/daslicht/AURALIS/releases) page. Unzip the release ZIP and copy the folder `AnSolas - VST - Auralis` into `VST2 Plugins` at the top level of a drive on the Force. The internal SSD appears as `/media/<name>`, where `<name>` is the name you gave the drive; on my Force it is `FORCE SSD`, so the place is `/media/FORCE SSD/VST2 Plugins`. That is all: no SSH, no build and no extra tool is needed. See [INSTALL.md](INSTALL.md) for the steps and the switches on the Force.
 
 ## Changes from vitaleon
 
@@ -32,7 +32,7 @@ python3 tools/build.py .
 
 This writes the ready plugin folder to `build/AnSolas - VST - Auralis/`. Add `--desktop` to also get the desktop VST2 libraries. Details on the SDK, the build and the tests are in [BUILDING.md](BUILDING.md).
 
-To install your own build, copy that folder into `VST2 Plugins` at the top level of a drive on the Force, for example `/media/FORCE SSD/VST2 Plugins` (see above and [INSTALL.md](INSTALL.md)).
+To install your own build, copy that folder into the `VST2 Plugins` folder of a drive on the Force (see above and [INSTALL.md](INSTALL.md)).
 
 Or deploy over SSH with the helper script:
 
@@ -45,7 +45,7 @@ The script replaces the plugin folder on the Force, keeps `Content/` and the run
 - `tools/deploy-force.sh --reboot` also reboots the Force and waits until it is back.
 - `tools/deploy-force.sh --verify` only compares the installed plugin with the build.
 - `tools/deploy-force.sh --dry-run` only shows what would be copied.
-- Defaults: host `192.168.178.23`, SSH key `~/.ssh/akai-force`, drive `/media/FORCE SSD`. Change them with `VITALEON_FORCE_HOST`, `VITALEON_FORCE_KEY` and `VITALEON_FORCE_DRIVE`.
+- Defaults: host `192.168.178.23`, SSH key `~/.ssh/akai-force`, drive `/media/FORCE SSD` (the name of my internal SSD; your Force can use another name). Change them with `VITALEON_FORCE_HOST`, `VITALEON_FORCE_KEY` and `VITALEON_FORCE_DRIVE`.
 
 ## Status
 
