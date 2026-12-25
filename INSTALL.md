@@ -12,7 +12,7 @@ Tested on the Akai Force only.
 ## Steps
 
 1. Unzip the package. Keep the folder name `AnSolas - VST - Auralis` exactly as it is.
-2. Put that folder inside a folder named exactly `VST2 Plugins` at the top level of a drive. The Force shows its drives as `/media/<name>`, where `<name>` is the name you gave the drive. On my Force the internal SSD is named `FORCE SSD`, so the place is `/media/FORCE SSD/VST2 Plugins` (recommended). A USB stick or SD card works too.
+2. Put that folder inside a folder named exactly `VST2 Plugins` at the top level of a drive. The Force shows its drives as `/media/<name>`, where `<name>` is the name you gave the drive. On my Force the internal SSD is named `FORCE SSD`, so the place is `/media/FORCE SSD/VST2 Plugins` (recommended: the internal SSD is faster). A USB stick or SD card works too, but the drive must stay plugged in: if you remove it, the Force stops the plugin. With Auralis on the Force this way is not tested yet.
 3. On the Force open **Preferences > Enhancements (Beta)** and switch on **Enable Enhancements** and **External Plugin Support**.
 4. Restart the Force if the plugin does not appear.
 5. Create a plugin track and choose **Auralis** under External Plugins.
@@ -64,7 +64,7 @@ Nur auf der Akai Force getestet.
 ## Schritte
 
 1. Das Paket entpacken. Den Ordnernamen `AnSolas - VST - Auralis` nicht ändern.
-2. Diesen Ordner in einen Ordner mit dem exakten Namen `VST2 Plugins` legen, der auf der obersten Ebene eines Laufwerks liegt. Die Force zeigt ihre Laufwerke als `/media/<name>`, wobei `<name>` der Name ist, den du dem Laufwerk gegeben hast. Auf meiner Force heißt die interne SSD `FORCE SSD`, der Ort ist also `/media/FORCE SSD/VST2 Plugins` (empfohlen). Ein USB-Stick oder eine SD-Karte geht auch.
+2. Diesen Ordner in einen Ordner mit dem exakten Namen `VST2 Plugins` legen, der auf der obersten Ebene eines Laufwerks liegt. Die Force zeigt ihre Laufwerke als `/media/<name>`, wobei `<name>` der Name ist, den du dem Laufwerk gegeben hast. Auf meiner Force heißt die interne SSD `FORCE SSD`, der Ort ist also `/media/FORCE SSD/VST2 Plugins` (empfohlen: die interne SSD ist schneller). Ein USB-Stick oder eine SD-Karte geht auch, aber das Laufwerk muss stecken bleiben: Wird es entfernt, stoppt die Force das Plugin. Mit Auralis auf der Force ist dieser Weg noch nicht getestet.
 3. Auf der Force **Preferences > Enhancements (Beta)** öffnen und **Enable Enhancements** sowie **External Plugin Support** einschalten.
 4. Die Force neu starten, falls das Plugin nicht erscheint.
 5. Eine Plugin-Spur anlegen und unter External Plugins **Auralis** wählen.
