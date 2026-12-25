@@ -4,42 +4,40 @@
 
 ## What you need
 
-- An Akai MPC or Akai Force running in standalone mode with MPC OS 3.10.1 or later. Check **Preferences > Info** and update if it is older.
-- The release ZIP from [dreyandersson.com/vitaleon](https://dreyandersson.com/vitaleon/), about 100 MB. Most of it is the factory wavetables and sounds.
+- An Akai Force in standalone mode with MPC OS 3.10.1 or later. Check **Preferences > Info** and update if it is older.
+- A release package of Auralis, or your own build from this repository (see [BUILDING.md](BUILDING.md)). The plugin folder inside is named `AnSolas - VST - Auralis`.
 
-Tested on an MPC Live II and an Akai Force. Other models are untested. On the Force the `VST2 Plugins` folder sits on its internal SSD, `/media/FORCE SSD/VST2 Plugins`.
+Tested on the Akai Force only.
 
 ## Steps
 
-1. Unzip the download. It contains the folder `AnSolas - VST - Auralis`. Keep the folder name exactly as it is.
-2. Put that folder inside a folder named exactly `VST2 Plugins` at the top level of a drive. Create `VST2 Plugins` if it does not exist. Any of these drives works:
-   - **Internal storage (recommended).** Connect the MPC to your computer in computer mode and copy the folder over, or copy it from a stick with the MPC's own file browser.
-   - A USB stick, SD card or the built-in SSD.
-3. On the MPC open **Preferences > Enhancements (Beta)** and switch on **Enable Enhancements** and **External Plugin Support**.
-4. Plug in the drive, or restart the MPC if the plugin does not appear.
+1. Unzip the package. Keep the folder name `AnSolas - VST - Auralis` exactly as it is.
+2. Put that folder inside a folder named exactly `VST2 Plugins` at the top level of a drive. On the Force the internal SSD is `/media/FORCE SSD`, so the place is `/media/FORCE SSD/VST2 Plugins` (recommended). A USB stick or SD card works too.
+3. On the Force open **Preferences > Enhancements (Beta)** and switch on **Enable Enhancements** and **External Plugin Support**.
+4. Restart the Force if the plugin does not appear.
 5. Create a plugin track and choose **Auralis** under External Plugins.
 
 The result looks like this:
 
 ```
-<drive>/VST2 Plugins/AnSolas - VST - Auralis/plugin.json
-<drive>/VST2 Plugins/AnSolas - VST - Auralis/VST/...
-<drive>/VST2 Plugins/AnSolas - VST - Auralis/Plugin Skins/...
-<drive>/VST2 Plugins/AnSolas - VST - Auralis/Content/...
+/media/FORCE SSD/VST2 Plugins/AnSolas - VST - Auralis/plugin.json
+/media/FORCE SSD/VST2 Plugins/AnSolas - VST - Auralis/VST/...
+/media/FORCE SSD/VST2 Plugins/AnSolas - VST - Auralis/Plugin Skins/...
+/media/FORCE SSD/VST2 Plugins/AnSolas - VST - Auralis/Content/...
 ```
 
 ## Skins
 
-Both skins ship in blue and gold. Choose one in **HOME > APPEARANCE**; the choice is saved in `Skin.json` next to the plugin and drawn the next time the plugin loads (remove and re-add it on the track, or restart the MPC). The plugin folder has to be writable for that, so on a read-only drive the choice lasts only for the session.
+Three skins ship: Blue, Gold and Plain. Plain uses no images and is the lightest to draw. Choose one in **HOME > APPEARANCE**; the choice is saved in `Skin.json` next to the plugin and drawn the next time the plugin loads (remove and re-add it on the track, or restart the Force). The plugin folder has to be writable for that, so on a read-only drive the choice lasts only for the session.
 
 ## Your own sounds
 
 - Load sounds from any drive with **HOME > LIBRARY** in the plugin.
 - Or copy them into the plugin's `Content` folder: `Presets` for `.vital`, `Banks` for `.vitalbank` and ZIP, `Wavetables` for `.vitaltable` and WAV, `Samples` for WAV, `LFOs` for `.vitallfo`. They are read when the plugin is loaded.
 
-## Factory sounds and wavetables
+## Factory content
 
-The package includes 32 factory wavetables and 32 factory sounds. They are free to use with Auralis and in your own music, but they may not be redistributed. See `FACTORY-CONTENT-LICENSE.txt`.
+A build from this source has no factory content and starts with Init only. If your package includes factory wavetables and sounds, you may use them with Auralis and in your own music, but you may not redistribute them. See `FACTORY-CONTENT-LICENSE.txt`.
 
 ## Updating
 
@@ -53,8 +51,8 @@ Delete the folder `AnSolas - VST - Auralis`.
 
 - Is the folder directly inside `VST2 Plugins`, and is `VST2 Plugins` at the top level of the drive?
 - Are both switches under Enhancements (Beta) on?
-- Try the internal storage instead of a USB stick.
-- Restart the MPC.
+- Try the internal SSD instead of a USB stick.
+- Restart the Force.
 
 ---
 
@@ -62,33 +60,31 @@ Delete the folder `AnSolas - VST - Auralis`.
 
 ## Voraussetzungen
 
-- Eine Akai MPC oder Akai Force im Standalone-Betrieb mit MPC OS 3.10.1 oder neuer. Unter **Preferences > Info** nachsehen und bei Bedarf aktualisieren.
-- Das Release-ZIP von [dreyandersson.com/vitaleon](https://dreyandersson.com/vitaleon/), rund 100 MB. Den größten Teil machen die Werks-Wavetables und Werkssounds aus.
+- Eine Akai Force im Standalone-Betrieb mit MPC OS 3.10.1 oder neuer. Unter **Preferences > Info** nachsehen und bei Bedarf aktualisieren.
+- Ein Release-Paket von Auralis oder ein eigener Build aus diesem Repository (siehe [BUILDING.md](BUILDING.md)). Der Plugin-Ordner darin heißt `AnSolas - VST - Auralis`.
 
-Getestet auf einer MPC Live II und einer Akai Force. Andere Modelle sind ungetestet. Auf der Force liegt der Ordner `VST2 Plugins` auf der internen SSD, `/media/FORCE SSD/VST2 Plugins`.
+Nur auf der Akai Force getestet.
 
 ## Schritte
 
-1. Das ZIP entpacken. Es enthält den Ordner `AnSolas - VST - Auralis`. Den Ordnernamen nicht ändern.
-2. Diesen Ordner in einen Ordner mit dem exakten Namen `VST2 Plugins` legen, der auf der obersten Ebene eines Laufwerks liegt. `VST2 Plugins` anlegen, falls er fehlt. Möglich sind:
-   - **Interner Speicher (empfohlen).** Die MPC im Computer-Modus an den Rechner anschließen und den Ordner hinüberkopieren, oder ihn mit dem Dateibrowser der MPC von einem Stick kopieren.
-   - USB-Stick, SD-Karte oder die eingebaute SSD.
-3. Auf der MPC **Preferences > Enhancements (Beta)** öffnen und **Enable Enhancements** sowie **External Plugin Support** einschalten.
-4. Das Laufwerk anstecken oder die MPC neu starten, falls das Plugin nicht erscheint.
+1. Das Paket entpacken. Den Ordnernamen `AnSolas - VST - Auralis` nicht ändern.
+2. Diesen Ordner in einen Ordner mit dem exakten Namen `VST2 Plugins` legen, der auf der obersten Ebene eines Laufwerks liegt. Auf der Force ist die interne SSD `/media/FORCE SSD`, der Ort ist also `/media/FORCE SSD/VST2 Plugins` (empfohlen). Ein USB-Stick oder eine SD-Karte geht auch.
+3. Auf der Force **Preferences > Enhancements (Beta)** öffnen und **Enable Enhancements** sowie **External Plugin Support** einschalten.
+4. Die Force neu starten, falls das Plugin nicht erscheint.
 5. Eine Plugin-Spur anlegen und unter External Plugins **Auralis** wählen.
 
 ## Skins
 
-Beide Skins liegen in Blau und Gold bei. Die Auswahl steht unter **HOME > APPEARANCE**; sie wird in `Skin.json` neben dem Plugin gespeichert und beim nächsten Laden des Plugins gezeichnet (auf der Spur entfernen und neu hinzufügen oder die MPC neu starten). Dafür muss der Plugin-Ordner beschreibbar sein; auf einem schreibgeschützten Laufwerk gilt die Auswahl nur für die laufende Sitzung.
+Drei Skins liegen bei: Blue, Gold und Plain. Plain nutzt keine Bilder und ist am leichtesten zu zeichnen. Die Auswahl steht unter **HOME > APPEARANCE**; sie wird in `Skin.json` neben dem Plugin gespeichert und beim nächsten Laden des Plugins gezeichnet (auf der Spur entfernen und neu hinzufügen oder die Force neu starten). Dafür muss der Plugin-Ordner beschreibbar sein; auf einem schreibgeschützten Laufwerk gilt die Auswahl nur für die laufende Sitzung.
 
 ## Eigene Sounds
 
 - Sounds von jedem Laufwerk im Plugin über **HOME > LIBRARY** laden.
 - Oder in den Ordner `Content` des Plugins kopieren: `Presets` für `.vital`, `Banks` für `.vitalbank` und ZIP, `Wavetables` für `.vitaltable` und WAV, `Samples` für WAV, `LFOs` für `.vitallfo`. Sie werden beim Laden des Plugins eingelesen.
 
-## Werkssounds und Werks-Wavetables
+## Werksinhalte
 
-Das Paket enthält 32 Werks-Wavetables und 32 Werkssounds. Du darfst sie frei mit Auralis und in eigener Musik benutzen, aber nicht weitergeben. Siehe `FACTORY-CONTENT-LICENSE.txt`.
+Ein Build aus diesem Quelltext enthält keine Werksinhalte und startet nur mit Init. Falls dein Paket Werks-Wavetables und Werkssounds enthält, darfst du sie mit Auralis und in eigener Musik benutzen, aber nicht weitergeben. Siehe `FACTORY-CONTENT-LICENSE.txt`.
 
 ## Aktualisieren
 
@@ -102,5 +98,5 @@ Den Ordner `AnSolas - VST - Auralis` löschen.
 
 - Liegt der Ordner direkt in `VST2 Plugins`, und liegt `VST2 Plugins` auf der obersten Ebene des Laufwerks?
 - Sind beide Schalter unter Enhancements (Beta) eingeschaltet?
-- Den internen Speicher statt eines USB-Sticks versuchen.
-- Die MPC neu starten.
+- Die interne SSD statt eines USB-Sticks versuchen.
+- Die Force neu starten.
