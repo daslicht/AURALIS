@@ -52,8 +52,3 @@ Andersson Audio
   The MPC wrapper, state handling, asset loaders, bank reader, input checks,
   the touch surface and its generator, the live graphs, the effect worker, the
   modulation matrix pages and the library browser. GPL-3.0-or-later.
-
-Factory wavetables and factory sounds
-  Copyright (c) 2026 Drey Andersson (Andersson Audio). All rights reserved.
-  They are part of the release package only, not of the source, and are not
-  under the GPL. Terms: FACTORY-CONTENT-LICENSE.txt

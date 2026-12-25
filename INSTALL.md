@@ -35,10 +35,6 @@ Three skins ship: Blue, Gold and Plain. Plain uses no images and is the lightest
 - Load sounds from any drive with **HOME > LIBRARY** in the plugin.
 - Or copy them into the plugin's `Content` folder: `Presets` for `.vital`, `Banks` for `.vitalbank` and ZIP, `Wavetables` for `.vitaltable` and WAV, `Samples` for WAV, `LFOs` for `.vitallfo`. They are read when the plugin is loaded.
 
-## Factory content
-
-A build from this source has no factory content and starts with Init only. If your package includes factory wavetables and sounds, you may use them with Auralis and in your own music, but you may not redistribute them. See `FACTORY-CONTENT-LICENSE.txt`.
-
 ## Updating
 
 Replace the folder with the new one. If you put your own files into its `Content` folder, copy them out first and back in afterwards.
@@ -81,10 +77,6 @@ Drei Skins liegen bei: Blue, Gold und Plain. Plain nutzt keine Bilder und ist am
 
 - Sounds von jedem Laufwerk im Plugin über **HOME > LIBRARY** laden.
 - Oder in den Ordner `Content` des Plugins kopieren: `Presets` für `.vital`, `Banks` für `.vitalbank` und ZIP, `Wavetables` für `.vitaltable` und WAV, `Samples` für WAV, `LFOs` für `.vitallfo`. Sie werden beim Laden des Plugins eingelesen.
-
-## Werksinhalte
-
-Ein Build aus diesem Quelltext enthält keine Werksinhalte und startet nur mit Init. Falls dein Paket Werks-Wavetables und Werkssounds enthält, darfst du sie mit Auralis und in eigener Musik benutzen, aber nicht weitergeben. Siehe `FACTORY-CONTENT-LICENSE.txt`.
 
 ## Aktualisieren
 
