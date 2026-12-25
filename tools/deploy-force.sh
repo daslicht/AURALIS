@@ -20,7 +20,8 @@
 #
 # Environment: VITALEON_FORCE_HOST (default 192.168.178.23),
 #              VITALEON_FORCE_KEY  (default ~/.ssh/akai-force),
-#              VITALEON_FORCE_DRIVE (default "/media/FORCE SSD").
+#              VITALEON_FORCE_DRIVE (default "/media/FORCE SSD", the internal SSD
+#              name on my Force; set it to your own drive name under /media).
 set -eu
 
 HOST=${VITALEON_FORCE_HOST:-192.168.178.23}
@@ -150,7 +151,8 @@ compare_payload() {
     fi
     if ! $SSH "test -d $(q "$PLUGINS/$NAME")" 2>/dev/null; then
         echo "FAIL: no plugin folder on the device: $PLUGINS/$NAME" >&2
-        echo "      is the external drive mounted? (ls /media on the Force)" >&2
+        echo "      is the drive mounted, and is its name under /media the same? (ls /media on the Force)" >&2
+        echo "      set VITALEON_FORCE_DRIVE to your drive name, e.g. VITALEON_FORCE_DRIVE=\"/media/<name>\"" >&2
         return 1
     fi
     payload_manifest > /tmp/auralis-payload-local.txt
