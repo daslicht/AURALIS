@@ -4,6 +4,10 @@ Auralis is a fork of [vitaleon](https://github.com/Andersson-Audio/vitaleon) by 
 
 The current vitaleon version is very slow on the Akai Force. That is why this fork exists.
 
+## Download
+
+Ready builds are on the [Releases](https://github.com/daslicht/AURALIS/releases) page. Unzip the release ZIP and copy the folder `AnSolas - VST - Auralis` into `VST2 Plugins` at the top level of a drive on the Force, for example `/media/FORCE SSD/VST2 Plugins`. That is all: no SSH, no build and no extra tool is needed. See [INSTALL.md](INSTALL.md) for the steps and the switches on the Force.
+
 ## Changes from vitaleon
 
 - **Performance.** The oscillator images are off by default, and the plugin does no display work while they are off. Repeated engine work in each render block is skipped.
@@ -28,7 +32,7 @@ python3 tools/build.py .
 
 This writes the ready plugin folder to `build/AnSolas - VST - Auralis/`. Add `--desktop` to also get the desktop VST2 libraries. Details on the SDK, the build and the tests are in [BUILDING.md](BUILDING.md).
 
-To install, copy that folder into `VST2 Plugins` at the top level of a drive on the Force, for example `/media/FORCE SSD/VST2 Plugins`. [INSTALL.md](INSTALL.md) describes this way.
+To install your own build, copy that folder into `VST2 Plugins` at the top level of a drive on the Force, for example `/media/FORCE SSD/VST2 Plugins` (see above and [INSTALL.md](INSTALL.md)).
 
 Or deploy over SSH with the helper script:
 
