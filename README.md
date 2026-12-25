@@ -14,6 +14,35 @@ The current vitaleon version is very slow on the Akai Force. That is why this fo
 - **Skins.** Blue, gold and an image-free plain skin, switchable inside the plugin.
 - **Macro names.** The macro names a preset carries are shown on HOME.
 
+## Presets
+
+Auralis reads Vital presets (`.vital`), banks (`.vitalbank` and ZIP), wavetables and LFO shapes. LIBRARY > SAVE writes `.vital` files that name `1.0.6` as their synth version, so Vital Desktop opens them with the same macro names and notes. What loads, what is left out and what gets written is in [COMPATIBILITY.md](COMPATIBILITY.md).
+
+## Build and deploy
+
+Auralis is built with Akai's MPC Plugin Builder SDK 1.2-dev. Copy the SDK to `.sdk/` and apply the patch in `sdk-patches/` (without it Auralis does not compile). Then, from the repository:
+
+```
+python3 tools/build.py .
+```
+
+This writes the ready plugin folder to `build/AnSolas - VST - Auralis/`. Add `--desktop` to also get the desktop VST2 libraries. Details on the SDK, the build and the tests are in [BUILDING.md](BUILDING.md).
+
+To install, copy that folder into `VST2 Plugins` at the top level of a drive on the Force, for example `/media/FORCE SSD/VST2 Plugins`. [INSTALL.md](INSTALL.md) describes this way.
+
+Or deploy over SSH with the helper script:
+
+```
+tools/deploy-force.sh
+```
+
+The script replaces the plugin folder on the Force, keeps `Content/` and the runtime files (`Favourites.json`, `MidiLearn.json`, `LiveGraphics.json`, `Skin.json`, `PresetStyles.json`), and compares every shipped file with the build after the upload. It stops before the upload when the build is older than the sources or does not match `plugin.json` and `skins/` in the repository.
+
+- `tools/deploy-force.sh --reboot` also reboots the Force and waits until it is back.
+- `tools/deploy-force.sh --verify` only compares the installed plugin with the build.
+- `tools/deploy-force.sh --dry-run` only shows what would be copied.
+- Defaults: host `192.168.178.23`, SSH key `~/.ssh/akai-force`, drive `/media/FORCE SSD`. Change them with `VITALEON_FORCE_HOST`, `VITALEON_FORCE_KEY` and `VITALEON_FORCE_DRIVE`.
+
 ## Status
 
 Work in progress. Tested on the Akai Force only. Suggestions are welcome.
