@@ -10,7 +10,7 @@
   "category": "Synth",
   "file32": "VST/vitaleon-arm32.so",
   "file64": "VST/vitaleon-arm64.so",
-  "description": "Alpha. Full Vital 1.0.6 engine port with native MPC graphics, modulation, effects and preset/bank import. Some newer Vital features remain unsupported. Tested on the MPC Live II.",
+  "description": "Alpha. Fork of vitaleon with a focus on performance on the Akai Force. Random load and favourites by MIDI, focus on every control with the data wheel. Tested on the Akai Force only.",
   "author": "AnSolas",
   "url": "",
   "license": "GPL-3.0-or-later"
