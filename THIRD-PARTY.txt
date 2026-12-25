@@ -1,16 +1,17 @@
-Vitaleon - Andersson Audio
-Third-party components and notices
+Auralis - third-party components and notices
 
-Vitaleon as a whole is distributed under the GNU General Public License,
-version 3 or later. The full text is in LICENSE.
+Auralis is a fork of Vitaleon by Andersson Audio
+(https://github.com/Andersson-Audio/vitaleon) and is distributed under the
+GNU General Public License, version 3 or later. The full text is in LICENSE.
 
 Vital synthesis source
   Copyright 2013-2019 Matt Tytel. GNU GPL version 3 or later.
   Source: https://github.com/mtytel/vital
   Commit: 636ca0ef517a4db087a6a08a6a8a5e704e21f836
   The source files keep their original notices (src/engine and related folders).
-  Vitaleon is an independent derivative. It is not endorsed by, affiliated with
-  or supported by Matt Tytel or Vital Audio. "Vital" is a trademark of its owner
+  Auralis is a fork of Vitaleon and an independent derivative of Vital. It is
+  not endorsed by, affiliated with or supported by Matt Tytel or Vital Audio.
+  "Vital" is a trademark of its owner
   and is named here only to identify the origin of the engine.
 
 MPC plugin framework and build tools
