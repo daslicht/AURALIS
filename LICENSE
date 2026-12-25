@@ -1,3 +1,22 @@
+Auralis - GNU General Public License, version 3 or later
+
+Copyright (C) 2026 AnSolas
+
+Auralis is a fork of Vitaleon by Andersson Audio
+(https://github.com/Andersson-Audio/vitaleon), which is free software under
+the GNU General Public License, version 3 or later. Auralis keeps that licence.
+
+The synthesis engine is derived from the Vital source by Matt Tytel.
+Third-party components and their notices are listed in THIRD-PARTY.txt.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License below for more details.
+
+The full text of the GNU General Public License, version 3, follows.
+
+------------------------------------------------------------------------
+
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
